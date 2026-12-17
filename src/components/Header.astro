@@ -1,0 +1,312 @@
+---
+import { MAIN_NAV, EMERGENCY_LINK, PRODUCT_NAME, SHOP } from '../config/site';
+import { url, isCurrent } from '../lib/url';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const onEmergencyPage = isCurrent(EMERGENCY_LINK.href, path);
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__bar container">
+    <a class="site-header__logo" href={url('/')}>{PRODUCT_NAME}</a>
+
+    <nav class="site-nav" id="hauptnavigation" aria-label="Hauptnavigation" data-nav>
+      <ul class="site-nav__list">
+        {
+          MAIN_NAV.map((item) => (
+            <li>
+              <a
+                class="site-nav__link"
+                href={url(item.href)}
+                aria-current={isCurrent(item.href, path) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {
+        /* Reservierter Platz für Shop und Kundenkonto (siehe src/config/site.ts → SHOP). */
+        SHOP.enabled && (
+          <div class="site-header__shop">
+            <a class="icon-link" href={url(SHOP.account.href)}>
+              <Icon name="person" />
+              <span class="visually-hidden">{SHOP.account.label}</span>
+            </a>
+            <a class="icon-link" href={url(SHOP.cart.href)}>
+              <Icon name="bag" />
+              <span class="visually-hidden">{SHOP.cart.label}</span>
+            </a>
+          </div>
+        )
+      }
+
+      <a
+        class="emergency-link"
+        href={url(EMERGENCY_LINK.href)}
+        aria-current={onEmergencyPage ? 'page' : undefined}
+      >
+        <Icon name="alert" size={20} />
+        <span>{EMERGENCY_LINK.label}</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hauptnavigation"
+        data-menu-toggle
+      >
+        <Icon name="menu" class="menu-toggle__open" />
+        <Icon name="close" class="menu-toggle__close" />
+        <span class="visually-hidden">Menü</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Mobiles Menü: öffnen, schließen, Escape. Ohne JavaScript steht die Navigation offen da.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = header?.querySelector<HTMLElement>('[data-nav]');
+
+  if (header && toggle && nav) {
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      // Die Links stehen im Quelltext vor dem Button. Damit die Tastatur sie erreicht,
+      // springt der Fokus beim Öffnen auf den ersten Link.
+      if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 68em)').addEventListener('change', () => setOpen(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-m);
+    min-height: var(--header-h);
+  }
+
+  .site-header__logo {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-right: auto;
+    color: var(--text);
+    font-size: 1.1875rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  .site-header__shop {
+    display: flex;
+    gap: var(--space-3xs);
+  }
+
+  .icon-link {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--text);
+  }
+
+  /* Notfall-Link: immer sichtbar, auf jeder Seite, auch mobil */
+  .emergency-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    padding: 0.5em 1em 0.5em 0.8em;
+    border-radius: var(--radius-pill);
+    background: var(--emergency);
+    color: var(--emergency-text);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-semibold);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .emergency-link:hover {
+    background: var(--color-rot-dunkel);
+  }
+
+  .emergency-link[aria-current='page'] {
+    box-shadow: inset 0 0 0 2px var(--color-weiss), 0 0 0 2px var(--emergency);
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+  }
+
+  /* Ohne JavaScript gibt es keinen Menü-Button, die Navigation steht offen da. */
+  :global(html:not(.js)) .menu-toggle {
+    display: none;
+  }
+
+  .menu-toggle :global(svg) {
+    grid-area: 1 / 1;
+  }
+
+  .menu-toggle__close,
+  .menu-toggle[aria-expanded='true'] .menu-toggle__open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__close {
+    display: block;
+  }
+
+  /* Navigation: mobil unter der Leiste */
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    padding: 0 0 var(--space-s);
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: inline-block;
+    padding-block: var(--space-2xs);
+    color: var(--text);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  .site-nav__link[aria-current='page'] {
+    text-decoration-color: var(--color-gruen);
+  }
+
+  /* Mit JavaScript: mobiles Menü auf- und zuklappen */
+  @media (max-width: 67.99em) {
+    :global(.js) .site-nav {
+      display: none;
+    }
+
+    :global(.js) .is-open .site-nav {
+      display: block;
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+    }
+
+    :global(.js) .site-nav__list {
+      flex-direction: column;
+      padding-block: var(--space-2xs) var(--space-l);
+      border-top: 1px solid var(--line);
+    }
+
+    :global(.js) .site-nav__link {
+      display: block;
+      padding-block: var(--space-s);
+      font-size: 1.375rem;
+      font-weight: var(--fw-regular);
+      border-bottom: 1px solid var(--line);
+    }
+
+    :global(.js) .site-nav li:last-child .site-nav__link {
+      border-bottom: 0;
+    }
+  }
+
+  @media (max-width: 30em) {
+    .site-header__bar {
+      column-gap: var(--space-xs);
+    }
+
+    .site-header__logo {
+      font-size: 1.0625rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  /* Desktop: Navigation in einer Zeile */
+  @media (min-width: 68em) {
+    .site-header__bar {
+      flex-wrap: nowrap;
+      column-gap: var(--space-l);
+    }
+
+    .site-header__logo {
+      margin-right: 0;
+    }
+
+    .site-nav {
+      order: 0;
+      flex: 1;
+      flex-basis: auto;
+    }
+
+    .site-nav__list {
+      justify-content: center;
+      gap: var(--space-l);
+      padding: 0;
+    }
+
+    .menu-toggle {
+      display: none !important;
+    }
+  }
+</style>

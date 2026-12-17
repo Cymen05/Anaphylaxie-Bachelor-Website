@@ -1,0 +1,81 @@
+---
+// Tabelle für Daten und Fakten (z. B. technische Daten).
+interface Props {
+  caption: string;
+  /** placeholder: true markiert den Wert als [PLATZHALTER: …]. */
+  rows: { label: string; value: string; placeholder?: boolean }[];
+  /** Beschriftung nur für Screenreader. */
+  hideCaption?: boolean;
+}
+
+const { caption, rows, hideCaption = false } = Astro.props;
+---
+
+<table class="fact-table">
+  <caption class:list={{ 'visually-hidden': hideCaption }}>{caption}</caption>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td>{row.placeholder ? <span class="ph-text">[PLATZHALTER: {row.value}]</span> : row.value}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .fact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-base);
+  }
+
+  caption {
+    margin-bottom: var(--space-s);
+    text-align: left;
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
+
+  th,
+  td {
+    padding: var(--space-s) 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tr:first-child th,
+  tr:first-child td {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  th {
+    width: 38%;
+    padding-right: var(--space-m);
+    font-weight: var(--fw-semibold);
+  }
+
+  @media (max-width: 36em) {
+    th,
+    td {
+      display: block;
+      width: auto;
+    }
+
+    th {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    td {
+      padding-top: var(--space-3xs);
+    }
+
+    tr:first-child td {
+      border-top: 0;
+    }
+  }
+</style>

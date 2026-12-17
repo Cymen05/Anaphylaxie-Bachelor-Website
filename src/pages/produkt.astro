@@ -1,0 +1,672 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Render from '../components/Render.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import FactTable from '../components/FactTable.astro';
+import ExplodedView from '../components/ExplodedView.astro';
+import TempDiagram from '../components/TempDiagram.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+import setDunkel from '../assets/renders/set-dunkel-karabiner.jpg';
+import setHellKarabiner from '../assets/renders/set-hell-karabiner.jpg';
+import setHellSchlaufe from '../assets/renders/set-hell-schlaufe.jpg';
+import setHellSchlaufeBreit from '../assets/renders/set-hell-schlaufe-breit.jpg';
+import zubKarabiner from '../assets/zubehoer/karabiner.jpg';
+import zubSchlaufe from '../assets/zubehoer/schlaufe.jpg';
+import zubDeckelTabletten from '../assets/zubehoer/deckel-tabletten.jpg';
+import zubDeckelFluessig from '../assets/zubehoer/deckel-fluessig.jpg';
+
+const sections = [
+  { id: 'modelle', label: 'Modelle' },
+  { id: 'funktionsweise', label: 'Funktionsweise' },
+  { id: 'temperatur', label: 'Temperaturisolierung' },
+  { id: 'technische-daten', label: 'Technische Daten' },
+  { id: 'pflege', label: 'Reinigung und Pflege' },
+  { id: 'trainer', label: 'Trainer' },
+  { id: 'zubehoer', label: 'Zubehör und Ersatzteile' },
+];
+
+const parts = [
+  { title: 'Obere Kappe mit Schlaufe', text: 'Hier sitzt der Karabiner oder die Stoffschlaufe.' },
+  { title: 'Mittelteil', text: 'Hält den Adrenalin-Autoinjektor oder das Nasenspray.' },
+  { title: 'Gehäuse mit E-Ink-Display', text: 'Zeigt Inhalt, Ablaufdatum und wie sich das Set öffnet.' },
+  { title: 'Drehkappe', text: 'Öffnet das Set durch Drehen.' },
+];
+
+const functions = [
+  {
+    icon: 'twist',
+    title: 'Öffnen mit einer Drehung',
+    text: 'Eine Drehbewegung entriegelt das Set. Das schützt vor versehentlichem Auslösen.',
+  },
+  {
+    icon: 'lock',
+    title: 'Verriegelt oder entriegelt',
+    text: 'Ein Symbol am Gehäuse zeigt, ob das Set verriegelt ist.',
+  },
+  {
+    icon: 'display',
+    title: 'Lesbar ohne Handy',
+    text: 'Das E-Ink-Display zeigt Inhalt und Ablaufdatum. Helfende lesen es direkt am Set ab.',
+  },
+  {
+    icon: 'nfc',
+    title: 'Aktualisieren per NFC',
+    text: 'Neues Medikament, neues Ablaufdatum: Die App überträgt die Daten per NFC aufs Display.',
+  },
+  {
+    icon: 'pharmacy',
+    title: 'Wechsel in der Apotheke',
+    text: 'Medikamente wechselt nur die Apotheke. Sie öffnet das Set von Hand, ohne Werkzeug, und befüllt es neu.',
+  },
+] as const;
+
+// Beispielwerte in [eckigen Klammern]: Das Produkt ist noch in Entwicklung.
+const techData = [
+  { label: 'Abmessungen', value: '[ca. 165 × 38 mm, Länge × Durchmesser]' },
+  { label: 'Gewicht', value: '[ca. 110 g ohne Inhalt]' },
+  { label: 'Gehäuse', value: '[Polypropylen, Griffzonen aus TPE]' },
+  { label: 'Isolierung', value: '[Phasenwechselmaterial mit Vakuumisolierung]' },
+  { label: 'Temperaturschutz', value: '[Innenraum bleibt bis zu 6 Stunden unter 25 °C bei 35 °C Außentemperatur]' },
+  { label: 'Lichtschutz', value: '[lichtdichtes Gehäuse]' },
+  { label: 'Display', value: '[E-Ink, 2,1 Zoll, schwarz-weiß]' },
+  { label: 'Datenübertragung', value: `NFC, über die ${PRODUCT_NAME}-App` },
+  { label: 'Stromversorgung Display', value: '[keine Batterie, Energie kommt beim Aktualisieren über NFC]' },
+  { label: 'Wasserschutz', value: '[IP67]' },
+  {
+    label: 'Platz für',
+    value: '1 Adrenalin-Autoinjektor oder 1 Adrenalin-Nasenspray, [bis zu 4 Tabletten im Blister], [bis zu 10 ml Tropfen]',
+  },
+  { label: 'Befestigung', value: 'Karabiner oder Stoffschlaufe' },
+  { label: 'Farben', value: '[3 Farbvarianten]' },
+  { label: 'Zulassung', value: 'Zulassung und Klassifizierung als Medizinprodukt', placeholder: true },
+];
+
+// Bilder: Ausschnitte aus den KI-Renderings, bis es echte Produktfotos gibt.
+const accessories = [
+  { title: 'Karabiner', text: 'Zum Wechseln oder als Ersatz.', img: zubKarabiner, alt: 'Ausschnitt: Karabiner an der Stoffschlaufe des dunklen Sets.' },
+  { title: 'Stoffschlaufe', text: 'Für alle, die das Set ohne Karabiner tragen.', img: zubSchlaufe, alt: 'Ausschnitt: breite Stoffschlaufe am hellen Set.' },
+  { title: 'Tablettendeckel', text: 'Für Tabletten im Blister.', img: zubDeckelTabletten, alt: 'Ausschnitt: salbeigrüne Drehkappe am unteren Ende des Sets.' },
+  { title: 'Flüssigkeitsdeckel', text: 'Für Tropfen. Der Deckel wird zur Flasche.', img: zubDeckelFluessig, alt: 'Ausschnitt: salbeigrüne Drehkappe mit seitlichen Griffflächen.' },
+  { title: 'Ersatzdichtungen', text: '', ph: 'Ob und welche Dichtungen es einzeln gibt' },
+];
+---
+
+<BaseLayout
+  title="Produkt"
+  description={`${PRODUCT_NAME}: Modelle, Funktionsweise, Temperaturisolierung und technische Daten.`}
+>
+  <PageIntro
+    title="Ein Set für alles, was im Notfall zählt."
+    lead={`Adrenalin, Tabletten und Tropfen in einer isolierten Hülle. Mit einem Display, das zeigt, was drin ist. Hier erfährst du, wie ${PRODUCT_NAME} aufgebaut ist.`}
+  />
+
+  <SectionNav items={sections} />
+
+  <!-- Modelle -->
+  <section class="section" id="modelle" aria-labelledby="modelle-titel">
+    <div class="container models">
+      <Render
+        src={setDunkel}
+        alt={`${PRODUCT_NAME} in Anthrazit mit Karabiner. Das Display zeigt Inhalt und Ablaufdatum.`}
+        widths={[480, 720, 848]}
+        sizes="(min-width: 56em) 45vw, 100vw"
+        ratio="4 / 5"
+        position="50% 40%"
+        caption="Dunkle Variante mit Karabiner"
+        class="models__main"
+      />
+
+      <div class="models__text">
+        <h2 id="modelle-titel">Eine Form. Deine Ausstattung.</h2>
+        <p class="lead muted">
+          Alle Modelle haben dieselbe Form. Was drinsteckt und wie du es trägst, richtet sich nach deinem
+          Notfallplan.
+        </p>
+
+        <dl class="variants">
+          <div class="variants__row">
+            <dt>Mittelteil</dt>
+            <dd>
+              Mit Adrenalin-Autoinjektor, eigens gefertigt von unserem Pharmapartner <Ph>Name des Pharmapartners</Ph>.
+              Oder mit Adrenalin-Nasenspray, zum Beispiel neffy.
+            </dd>
+          </div>
+          <div class="variants__row">
+            <dt>Deckel</dt>
+            <dd>
+              Tablettendeckel für Tabletten im Blister. Flüssigkeitsdeckel für Tropfen: Der Deckel wird zur
+              Flasche.
+            </dd>
+          </div>
+          <div class="variants__row">
+            <dt>Befestigung</dt>
+            <dd>Mit Karabiner für Rucksack und Tasche. Oder mit Stoffschlaufe.</dd>
+          </div>
+          <div class="variants__row">
+            <dt>Farben</dt>
+            <dd>Gleiche Form, verschiedene Farben. <Ph>Farbnamen und Anzahl</Ph></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="models__colors">
+        <Render
+          src={setHellKarabiner}
+          alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe und Karabiner.`}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 56em) 22vw, 50vw"
+          ratio="4 / 5"
+          position="50% 45%"
+          caption="Helle Variante mit Karabiner"
+          data-reveal="wipe"
+        />
+        <Render
+          src={setHellSchlaufe}
+          alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe und breiter Stoffschlaufe.`}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 56em) 22vw, 50vw"
+          ratio="4 / 5"
+          position="50% 45%"
+          caption="Helle Variante mit Stoffschlaufe"
+          data-reveal="wipe"
+        />
+      </div>
+
+      <div class="models__config">
+        <h3>Was in dein Set kommt</h3>
+        <ul class="config">
+          <li>
+            <span class="config__icons" aria-hidden="true"><Icon name="injector" /></span>
+            Nur Adrenalin
+          </li>
+          <li>
+            <span class="config__icons" aria-hidden="true"><Icon name="injector" /><Icon name="pill" /></span>
+            Adrenalin und Tabletten
+          </li>
+          <li>
+            <span class="config__icons" aria-hidden="true"
+              ><Icon name="injector" /><Icon name="pill" /><Icon name="drop" /></span
+            >
+            Adrenalin, Tabletten und Tropfen
+          </li>
+        </ul>
+        <p class="muted">
+          Welche Medikamente du brauchst, legt dein ärztlicher Notfallplan fest.{' '}
+          <a href={url('/medikamente/')}>Welche Medikamente passen?</a>
+        </p>
+      </div>
+      <!-- Konfigurator: kommt später hierher (Produkt → Modelle). -->
+    </div>
+  </section>
+
+  <!-- Funktionsweise -->
+  <section class="section section--tint" id="funktionsweise" aria-labelledby="funktionsweise-titel">
+    <div class="container how">
+      <div class="how__head">
+        <h2 id="funktionsweise-titel">So funktioniert es</h2>
+        <p class="lead muted">Vier Teile, eine Drehung. Im Notfall ist alles mit einem Griff zur Hand.</p>
+      </div>
+
+      <ExplodedView parts={parts} />
+
+      <ul class="functions">
+        {
+          functions.map((item) => (
+            <li class="functions__item">
+              <Icon name={item.icon} size={28} class="functions__icon" />
+              <h3>{item.title}</h3>
+              <p class="muted">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="how__more">
+        <a class="text-link" href={url('/medikamente/#wechsel')}>
+          So läuft der Wechsel in der Apotheke
+          <Icon name="arrow-right" />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Temperaturisolierung -->
+  <section class="section section--accent" id="temperatur" aria-labelledby="temperatur-titel">
+    <div class="container temp">
+      <div class="temp__text">
+        <Icon name="thermometer" size={40} class="temp__icon" />
+        <h2 id="temperatur-titel">Geschützt, wenn es draußen heiß wird.</h2>
+        <p class="lead">
+          Viele Notfallmedikamente dürfen nicht über 25 °C gelagert werden. Einige brauchen zusätzlich Schutz vor
+          Licht. An heißen Tagen wird das schnell zum Problem.
+        </p>
+        <p>
+          Die Hülle von {PRODUCT_NAME} ist isoliert und lichtdicht. So bleiben deine Medikamente auch unterwegs
+          geschützt. <Ph>gewählte Technik, z. B. Phasenwechselmaterial, Aerogel oder Vakuumisolierung</Ph>
+        </p>
+        <p>
+          Die Lagerhinweise deines Medikaments gelten weiter. Sie stehen in der Packungsbeilage.
+        </p>
+        <p>
+          <a class="text-link" href="#technische-daten">
+            Wie lange das Set die Temperatur hält
+            <Icon name="arrow-down" />
+          </a>
+        </p>
+      </div>
+      <TempDiagram />
+    </div>
+  </section>
+
+  <!-- Technische Daten -->
+  <section class="section" id="technische-daten" aria-labelledby="daten-titel">
+    <div class="container specs">
+      <div class="specs__head">
+        <h2 id="daten-titel">Technische Daten</h2>
+        <p class="muted">
+          {PRODUCT_NAME} ist in Entwicklung. Werte in eckigen Klammern sind Beispielwerte und noch nicht
+          final.
+        </p>
+      </div>
+      <FactTable caption={`Technische Daten ${PRODUCT_NAME}`} rows={techData} hideCaption />
+    </div>
+  </section>
+
+  <!-- Reinigung und Pflege -->
+  <section class="section section--tight" id="pflege" aria-labelledby="pflege-titel">
+    <div class="container care">
+      <h2 id="pflege-titel">Reinigung und Pflege</h2>
+      <div class="care__body">
+        <p class="lead">So bleibt dein Set lange in gutem Zustand.</p>
+        <ul class="care__list">
+          <li><Ph>Reinigung: womit, wie oft, welche Mittel erlaubt sind</Ph></li>
+          <li><Ph>Wasserdichtigkeit im Alltag (Regen, Händewaschen, Schwimmen?)</Ph></li>
+          <li><Ph>Wie oft du das Set prüfen solltest (Hinweis auf Erinnerung in der App)</Ph></li>
+          <li><Ph>Dichtungen und Lebensdauer des Gehäuses</Ph></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainer -->
+  <section class="section section--accent" id="trainer" aria-labelledby="trainer-titel">
+    <div class="container trainer">
+      <ImagePlaceholder
+        motif="Trainer-Set ohne Nadel und Wirkstoff, farblich vom echten Set abgesetzt"
+        src={setHellSchlaufeBreit}
+        alt="Das helle Set mit Stoffschlaufe vor grauem Hintergrund. Ein eigenes Bild vom Trainer folgt."
+        widths={[640, 960, 1280, 1800]}
+        sizes="(min-width: 56em) 55vw, 100vw"
+        ratio="3 / 2"
+        kind="Rendering"
+        aiGenerated
+        class="trainer__img"
+        data-reveal="wipe"
+      />
+      <div class="trainer__text">
+        <h2 id="trainer-titel">Üben, bevor es ernst wird.</h2>
+        <p class="lead">
+          Mit dem Trainer übst du Öffnen und Anwenden. Ohne Nadel und ohne Wirkstoff. Auch für Familie, Freunde und
+          Kollegen.
+        </p>
+        <p><Ph>Bezug und Preis des Trainers</Ph></p>
+        <p>
+          <a class="text-link" href={url('/anwendung/')}>
+            Zur Anleitung
+            <Icon name="arrow-right" />
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zubehör und Ersatzteile -->
+  <section class="section" id="zubehoer" aria-labelledby="zubehoer-titel">
+    <div class="container parts-shop">
+      <div class="parts-shop__head">
+        <h2 id="zubehoer-titel">Zubehör und Ersatzteile</h2>
+        <p class="muted">Teile tauschen statt neu kaufen. <Ph>Preise und Bestellung, Shop folgt</Ph></p>
+      </div>
+      <ul class="accessories">
+        {
+          accessories.map((item) => (
+            <li class="accessories__item">
+              <ImagePlaceholder
+                motif={`Produktbild ${item.title}`}
+                src={item.img}
+                alt={item.alt}
+                widths={[240, 500]}
+                sizes="8rem"
+                ratio="1 / 1"
+                kind="Rendering"
+                aiGenerated={Boolean(item.img)}
+                compact
+              />
+              <div>
+                <h3>{item.title}</h3>
+                {item.text && <p class="muted">{item.text}</p>}
+                {item.ph && (
+                  <p>
+                    <Ph>{item.ph}</Ph>
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h3 {
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0;
+  }
+
+  /* Modelle */
+  .models {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .models__text {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+
+  .models__text h2 {
+    max-width: 12ch;
+  }
+
+  .variants {
+    margin-top: var(--space-s);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .variants__row {
+    display: grid;
+    gap: var(--space-3xs) var(--space-l);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .variants dt {
+    font-weight: var(--fw-semibold);
+  }
+
+  .variants dd {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .models__colors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+  }
+
+  .models__config {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+
+  .config {
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .config li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+    font-weight: var(--fw-medium);
+  }
+
+  .config__icons {
+    display: flex;
+    gap: var(--space-3xs);
+    min-width: 5.25rem;
+    color: var(--icon);
+  }
+
+  @media (min-width: 40em) {
+    .variants__row {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 56em) {
+    .models {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--space-l);
+      row-gap: var(--space-2xl);
+    }
+
+    .models__main {
+      grid-column: 1 / span 6;
+    }
+
+    .models__text {
+      grid-column: 8 / span 5;
+      align-self: center;
+    }
+
+    .models__colors {
+      grid-column: 1 / span 7;
+      gap: var(--space-l);
+    }
+
+    .models__config {
+      grid-column: 9 / span 4;
+      align-self: end;
+    }
+  }
+
+  /* Funktionsweise */
+  .how {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .how__head {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .functions {
+    display: grid;
+    gap: 0 var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .functions__item {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--space-3xs) var(--space-s);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+
+  .functions__icon {
+    grid-row: span 2;
+    color: var(--icon);
+  }
+
+  @media (min-width: 56em) {
+    .how__head {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .functions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 80em) {
+    .functions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Temperatur */
+  .temp {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .temp__text {
+    display: grid;
+    gap: var(--space-m);
+    max-width: 40rem;
+  }
+
+  .temp__icon {
+    color: var(--icon);
+  }
+
+  .temp__text h2 {
+    max-width: 13ch;
+  }
+
+  @media (min-width: 56em) {
+    .temp {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-3xl);
+    }
+  }
+
+  /* Technische Daten */
+  .specs {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .specs__head {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+    max-width: 26rem;
+  }
+
+  @media (min-width: 64em) {
+    .specs {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-3xl);
+    }
+
+    .specs__head {
+      position: sticky;
+      top: calc(var(--header-h) + 4.5rem);
+    }
+  }
+
+  /* Pflege */
+  .care {
+    display: grid;
+    gap: var(--space-l);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .care__body {
+    display: grid;
+    gap: var(--space-m);
+    max-width: var(--measure);
+  }
+
+  .care__list {
+    display: grid;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 64em) {
+    .care {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-3xl);
+    }
+  }
+
+  /* Trainer */
+  .trainer {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .trainer__img {
+    background: var(--color-weiss);
+  }
+
+  .trainer__text {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .trainer__text h2 {
+    max-width: 12ch;
+  }
+
+  @media (min-width: 56em) {
+    .trainer {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-3xl);
+    }
+  }
+
+  /* Zubehör */
+  .parts-shop {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .parts-shop__head {
+    display: grid;
+    gap: var(--space-s);
+    max-width: var(--measure);
+  }
+
+  .accessories {
+    display: grid;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .accessories__item {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-m);
+    align-items: center;
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .accessories__item h3 {
+    margin-bottom: var(--space-3xs);
+  }
+
+  @media (min-width: 48em) {
+    .accessories {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-xl);
+    }
+  }
+</style>

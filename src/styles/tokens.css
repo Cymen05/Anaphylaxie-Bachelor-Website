@@ -1,0 +1,110 @@
+/*
+  Design-Tokens: alle Farben, Schrift, Abstände und Radien an einer Stelle.
+  Wer hier einen Wert ändert, ändert ihn auf der ganzen Website.
+  Zum Ausprobieren gibt es das Dev-Tool oben links auf der Website (src/components/DevTool.astro).
+  Gefundene Werte von dort mit „CSS kopieren“ holen und hier einsetzen.
+
+  Kontrastregeln (WCAG AA, geprüft für die Standardwerte):
+  - Dunkelgrün, Grün und Sekundärtext sind auf Weiß, Hintergrund und Hellblau 1 lesbar.
+  - Sekundärtext nicht auf Hellblau 2 oder 3 setzen.
+  - Rot nur für Notfall-Themen. Auf Weiß, Hintergrund und Hellblau 1 auch als kleine Schrift lesbar.
+  - Hellblau 2 und 3 als Text nur auf Dunkelgrün. Auf hellen Flächen nur dekorativ.
+*/
+
+:root {
+  /* Farbkonzept (Stand 17.12.2026) */
+  --color-dunkelgruen: #194129;
+  --color-gruen: #2f5f30;
+  --color-rot: #b52519; /* nur für Notfall */
+  --color-hellblau-1: #dcebf1;
+  --color-hellblau-2: #c1dde7;
+  --color-hellblau-3: #9fc9d9;
+
+  /* Abgeleitete Töne */
+  --color-hintergrund: #f2f8fa; /* Seitenhintergrund, wie in der App */
+  --color-text-2: #4d6470; /* Sekundärtext, Blaugrau */
+  --color-salbei: #e9f0ea; /* Icon-Flächen, wie in der App */
+  --color-platzhalter: #e2ecf0; /* Flächen für fehlende Bilder */
+  --color-rot-dunkel: #8f1d14; /* Hover für Notfall-Buttons */
+  --color-weiss: #ffffff;
+
+  /* Rollen: welche Farbe wofür */
+  --bg: var(--color-hintergrund);
+  --surface: var(--color-weiss);
+  --surface-tint: var(--color-weiss);
+  --surface-accent: var(--color-hellblau-1);
+  --text: var(--color-dunkelgruen);
+  --text-muted: var(--color-text-2);
+  --link: var(--color-dunkelgruen);
+  --action: var(--color-dunkelgruen);
+  --action-hover: var(--color-gruen);
+  --action-text: var(--color-weiss);
+  --emergency: var(--color-rot);
+  --emergency-hover: var(--color-rot-dunkel);
+  --emergency-text: var(--color-weiss);
+  --line: color-mix(in srgb, var(--color-dunkelgruen) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-dunkelgruen) 32%, transparent);
+  --focus: var(--color-gruen);
+  --icon: var(--color-text-2); /* Linien-Icons im Text */
+
+  /* Schrift (lokal eingebunden, kein externer Dienst) */
+  --font-sans: 'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Größen: Überschriften wachsen mit Breite UND Höhe des Fensters, damit sie auf flachen Bildschirmen passen */
+  --heading-scale: 1;
+  --fs-xs: 0.875rem;
+  --fs-s: 0.9375rem;
+  --fs-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --fs-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --fs-h4: 1.125rem;
+  --fs-h3: calc(clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem) * var(--heading-scale));
+  --fs-h2: calc(clamp(2rem, 1.2rem + min(2.4vw, 3.6vh), 3.5rem) * var(--heading-scale));
+  --fs-h1: calc(clamp(2.375rem, 1.2rem + min(4.4vw, 6.4vh), 5.75rem) * var(--heading-scale));
+  --fs-display: calc(clamp(2.625rem, 1rem + min(6vw, 8.2vh), 7rem) * var(--heading-scale));
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heading: var(--fw-light);
+
+  --lh-tight: 1.06;
+  --lh-heading: 1.14;
+  --lh-body: 1.6;
+
+  /* Laufweite: Urbanist ist eng geschnitten, große Überschriften bekommen etwas mehr Luft */
+  --ls-display: 0.01em;
+  --ls-h1: 0.01em;
+  --ls-h2: 0.008em;
+  --ls-h3: 0.005em;
+
+  /* Abstände */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6.5rem;
+  --space-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --gutter: clamp(1rem, 0.4rem + 2.8vw, 3rem);
+
+  /* Breiten */
+  --max-width: 84rem;
+  --measure: 38rem;
+  --header-h: 4.25rem;
+
+  /* Radien */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+
+  /* Bewegung */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-m: 0.7s;
+}

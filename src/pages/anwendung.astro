@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Planned from '../components/Planned.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import videoStandbild from '../assets/renders/set-hell-karabiner-breit.jpg';
+import Icon from '../components/Icon.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+
+const sections = [
+  { id: 'autoinjektor', label: 'Autoinjektor anwenden' },
+  { id: 'notfall', label: 'Verhalten im Notfall' },
+  { id: 'icons', label: 'Icons erklärt' },
+  { id: 'video', label: 'Schulungsvideo' },
+  { id: 'infografik', label: 'Infografik' },
+];
+
+// Symbole aus der App (Entwurf). Die Linien-Icons hier sind vorläufig.
+const icons = [
+  { icon: 'lock', label: 'Verriegelt', ph: 'Bedeutung und wo das Symbol am Set erscheint' },
+  { icon: 'unlock', label: 'Entriegelt', ph: 'Bedeutung' },
+  { icon: 'injector', label: 'Autoinjektor', ph: 'Bedeutung auf dem Display' },
+  { icon: 'pill', label: 'Tablette', ph: 'Bedeutung auf dem Display' },
+  { icon: 'drop', label: 'Tropfen', ph: 'Bedeutung auf dem Display' },
+  { icon: 'person', label: 'Person', ph: 'Bedeutung auf dem Display' },
+] as const;
+---
+
+<BaseLayout title="Anwendung" description={`So öffnest du ${PRODUCT_NAME}, wendest den Autoinjektor an und verstehst die Symbole.`}>
+  <PageIntro
+    title="Anwendung"
+    lead={`Wie du ${PRODUCT_NAME} öffnest, den Autoinjektor anwendest und was die Symbole bedeuten.`}
+  />
+  <SectionNav items={sections} />
+
+  <div class="container page-sections">
+    <Planned
+      id="autoinjektor"
+      title="Autoinjektor anwenden"
+      text="Die Anleitung in Schritten entsteht zusammen mit unserem Pharmapartner. Sie gilt für den Autoinjektor in deinem Set."
+      todo={[
+        'Schritt-für-Schritt-Anleitung mit Illustrationen, passend zum eigenen Autoinjektor',
+        'Anleitung für die Variante mit Nasenspray',
+      ]}
+    />
+
+    <Planned id="notfall" title="Verhalten im Notfall" text="Was du tust, wenn eine schwere Reaktion beginnt.">
+      <p>
+        <a class="btn btn--emergency" href={url('/notfall/')}>
+          <Icon name="alert" />
+          Zum Verhalten im Notfall
+        </a>
+      </p>
+    </Planned>
+
+    <Planned id="icons" title="Icons erklärt" text="Diese Symbole siehst du am Set und auf dem Display.">
+      <dl class="def-list">
+        {
+          icons.map((item) => (
+            <div>
+              <dt class="icon-term">
+                <Icon name={item.icon} />
+                {item.label}
+              </dt>
+              <dd>
+                <span class="ph-text">[PLATZHALTER: {item.ph}]</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Planned>
+
+    <Planned id="video" title="Schulungsvideo" text="Im Video siehst du jeden Handgriff einmal in Ruhe.">
+      <ImagePlaceholder
+        motif="Schulungsvideo: Set öffnen und Autoinjektor anwenden"
+        src={videoStandbild}
+        alt="Standbild: das helle Set mit Karabiner vor grauem Hintergrund. Das Video folgt."
+        widths={[640, 960, 1280, 1920]}
+        sizes="(min-width: 56em) 55vw, 100vw"
+        ratio="16 / 9"
+        kind="Video"
+        aiGenerated
+      />
+    </Planned>
+
+    <Planned
+      id="infografik"
+      title="Infografik zum Download"
+      text="Alle Schritte auf einer Seite. Zum Ausdrucken für Schule, Büro oder Sporttasche."
+      todo={['Infografik als PDF']}
+    >
+      <p>
+        <span class="btn" aria-disabled="true">
+          <Icon name="download" />
+          PDF folgt
+        </span>
+      </p>
+    </Planned>
+  </div>
+</BaseLayout>
+
+<style>
+  .icon-term {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .icon-term :global(svg) {
+    flex: none;
+    color: var(--icon);
+  }
+</style>

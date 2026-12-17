@@ -1,0 +1,67 @@
+---
+// Geplanter Abschnitt einer Platzhalterseite: Überschrift, kurzer Text, was hier noch hinkommt.
+interface Props {
+  id: string;
+  title: string;
+  /** Kurzer Einleitungssatz (optional). */
+  text?: string;
+  /** Was in diesem Abschnitt noch fehlt. Erscheint als [PLATZHALTER: …]. */
+  todo?: string[];
+}
+
+const { id, title, text, todo = [] } = Astro.props;
+---
+
+<section class="planned" id={id} aria-labelledby={`${id}-titel`}>
+  <div class="planned__head">
+    <h2 id={`${id}-titel`}>{title}</h2>
+  </div>
+  <div class="planned__body">
+    {text && <p class="planned__text">{text}</p>}
+    <slot />
+    {
+      todo.length > 0 && (
+        <ul class="planned__todo">
+          {todo.map((item) => (
+            <li>
+              <span class="ph-text">[PLATZHALTER: {item}]</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .planned {
+    display: grid;
+    gap: var(--space-m) var(--space-xl);
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .planned h2 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+  }
+
+  .planned__body {
+    display: grid;
+    gap: var(--space-s);
+    max-width: var(--measure);
+  }
+
+  .planned__todo {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 56em) {
+    .planned {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+</style>

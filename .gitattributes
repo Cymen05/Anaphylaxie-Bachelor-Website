@@ -1,0 +1,6 @@
+# Zeilenenden einheitlich (LF), damit Windows und GitHub dasselbe sehen
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Planned from '../components/Planned.astro';
+import Icon from '../components/Icon.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Für Apotheken" description={`Informationen für Apotheken: Medikamente in ${PRODUCT_NAME} wechseln, Display aktualisieren, bestellen.`}>
+  <PageIntro
+    title="Für Apotheken"
+    lead={`Bei ${PRODUCT_NAME} wechseln nur Apotheken die Medikamente. Hier steht, wie das abläuft.`}
+  />
+
+  <div class="container page-sections">
+    <Planned
+      id="ablauf"
+      title="Ablauf beim Wechsel"
+      text="Die Kundin oder der Kunde bringt das Set und ein neues Rezept. Das Set lässt sich von Hand öffnen, ohne Werkzeug."
+      todo={['Schritt-für-Schritt-Anleitung für Apothekenteams']}
+    />
+    <Planned
+      id="display"
+      title="Display aktualisieren"
+      text="Nach dem Wechsel kommen die neuen Daten per NFC aufs Display."
+      todo={['Womit die Apotheke das Display bespielt: App oder eigenes Gerät']}
+    />
+    <Planned id="bestellung" title="Bestellung" todo={['Bezug von Sets, Mittelteilen, Deckeln und Ersatzteilen']} />
+    <Planned id="kontakt" title="Kontakt für Apotheken" text="Fragen zum Set, zum Wechsel oder zur Bestellung? Schreib uns.">
+      <p>
+        <a class="text-link" href={url('/kontakt/')}>
+          Zum Kontakt
+          <Icon name="arrow-right" />
+        </a>
+      </p>
+    </Planned>
+  </div>
+</BaseLayout>

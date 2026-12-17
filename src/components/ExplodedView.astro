@@ -1,0 +1,646 @@
+---
+// Explosionsansicht als Schema (SVG).
+// Beim Scrollen gehen die vier Teile nacheinander auseinander. Fährst du mit der Maus über ein Teil
+// oder einen Listeneintrag, hebt sich genau dieses Teil hervor. Ohne JavaScript und bei
+// "Bewegung reduzieren" ist die Ansicht einfach auseinandergezogen.
+// Wenn es ein echtes Explosions-Rendering gibt: Bild statt SVG einsetzen, die Liste bleibt.
+import { PRODUCT_NAME } from '../config/site';
+
+interface Props {
+  parts: { title: string; text: string }[];
+}
+
+const { parts } = Astro.props;
+const titleId = 'xv-titel';
+---
+
+<div class="xv" data-xv>
+  <div class="xv__stage">
+    <figure class="xv__figure">
+      <svg
+        class="xv__svg"
+        viewBox="0 0 440 620"
+        role="img"
+        aria-labelledby={titleId}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <title id={titleId}>
+          {`Explosionsansicht von ${PRODUCT_NAME}: oben die Kappe mit Schlaufe, daneben das Mittelteil mit dem Autoinjektor, in der Mitte das Gehäuse mit Display, unten die Drehkappe.`}
+        </title>
+
+        <!-- 2 Mittelteil: liegt hinter dem Gehäuse und gleitet zur Seite heraus -->
+        <g class="xv__part" data-part="2" style="--dx: 150; --dy: 0">
+          <rect class="xv__fill-salbei" x="140" y="208" width="60" height="246" rx="12" />
+          <rect class="xv__fill-white" x="153" y="224" width="34" height="168" rx="9" />
+          <rect class="xv__fill-hb2" x="160" y="250" width="20" height="44" rx="4" />
+          <path class="xv__detail" d="M160 318h20M160 330h20" />
+          <rect class="xv__fill-gruen" x="153" y="392" width="34" height="44" rx="9" />
+          <g class="xv__callout">
+            <path class="xv__leader" d="M206 330h22" />
+            <circle class="xv__badge" cx="242" cy="330" r="14" />
+            <text class="xv__num" x="242" y="335">2</text>
+          </g>
+        </g>
+
+        <!-- 3 Gehäuse mit Display -->
+        <g class="xv__part" data-part="3" style="--dx: 0; --dy: 0">
+          <rect class="xv__housing" x="124" y="200" width="92" height="262" />
+          <g class="xv__display">
+            <rect class="xv__screen" x="140" y="318" width="60" height="96" rx="6" />
+            <g class="xv__screen-lines">
+              <path d="M150 336h40" />
+              <path d="M150 350h30" />
+              <path d="M150 370h40" />
+              <path d="M150 384h22" />
+            </g>
+            <circle class="xv__fill-dark" cx="170" cy="400" r="2.5" />
+          </g>
+          <g class="xv__callout">
+            <path class="xv__leader" d="M92 290h32" />
+            <circle class="xv__badge" cx="78" cy="290" r="14" />
+            <text class="xv__num" x="78" y="295">3</text>
+          </g>
+        </g>
+
+        <!-- 1 Obere Kappe mit Schlaufe -->
+        <g class="xv__part" data-part="1" style="--dx: 0; --dy: -52">
+          <path
+            class="xv__strap"
+            fill-rule="evenodd"
+            d="M154 146V96a16 16 0 0 1 32 0v50ZM164 146V98a6 6 0 0 1 12 0v48Z"
+          />
+          <path class="xv__fill-white" d="M124 200v-22a46 46 0 0 1 92 0v22Z" />
+          <g class="xv__callout">
+            <path class="xv__leader" d="M92 172h32" />
+            <circle class="xv__badge" cx="78" cy="172" r="14" />
+            <text class="xv__num" x="78" y="177">1</text>
+          </g>
+        </g>
+
+        <!-- 4 Drehkappe -->
+        <g class="xv__part" data-part="4" style="--dx: 0; --dy: 52">
+          <path class="xv__fill-hb3" d="M124 462h92v22a46 46 0 0 1-92 0Z" />
+          <path class="xv__mark" d="M170 474l6 10h-12Z" />
+          <path class="xv__twist" d="M114 514q56 30 112 0" />
+          <path class="xv__twist" d="M218 506l8 8-11 3" />
+          <g class="xv__callout">
+            <path class="xv__leader" d="M92 492h32" />
+            <circle class="xv__badge" cx="78" cy="492" r="14" />
+            <text class="xv__num" x="78" y="497">4</text>
+          </g>
+        </g>
+
+        <!-- Unsichtbare Flächen für die Maus. Sie bewegen sich nicht mit, damit das Hovern nicht flackert. -->
+        <g class="xv__hits" aria-hidden="true">
+          <rect class="xv__hit" data-hit="1" x="56" y="16" width="176" height="184" />
+          <rect class="xv__hit" data-hit="3" x="56" y="200" width="176" height="262" />
+          <rect class="xv__hit" data-hit="2" x="232" y="200" width="196" height="262" />
+          <rect class="xv__hit" data-hit="4" x="56" y="462" width="176" height="140" />
+        </g>
+      </svg>
+      <figcaption class="xv__caption">
+        <span>Schematische Darstellung</span>
+        <button class="xv__toggle" type="button" aria-pressed="false" hidden>Alle Teile zeigen</button>
+      </figcaption>
+    </figure>
+
+    <ol class="xv__list">
+      {
+        parts.map((part, index) => (
+          <li class="xv__item" data-part={index + 1}>
+            <span class="xv__item-num" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3>{part.title}</h3>
+              <p>{part.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<style>
+  /* --t1 … --t4: wie weit ein Teil herausgezogen ist (0 = zusammengebaut, 1 = auseinander).
+     --xray: Gehäuse wird durchsichtig, solange das Mittelteil herausgleitet. */
+  .xv {
+    --t1: 1;
+    --t2: 1;
+    --t3: 1;
+    --t4: 1;
+    --xray: 0;
+    --xv-offset: 0px;
+  }
+
+  .xv__stage {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .xv__figure {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    margin: 0;
+  }
+
+  .xv__svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    max-height: 62svh;
+    overflow: visible;
+  }
+
+  .xv__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2xs) var(--space-s);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+  }
+
+  .xv__toggle {
+    padding: 0.4em 0.9em;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+  }
+
+  .xv__toggle:hover {
+    border-color: var(--color-dunkelgruen);
+  }
+
+  .xv__toggle[aria-pressed='true'] {
+    border-color: var(--color-dunkelgruen);
+    background: var(--color-dunkelgruen);
+    color: var(--color-weiss);
+  }
+
+  /* Teile */
+  .xv__part {
+    --t: 1;
+    transform: translate(calc(var(--dx) * var(--t) * 1px), calc(var(--dy) * var(--t) * 1px));
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .xv__hit {
+    fill: transparent;
+    stroke: none;
+    pointer-events: all;
+  }
+
+  .xv__part[data-part='1'] {
+    --t: var(--t1);
+  }
+
+  .xv__part[data-part='2'] {
+    --t: var(--t2);
+  }
+
+  .xv__part[data-part='3'] {
+    --t: var(--t3);
+  }
+
+  .xv__part[data-part='4'] {
+    --t: var(--t4);
+  }
+
+  .xv__part rect,
+  .xv__part path,
+  .xv__part circle {
+    stroke: var(--color-dunkelgruen);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    transition: stroke 0.3s ease;
+  }
+
+  .xv__fill-white,
+  .xv__housing {
+    fill: var(--color-weiss);
+  }
+
+  .xv__housing {
+    fill-opacity: calc(1 - 0.82 * var(--xray));
+  }
+
+  .xv__display {
+    opacity: calc(1 - 0.7 * var(--xray));
+  }
+
+  .xv__fill-salbei {
+    fill: var(--color-salbei);
+  }
+
+  .xv__fill-hb2,
+  .xv__strap {
+    fill: var(--color-hellblau-2);
+  }
+
+  .xv__fill-hb3 {
+    fill: var(--color-hellblau-3);
+  }
+
+  .xv__fill-gruen {
+    fill: var(--color-gruen);
+  }
+
+  .xv__fill-dark,
+  .xv__mark {
+    fill: var(--color-dunkelgruen);
+  }
+
+  .xv__part .xv__detail {
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  .xv__screen {
+    fill: var(--color-hellblau-1);
+  }
+
+  /* Display füllt sich, wenn das Gehäuse dran ist */
+  .xv__screen-lines path {
+    fill: none;
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--t3));
+  }
+
+  /* Drehkappe: Pfeil zeigt die Drehung, die Markierung wandert mit */
+  .xv__part .xv__twist {
+    fill: none;
+    stroke: var(--color-gruen);
+    opacity: var(--t4);
+  }
+
+  .xv__mark {
+    transform: translateX(calc(var(--t4) * 22px));
+  }
+
+  /* Nummern an den Teilen */
+  .xv__callout {
+    opacity: clamp(0, calc((var(--t) - 0.55) * 2.2), 1);
+  }
+
+  .xv__part .xv__leader {
+    fill: none;
+    stroke-width: 1.25;
+  }
+
+  .xv__part .xv__badge {
+    fill: var(--bg);
+    stroke-width: 1.5;
+  }
+
+  .xv__num {
+    fill: var(--color-dunkelgruen);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  /* Hervorheben: ein Teil aktiv, die anderen treten zurück.
+     Nur die Linien werden heller, die Flächen bleiben deckend (sonst schiene das Mittelteil durchs Gehäuse). */
+  .xv {
+    --xv-dim: color-mix(in srgb, var(--color-dunkelgruen) 28%, var(--bg));
+  }
+
+  .xv[data-active='1'] .xv__part:not([data-part='1']) :is(rect, path, circle),
+  .xv[data-active='2'] .xv__part:not([data-part='2']) :is(rect, path, circle),
+  .xv[data-active='3'] .xv__part:not([data-part='3']) :is(rect, path, circle),
+  .xv[data-active='4'] .xv__part:not([data-part='4']) :is(rect, path, circle) {
+    stroke: var(--xv-dim);
+  }
+
+  .xv[data-active='1'] .xv__part:not([data-part='1']) :is(.xv__num, .xv__mark, .xv__fill-dark),
+  .xv[data-active='2'] .xv__part:not([data-part='2']) :is(.xv__num, .xv__mark, .xv__fill-dark),
+  .xv[data-active='3'] .xv__part:not([data-part='3']) :is(.xv__num, .xv__mark, .xv__fill-dark),
+  .xv[data-active='4'] .xv__part:not([data-part='4']) :is(.xv__num, .xv__mark, .xv__fill-dark) {
+    fill: var(--xv-dim);
+  }
+
+  .xv[data-active='1'] .xv__part[data-part='1'] :is(rect, path, circle),
+  .xv[data-active='2'] .xv__part[data-part='2'] :is(rect, path, circle),
+  .xv[data-active='3'] .xv__part[data-part='3'] :is(rect, path, circle),
+  .xv[data-active='4'] .xv__part[data-part='4'] :is(rect, path, circle) {
+    stroke: var(--color-gruen);
+  }
+
+  .xv[data-active='1'] .xv__part[data-part='1'] .xv__badge,
+  .xv[data-active='2'] .xv__part[data-part='2'] .xv__badge,
+  .xv[data-active='3'] .xv__part[data-part='3'] .xv__badge,
+  .xv[data-active='4'] .xv__part[data-part='4'] .xv__badge {
+    fill: var(--color-dunkelgruen);
+  }
+
+  .xv[data-active='1'] .xv__part[data-part='1'] .xv__num,
+  .xv[data-active='2'] .xv__part[data-part='2'] .xv__num,
+  .xv[data-active='3'] .xv__part[data-part='3'] .xv__num,
+  .xv[data-active='4'] .xv__part[data-part='4'] .xv__num {
+    fill: var(--color-weiss);
+  }
+
+  /* Liste */
+  .xv__list {
+    padding: 0;
+    list-style: none;
+  }
+
+  .xv__item {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--line);
+    transition: opacity 0.3s ease;
+  }
+
+  .xv__item:first-child {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .xv__item h3 {
+    margin-bottom: var(--space-3xs);
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0;
+  }
+
+  .xv__item p {
+    color: var(--text-muted);
+  }
+
+  .xv__item-num {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid var(--color-dunkelgruen);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-semibold);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .xv[data-active] .xv__item {
+    opacity: 0.55;
+  }
+
+  .xv[data-active='1'] .xv__item[data-part='1'],
+  .xv[data-active='2'] .xv__item[data-part='2'],
+  .xv[data-active='3'] .xv__item[data-part='3'],
+  .xv[data-active='4'] .xv__item[data-part='4'] {
+    opacity: 1;
+  }
+
+  .xv[data-active='1'] .xv__item[data-part='1'] .xv__item-num,
+  .xv[data-active='2'] .xv__item[data-part='2'] .xv__item-num,
+  .xv[data-active='3'] .xv__item[data-part='3'] .xv__item-num,
+  .xv[data-active='4'] .xv__item[data-part='4'] .xv__item-num {
+    background: var(--color-dunkelgruen);
+    color: var(--color-weiss);
+  }
+
+  @media (min-width: 56em) {
+    .xv__stage {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-3xl);
+    }
+  }
+
+  /* Mit JavaScript und Bewegung: zusammengebaut starten, beim Scrollen auseinander */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .xv {
+      --t1: 0;
+      --t2: 0;
+      --t3: 0;
+      --t4: 0;
+    }
+
+    :global(.js) .xv__hit,
+    :global(.js) .xv__item {
+      cursor: pointer;
+    }
+
+    /* Große, ausreichend hohe Fenster: Bühne bleibt stehen, während du scrollst */
+    @media (min-width: 56em) and (min-height: 34em) {
+      :global(.js) .xv {
+        --stage-h: calc(100svh - var(--header-h) - var(--xv-offset));
+        height: calc(var(--stage-h) + 130svh);
+      }
+
+      :global(.js) .xv__stage {
+        position: sticky;
+        top: calc(var(--header-h) + var(--xv-offset));
+        height: var(--stage-h);
+        padding-block: var(--space-m);
+      }
+
+      :global(.js) .xv__figure {
+        height: 100%;
+        min-height: 0;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+
+      :global(.js) .xv__svg {
+        width: auto;
+        height: 100%;
+        max-height: none;
+        max-width: 100%;
+      }
+
+      :global(.js) .xv__item {
+        padding-block: clamp(var(--space-2xs), 2.2vh, var(--space-m));
+      }
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-xv]');
+  const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (root) {
+    const stage = root.querySelector<HTMLElement>('.xv__stage')!;
+    const figure = root.querySelector<HTMLElement>('.xv__figure')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.xv__toggle')!;
+    const parts = 4;
+
+    // Abschnitte der Scroll-Strecke: Teil 1, 2, 3, 4 nacheinander
+    const segments: [number, number][] = [
+      [0.04, 0.26],
+      [0.26, 0.52],
+      [0.52, 0.72],
+      [0.72, 0.94],
+    ];
+
+    const current = [0, 0, 0, 0];
+    let hover = 0; // Teil unter der Maus
+    let pinned = 0; // angetipptes Teil (Touch)
+    let forced = false; // Knopf "Alle Teile zeigen"
+    let scrollActive = 0;
+    let running = false;
+    let last = 0;
+    let visible = false;
+
+    const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const ease = (v: number) => v * v * (3 - 2 * v);
+
+    function progress(): number {
+      const vh = window.innerHeight;
+      const sticky = getComputedStyle(stage).position === 'sticky';
+      if (sticky) {
+        const rect = root!.getBoundingClientRect();
+        const top = parseFloat(getComputedStyle(stage).top) || 0;
+        const distance = rect.height - stage.offsetHeight;
+        return distance > 0 ? clamp((top - rect.top) / distance) : 1;
+      }
+      // Ohne feststehende Bühne: Fortschritt, während die Grafik durchs Fenster läuft
+      const r = figure.getBoundingClientRect();
+      const center = r.top + r.height / 2;
+      return clamp((vh * 0.85 - center) / (vh * 0.5));
+    }
+
+    function targets(p: number): number[] {
+      const focus = hover || pinned;
+      return segments.map(([a, b], i) => {
+        const fromScroll = ease(clamp((p - a) / (b - a)));
+        let t = forced ? 1 : fromScroll;
+        if (focus === i + 1) t = Math.max(t, 1) + (t >= 0.98 ? 0.14 : 0);
+        return t;
+      });
+    }
+
+    function activeFromScroll(p: number): number {
+      for (let i = 0; i < segments.length; i++) {
+        if (p >= segments[i][0] && p < segments[i][1]) return i + 1;
+      }
+      return 0;
+    }
+
+    function render() {
+      for (let i = 0; i < parts; i++) root!.style.setProperty(`--t${i + 1}`, current[i].toFixed(4));
+      const xray = Math.sin(Math.PI * clamp(current[1]));
+      root!.style.setProperty('--xray', xray.toFixed(4));
+      const active = hover || pinned || scrollActive;
+      if (active) root!.dataset.active = String(active);
+      else delete root!.dataset.active;
+    }
+
+    function frame(now: number) {
+      const dt = Math.min(64, now - (last || now));
+      last = now;
+      const p = progress();
+      scrollActive = forced ? 0 : activeFromScroll(p);
+      const goal = targets(p);
+      const k = 1 - Math.exp(-dt / 90);
+      let moving = false;
+      for (let i = 0; i < parts; i++) {
+        const d = goal[i] - current[i];
+        if (Math.abs(d) > 0.0005) {
+          current[i] += d * k;
+          moving = true;
+        } else current[i] = goal[i];
+      }
+      render();
+      if (moving) requestAnimationFrame(frame);
+      else running = false;
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      last = 0;
+      requestAnimationFrame(frame);
+    }
+
+    // Abstand der mitlaufenden Sprungnavigation, damit die Bühne darunter stehen bleibt
+    function measureOffset() {
+      const nav = document.querySelector<HTMLElement>('.section-nav');
+      const navSticky = nav && getComputedStyle(nav).position === 'sticky';
+      root!.style.setProperty('--xv-offset', navSticky ? `${nav!.offsetHeight}px` : '0px');
+    }
+
+    function setHover(n: number) {
+      hover = n;
+      if (motionOk.matches) start();
+      else render();
+    }
+
+    root.querySelectorAll<HTMLElement | SVGElement>('.xv__hit, .xv__item').forEach((el) => {
+      const n = Number(el.dataset.hit ?? el.dataset.part);
+      el.addEventListener('pointerenter', (e) => {
+        if ((e as PointerEvent).pointerType === 'mouse') setHover(n);
+      });
+      el.addEventListener('pointerleave', (e) => {
+        if ((e as PointerEvent).pointerType === 'mouse' && hover === n) setHover(0);
+      });
+      el.addEventListener('click', () => {
+        pinned = pinned === n ? 0 : n;
+        if (motionOk.matches) start();
+        else render();
+      });
+    });
+
+    toggle.addEventListener('click', () => {
+      forced = !forced;
+      toggle.setAttribute('aria-pressed', String(forced));
+      start();
+    });
+
+    function setup() {
+      if (motionOk.matches) {
+        toggle.hidden = false;
+        measureOffset();
+        start();
+      } else {
+        // Bewegung reduzieren: alles auseinander, nur Hervorheben
+        toggle.hidden = true;
+        forced = false;
+        for (let i = 0; i < parts; i++) current[i] = 1;
+        scrollActive = 0;
+        render();
+      }
+    }
+
+    new IntersectionObserver(
+      (entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && motionOk.matches) start();
+      },
+      { rootMargin: '20% 0px' },
+    ).observe(root);
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (visible && motionOk.matches) start();
+      },
+      { passive: true },
+    );
+
+    window.addEventListener('resize', () => {
+      measureOffset();
+      if (motionOk.matches) start();
+    });
+    motionOk.addEventListener('change', setup);
+    setup();
+  }
+</script>

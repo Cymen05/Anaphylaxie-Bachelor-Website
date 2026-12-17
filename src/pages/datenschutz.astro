@@ -1,0 +1,115 @@
+---
+// Datenschutzerklärung: Entwurf, nicht rechtlich geprüft. Vor dem Livegang von einer fachkundigen Person prüfen lassen.
+// Grundlage: statische Website auf GitHub Pages, keine Cookies, kein Tracking, Schrift lokal,
+// Kontaktformular öffnet nur das E-Mail-Programm, localStorage nur für das Dev-Werkzeug.
+// Wenn sich daran etwas ändert (z. B. Shop, Newsletter, Analyse), muss dieser Text angepasst werden.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Ph from '../components/Ph.astro';
+import { COMPANY_NAME, CONTACT_EMAIL, DEV_TOOL, PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Datenschutz" description={`Datenschutzerklärung von ${PRODUCT_NAME}.`}>
+  <PageIntro
+    title="Datenschutz"
+    lead="Kurz gesagt: Diese Website setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern. Stand: Dezember 2026. Entwurf, nicht rechtlich geprüft."
+  />
+  <div class="container page-sections">
+    <div class="prose">
+      <h2>1. Wer ist verantwortlich?</h2>
+      <p>
+        {COMPANY_NAME}<br />
+        <Ph>Vor- und Nachname der verantwortlichen Person</Ph><br />
+        <Ph>Straße, PLZ und Ort</Ph><br />
+        E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+      <p>Mehr Angaben findest du im <a href={url('/impressum/')}>Impressum</a>.</p>
+
+      <h2>2. Was beim Besuch dieser Website passiert</h2>
+      <p>
+        Die Website besteht aus festen Seiten. Es gibt kein Kundenkonto, keinen Shop und keinen Newsletter. Wir setzen
+        keine Cookies und keine Analyse- oder Werbedienste ein.
+      </p>
+      <p>
+        Die Schrift wird zusammen mit der Website ausgeliefert. Dein Browser lädt sie nicht von Google oder einem
+        anderen Anbieter.
+      </p>
+
+      <h2>3. Hosting bei GitHub Pages</h2>
+      <p>
+        Die Website liegt bei GitHub Pages. Anbieter ist die GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco,
+        CA 94107, USA.
+      </p>
+      <p>
+        Wenn du eine Seite aufrufst, verarbeitet GitHub technische Daten. Dazu gehören deine IP-Adresse, Datum und
+        Uhrzeit, die aufgerufene Seite und Angaben zu deinem Browser. GitHub speichert die IP-Adresse nach eigenen
+        Angaben aus Sicherheitsgründen. Ohne diese Daten kann die Seite nicht ausgeliefert werden.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist eine sichere und
+        zuverlässige Website. Die Daten können in die USA übertragen werden. GitHub ist dafür nach dem EU-US Data
+        Privacy Framework zertifiziert. Mehr dazu steht in der Datenschutzerklärung von GitHub.
+      </p>
+
+      <h2>4. Kontakt per E-Mail</h2>
+      <p>
+        Das Kontaktformular verschickt selbst nichts. Es öffnet dein E-Mail-Programm mit einer vorbereiteten
+        Nachricht. Erst wenn du sie abschickst, erhalten wir deine Angaben: Name, E-Mail-Adresse und Nachricht.
+      </p>
+      <p>
+        Wir nutzen diese Angaben nur, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um
+        eine Anfrage zu unserem Angebot geht. Sonst ist es Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse
+        ist, Anfragen zu beantworten. Wir löschen deine Nachricht, wenn deine Anfrage erledigt ist und keine
+        Aufbewahrungspflicht besteht.
+      </p>
+      <p>Bitte schick uns keine Gesundheitsdaten, die wir für deine Anfrage nicht brauchen.</p>
+      <p><Ph>Anbieter des E-Mail-Postfachs</Ph></p>
+
+      {
+        DEV_TOOL && (
+          <>
+            <h2>5. Speicher im Browser (Dev-Werkzeug)</h2>
+            <p>
+              Oben links gibt es ein Werkzeug zum Ausprobieren von Farben und Schriften. Wenn du es benutzt, speichert
+              dein Browser deine Einstellungen im lokalen Speicher (localStorage). Die Daten bleiben auf deinem Gerät.
+              Wir erhalten sie nicht.
+            </p>
+            <p>
+              Das Speichern ist nötig, damit das Werkzeug funktioniert, das du selbst aufrufst (§ 25 Abs. 2 Nr. 2
+              TDDDG). Mit „Alles zurücksetzen“ im Werkzeug oder über die Einstellungen deines Browsers löschst du die
+              Daten.
+            </p>
+          </>
+        )
+      }
+
+      <h2>{DEV_TOOL ? '6' : '5'}. Die App</h2>
+      <p>
+        Diese Website verarbeitet keine Daten aus der {PRODUCT_NAME}-App. Für die App gibt es eine eigene
+        Datenschutzerklärung. <Ph>Link zur Datenschutzerklärung der App</Ph>
+      </p>
+
+      <h2>{DEV_TOOL ? '7' : '6'}. Deine Rechte</h2>
+      <p>Du hast jederzeit das Recht auf:</p>
+      <ul>
+        <li>Auskunft über deine gespeicherten Daten (Art. 15 DSGVO)</li>
+        <li>Berichtigung falscher Daten (Art. 16 DSGVO)</li>
+        <li>Löschung (Art. 17 DSGVO)</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+      </ul>
+      <p>
+        Schreib uns dafür eine E-Mail. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren
+        (Art. 77 DSGVO). In Baden-Württemberg ist das der Landesbeauftragte für den Datenschutz und die
+        Informationsfreiheit.
+      </p>
+
+      <h2>{DEV_TOOL ? '8' : '7'}. Änderungen</h2>
+      <p>
+        Wenn sich die Website ändert, passen wir diese Erklärung an. Es gilt die Fassung, die hier veröffentlicht ist.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

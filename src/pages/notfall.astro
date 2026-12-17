@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Notice from '../components/Notice.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import { url } from '../lib/url';
+
+// Entwurf auf Basis der Begleit-App. Medizinisch prüfen lassen (interne Prüfliste).
+const signs = [
+  { area: 'Haut', items: 'Juckreiz, Quaddeln, Schwellungen' },
+  { area: 'Atmung', items: 'Enge im Hals, pfeifende Atmung, Atemnot' },
+  { area: 'Kreislauf', items: 'Schwindel, Herzrasen' },
+  { area: 'Magen und Darm', items: 'Übelkeit, Krämpfe, Erbrechen' },
+];
+
+const positions = [
+  { title: 'Hinlegen, Beine hoch', text: 'Solange die Atmung frei ist.' },
+  { title: 'Bei Atemnot aufsetzen', text: 'Aufrecht hinsetzen statt hinlegen.' },
+  { title: 'Bei Bewusstlosigkeit', text: 'In die stabile Seitenlage bringen.' },
+  { title: 'Nicht allein lassen', text: 'Eine Person bleibt dabei, bis Hilfe da ist.' },
+];
+---
+
+<BaseLayout
+  title="Verhalten im Notfall"
+  description="Was du bei einer schweren allergischen Reaktion tust: Adrenalin geben, 112 anrufen, richtig lagern."
+>
+  <PageIntro title="Verhalten im Notfall" tone="emergency">
+    <Notice tone="emergency" title="Konzepttext">
+      <p>
+        Im echten Notfall gilt dein ärztlicher Notfallplan. Ruf 112. Diese Seite ist ein Entwurf und noch nicht
+        medizinisch geprüft.
+      </p>
+    </Notice>
+  </PageIntro>
+
+  <!-- Die zwei ersten Schritte -->
+  <section class="first" aria-labelledby="erste-schritte">
+    <div class="container">
+      <h2 id="erste-schritte" class="first__title">Zuerst Adrenalin, dann 112.</h2>
+      <ol class="steps">
+        <li class="steps__item">
+          <span class="steps__number" aria-hidden="true">1</span>
+          <div class="steps__text">
+            <h3>Adrenalin geben</h3>
+            <p>Wende den Autoinjektor an, sobald eine schwere Reaktion beginnt.</p>
+            <a class="text-link" href={url('/anwendung/#autoinjektor')}>
+              So wendest du den Autoinjektor an
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+        </li>
+        <li class="steps__item">
+          <span class="steps__number" aria-hidden="true">2</span>
+          <div class="steps__text">
+            <h3>112 anrufen</h3>
+            <p>Ruf danach sofort den Notruf. Auch dann, wenn es dir besser geht.</p>
+            <p class="steps__call" aria-hidden="true">112</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Anzeichen -->
+  <section class="section section--tight" aria-labelledby="anzeichen">
+    <div class="container"><div class="split">
+      <div class="split__head">
+        <h2 id="anzeichen">Anzeichen erkennen</h2>
+        <p class="muted">Eine schwere Reaktion kann sich in wenigen Minuten entwickeln.</p>
+      </div>
+      <dl class="signs">
+        {
+          signs.map((sign) => (
+            <div class="signs__row">
+              <dt>{sign.area}</dt>
+              <dd>{sign.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div></div>
+  </section>
+
+  <!-- Lagerung -->
+  <section class="section section--tight" aria-labelledby="lagerung">
+    <div class="container"><div class="split">
+      <div class="split__head">
+        <h2 id="lagerung">Richtig lagern</h2>
+        <p class="muted">Bis der Rettungsdienst da ist.</p>
+      </div>
+      <ul class="positions">
+        {
+          positions.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p class="muted">{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div></div>
+  </section>
+
+  <!-- Zweite Gabe -->
+  <section class="section section--tight" aria-labelledby="zweite-gabe">
+    <div class="container"><div class="split">
+      <div class="split__head">
+        <h2 id="zweite-gabe">Wenn es nicht besser wird</h2>
+      </div>
+      <div class="split__body">
+        <p class="lead">
+          Wird es nach 5 bis 15 Minuten nicht besser, kann eine zweite Gabe nötig sein. Halte dich an deinen
+          Notfallplan.
+        </p>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Für Helfende -->
+  <section class="section section--tint" aria-labelledby="helfende">
+    <div class="container"><div class="split">
+      <div class="split__head">
+        <h2 id="helfende">Du hast ein Set gefunden?</h2>
+      </div>
+      <div class="split__body">
+        <p class="lead">
+          Ruf 112. Das Display am Set zeigt, was drin ist und wie es sich öffnet.
+        </p>
+        <p><Ph>Kurzanleitung für Helfende, abgestimmt mit dem Pharmapartner</Ph></p>
+        <p>
+          <a class="text-link" href={url('/anwendung/#infografik')}>
+            Infografik zum Ausdrucken
+            <Icon name="arrow-right" />
+          </a>
+        </p>
+      </div>
+    </div></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .first {
+    padding-bottom: var(--space-section);
+  }
+
+  .first__title {
+    max-width: 14ch;
+    margin-bottom: var(--space-xl);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-s);
+    padding: var(--space-m);
+    border: 2px solid var(--emergency);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+  }
+
+  .steps__number {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--emergency);
+    color: var(--emergency-text);
+    font-size: 1.5rem;
+    font-weight: var(--fw-bold);
+  }
+
+  .steps__text {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+  }
+
+  .steps__text h3 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+  }
+
+  .steps__call {
+    color: var(--emergency);
+    font-size: var(--fs-display);
+    font-weight: var(--fw-light);
+    line-height: 1;
+    letter-spacing: var(--ls-display);
+  }
+
+  @media (min-width: 48em) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .steps__item {
+      gap: var(--space-m);
+      padding: var(--space-l);
+    }
+  }
+
+  .split {
+    display: grid;
+    gap: var(--space-l);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .section--tint .split {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .split__head {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+  }
+
+  .split__head h2 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-medium);
+  }
+
+  .split__body {
+    display: grid;
+    gap: var(--space-m);
+    max-width: var(--measure);
+  }
+
+  .signs__row {
+    display: grid;
+    gap: var(--space-3xs) var(--space-l);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .signs__row:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .signs dt {
+    font-weight: var(--fw-semibold);
+  }
+
+  .signs dd {
+    margin: 0;
+  }
+
+  .positions {
+    display: grid;
+    gap: var(--space-m) var(--space-xl);
+    padding: 0;
+    list-style: none;
+  }
+
+  .positions h3 {
+    font-size: var(--fs-h4);
+    font-weight: var(--fw-semibold);
+  }
+
+  @media (min-width: 40em) {
+    .signs__row {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+
+    .positions {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .split {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-3xl);
+    }
+  }
+</style>

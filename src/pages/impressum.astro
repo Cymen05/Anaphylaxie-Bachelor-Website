@@ -1,0 +1,98 @@
+---
+// Impressum: Entwurf, nicht rechtlich geprüft. Vor dem Livegang von einer fachkundigen Person prüfen lassen.
+// Name und Anschrift fehlen noch (Platzhalter). Ohne echte Anschrift ist ein Impressum nicht vollständig.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Ph from '../components/Ph.astro';
+import { COMPANY_NAME, CONTACT_EMAIL, PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Impressum" description={`Impressum von ${PRODUCT_NAME}.`}>
+  <PageIntro title="Impressum" lead="Stand: Dezember 2026. Entwurf, nicht rechtlich geprüft." />
+  <div class="container page-sections">
+    <div class="prose">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        {COMPANY_NAME}<br />
+        <Ph>Vor- und Nachname der verantwortlichen Person oder Rechtsform</Ph><br />
+        <Ph>Straße und Hausnummer</Ph><br />
+        <Ph>PLZ und Ort</Ph><br />
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
+        Telefon: <Ph>Telefonnummer, optional</Ph>
+      </p>
+      <p>Am schnellsten erreichst du uns über das <a href={url('/kontakt/')}>Kontaktformular</a>.</p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>
+        <Ph>Vor- und Nachname</Ph><br />
+        Anschrift wie oben
+      </p>
+
+      <h2>Hinweis zum Projekt</h2>
+      <p>
+        {PRODUCT_NAME} ist ein studentisches Konzeptprojekt. Es ist kein zugelassenes Medizinprodukt und nicht für
+        echte Notfälle gedacht. Auf dieser Website wird nichts verkauft.
+      </p>
+      <p>
+        Im echten Notfall gilt dein ärztlicher Notfallplan. Ruf 112.
+      </p>
+
+      <h2>Inhalte dieser Website</h2>
+      <p>
+        Wir erstellen die Inhalte mit Sorgfalt. Für Richtigkeit, Vollständigkeit und Aktualität übernehmen wir keine
+        Gewähr. Die medizinischen Hinweise ersetzen keine Beratung durch Ärztin, Arzt oder Apotheke.
+      </p>
+      <p>
+        Für eigene Inhalte sind wir nach den allgemeinen Gesetzen verantwortlich. Erfahren wir von einem Rechtsverstoß,
+        entfernen wir den betreffenden Inhalt umgehend.
+      </p>
+
+      <h2>Links zu anderen Websites</h2>
+      <p>
+        Für Inhalte externer Websites sind deren Betreiber verantwortlich. Beim Setzen eines Links waren keine
+        Rechtsverstöße erkennbar. Werden uns Rechtsverstöße bekannt, entfernen wir den Link.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Texte, Grafiken und Bilder auf dieser Website sind urheberrechtlich geschützt. Wenn du sie verwenden möchtest,
+        frag uns bitte vorher.
+      </p>
+
+      <h2 id="bildnachweise">Bildnachweise</h2>
+      <ul>
+        <li>
+          Produktbilder: KI-generierte Visualisierungen des Teams, erstellt mit Vizcom und gekennzeichnet mit „AI
+          GENERATED“. Sie werden durch echte Renderings ersetzt. Ausschnitte daraus zeigen das Zubehör.
+        </li>
+        <li>
+          Reisefoto auf der Startseite: KI-generiert mit der Bildfunktion von Figma, gekennzeichnet mit „AI
+          GENERATED“.
+        </li>
+        <li>
+          Sportfoto auf der Startseite: „Running Fitness“ von David Marcu, über{' '}
+          <a href="https://stocksnap.io/photo/running-fitness-SA83WAUPEP">StockSnap</a>, Lizenz CC0.
+        </li>
+        <li>
+          Bürofoto auf der Startseite: „Macbook Laptop“ von Lauren Mancke, über{' '}
+          <a href="https://stocksnap.io/photo/macbook-laptop-F7OLW2SG0C">StockSnap</a>, Lizenz CC0.
+        </li>
+        <li>Prozessfoto unter „Über uns“: eigenes Foto des Teams.</li>
+        <li>App-Bildschirm: Entwurf des Teams.</li>
+        <li>Schrift: Urbanist, SIL Open Font License, lokal eingebunden.</li>
+      </ul>
+
+      <h2>Streitbeilegung</h2>
+      <p>
+        Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+        Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

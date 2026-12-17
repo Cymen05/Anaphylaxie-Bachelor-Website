@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/urbanist';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import DevTool from '../components/DevTool.astro';
+import { DEV_TOOL, PRODUCT_NAME, SITE_DESCRIPTION } from '../config/site';
+import { DEVTOOL_KEY } from '../lib/devtool-key';
+import { url } from '../lib/url';
+
+interface Props {
+  /** Seitentitel im Browser-Tab. Leer lassen auf der Startseite. */
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE_DESCRIPTION } = Astro.props;
+const fullTitle = title ? `${title} · ${PRODUCT_NAME}` : `${PRODUCT_NAME} · Notfallset für Menschen mit Anaphylaxierisiko`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Nicht in Suchmaschinen aufnehmen: Die Seite ist nur über den direkten Link gedacht. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f2f8fa" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <!-- Merkt sich vor dem ersten Zeichnen, dass JavaScript läuft (damit das mobile Menü nicht aufblitzt). -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {
+      DEV_TOOL && (
+        <script is:inline define:vars={{ key: DEVTOOL_KEY }}>
+          // Dev-Werkzeug: gespeicherte Testwerte vor dem ersten Zeichnen anwenden
+          try {
+            const saved = JSON.parse(localStorage.getItem(key) || 'null');
+            if (saved && saved.vars) {
+              for (const [name, value] of Object.entries(saved.vars)) {
+                if (name.startsWith('--')) document.documentElement.style.setProperty(name, String(value));
+              }
+              if (saved.rootSize) document.documentElement.style.fontSize = saved.rootSize + '%';
+            }
+          } catch (e) {}
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <main id="inhalt" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {DEV_TOOL && <DevTool />}
+    <script is:inline>
+      // Bewegung beim Hineinscrollen: Elemente mit data-reveal bekommen einmal die Klasse is-inview.
+      (() => {
+        const items = document.querySelectorAll('[data-reveal]');
+        if (!items.length) return;
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-inview'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-inview');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Planned from '../components/Planned.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout
+  title="Was ist Anaphylaxie?"
+  description="Anaphylaxie ist eine schwere allergische Reaktion. Anzeichen, Auslöser und was in ein Notfallset gehört."
+>
+  <PageIntro
+    title="Was ist Anaphylaxie?"
+    lead="Anaphylaxie ist eine schwere allergische Reaktion. Sie kann schnell lebensbedrohlich werden."
+  />
+
+  <div class="container page-sections">
+    <Planned
+      id="anzeichen"
+      title="Anzeichen"
+      text="Eine Reaktion kann Haut, Atmung, Kreislauf sowie Magen und Darm betreffen. Sie kann sich in wenigen Minuten entwickeln."
+    >
+      <p>
+        <a class="btn btn--emergency" href={url('/notfall/')}>
+          <Icon name="alert" />
+          Verhalten im Notfall
+        </a>
+      </p>
+    </Planned>
+
+    <Planned id="ausloeser" title="Auslöser" todo={['Häufige Auslöser, mit Quelle']} />
+
+    <Planned
+      id="notfallset"
+      title="Was in ein Notfallset gehört"
+      text="Laut Leitlinie gehören ein Adrenalin-Autoinjektor, ein Antihistaminikum und ein Kortisonpräparat dazu. Manche Menschen brauchen zusätzliche Medikamente."
+    >
+      <p>
+        <a class="text-link" href={url('/medikamente/')}>
+          Welche Medikamente ins Set passen
+          <Icon name="arrow-right" />
+        </a>
+      </p>
+    </Planned>
+
+    <Planned id="quellen" title="Quellen">
+      <ul class="sources">
+        <li>Ring, J. et al. (2021): S2k-Leitlinie zu Akuttherapie und Management der Anaphylaxie. <Ph>vollständige Quellenangabe</Ph></li>
+        <li><Ph>weitere Quellen, z. B. zu Auslösern und Häufigkeit</Ph></li>
+      </ul>
+    </Planned>
+  </div>
+</BaseLayout>
+
+<style>
+  .sources {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.25em;
+  }
+</style>

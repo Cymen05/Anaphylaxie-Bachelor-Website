@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Planned from '../components/Planned.astro';
+import { CONTACT_EMAIL, PRODUCT_NAME } from '../config/site';
+
+const topics = ['Feedback', 'Presse', 'Produkt live erleben', 'Apotheke', 'Sonstiges'];
+---
+
+<BaseLayout title="Kontakt" description={`Kontakt zu ${PRODUCT_NAME}: Presse, Feedback und Termine, um das Produkt live zu erleben.`}>
+  <PageIntro title="Kontakt" lead="Fragen, Feedback oder eine Presseanfrage? Schreib uns." />
+
+  <div class="container contact">
+    <form
+      class="contact-form"
+      action={`mailto:${CONTACT_EMAIL}`}
+      method="post"
+      enctype="text/plain"
+      data-contact-form
+      data-email={CONTACT_EMAIL}
+      aria-describedby="formular-hinweis"
+    >
+      <div class="field">
+        <label for="kontakt-name">Name</label>
+        <input id="kontakt-name" name="Name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="kontakt-email">E-Mail</label>
+        <input id="kontakt-email" name="E-Mail" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="kontakt-anliegen">Anliegen</label>
+        <select id="kontakt-anliegen" name="Anliegen">
+          {topics.map((topic) => <option>{topic}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="kontakt-nachricht">Nachricht</label>
+        <textarea id="kontakt-nachricht" name="Nachricht" rows="7" required></textarea>
+      </div>
+      <p class="form-note" id="formular-hinweis">
+        Beim Absenden öffnet sich dein E-Mail-Programm mit einer fertigen Nachricht. Du schickst sie selbst ab.
+        Die Website speichert nichts.
+      </p>
+      <button class="btn btn--primary" type="submit">Nachricht vorbereiten</button>
+    </form>
+
+    <div class="contact__topics">
+      <Planned
+        id="presse"
+        title="Presse"
+        text="Für Presseanfragen wähle im Formular „Presse“."
+        todo={['Pressekit: Bilder, Texte und Logo zum Download']}
+      />
+      <Planned
+        id="feedback"
+        title="Feedback"
+        text="Was fehlt dir? Was würdest du ändern? Jede Rückmeldung hilft uns, das Set besser zu machen."
+      />
+      <Planned
+        id="live-erleben"
+        title="Produkt live erleben"
+        text="Du möchtest das Set einmal in die Hand nehmen?"
+        todo={['Termine und Orte, z. B. Messen oder ein Showroom']}
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Baut aus dem Formular eine E-Mail und öffnet das Mailprogramm. Kein externer Dienst.
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const topic = form.querySelector<HTMLSelectElement>('#kontakt-anliegen');
+    const fromHash: Record<string, string> = {
+      '#presse': 'Presse',
+      '#feedback': 'Feedback',
+      '#live-erleben': 'Produkt live erleben',
+    };
+    if (topic && fromHash[location.hash]) topic.value = fromHash[location.hash];
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const subject = `${data.get('Anliegen')} – Nachricht über die Website`;
+      const body = [
+        `Name: ${data.get('Name')}`,
+        `E-Mail: ${data.get('E-Mail')}`,
+        `Anliegen: ${data.get('Anliegen')}`,
+        '',
+        String(data.get('Nachricht') ?? ''),
+      ].join('\n');
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-section);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+    max-width: 36rem;
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  label {
+    font-weight: var(--fw-semibold);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7em 0.9em;
+    border: 1.5px solid var(--color-text-2);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 1px;
+  }
+
+  .form-note {
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
+
+  .contact-form .btn {
+    justify-self: start;
+  }
+
+  .contact__topics :global(.planned) {
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+    padding-block: var(--space-l);
+  }
+
+  .contact__topics :global(.planned:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 64em) {
+    .contact {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: var(--space-3xl);
+    }
+  }
+</style>

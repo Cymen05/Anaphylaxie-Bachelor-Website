@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Ph from '../components/Ph.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="Hilfe & FAQ" description={`Antworten auf häufige Fragen zu ${PRODUCT_NAME}.`}>
+  <PageIntro title="Hilfe & FAQ" lead="Antworten auf häufige Fragen. Deine Frage ist nicht dabei? Schreib uns." />
+
+  <div class="container page-sections">
+    <div class="faq">
+      <details>
+        <summary>Kann ich die Medikamente selbst wechseln?</summary>
+        <div class="faq__answer">
+          <p>
+            Nein. Den Wechsel übernimmt die Apotheke. <a href={url('/medikamente/#wechsel')}>So läuft der Wechsel ab.</a>
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary>Brauche ich die App?</summary>
+        <div class="faq__answer">
+          <p>Das Display ist auch ohne Handy lesbar. Mit der App überträgst du neue Daten aufs Display.</p>
+          <p><Ph>Ob das Set ganz ohne App nutzbar ist</Ph></p>
+        </div>
+      </details>
+      <details>
+        <summary>Darf ich das Set ins Flugzeug mitnehmen?</summary>
+        <div class="faq__answer"><p><Ph>Antwort, mit Quelle</Ph></p></div>
+      </details>
+      <details>
+        <summary>Was mache ich, wenn das Display nichts mehr anzeigt?</summary>
+        <div class="faq__answer"><p><Ph>Antwort</Ph></p></div>
+      </details>
+      <details>
+        <summary>Wie oft muss ich die Medikamente wechseln?</summary>
+        <div class="faq__answer"><p><Ph>Antwort: abhängig vom Ablaufdatum, Erinnerung in der App</Ph></p></div>
+      </details>
+      <details>
+        <summary>Übernimmt die Krankenkasse die Kosten?</summary>
+        <div class="faq__answer"><p><Ph>Antwort</Ph></p></div>
+      </details>
+      <details>
+        <summary>Wie reinige ich das Set?</summary>
+        <div class="faq__answer">
+          <p><a href={url('/produkt/#pflege')}>Zu Reinigung und Pflege</a></p>
+        </div>
+      </details>
+    </div>
+    <p class="faq__more">
+      Noch Fragen? <a href={url('/kontakt/')}>Schreib uns.</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .faq {
+    max-width: 52rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+    font-size: var(--fs-lead);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    flex: none;
+    font-size: 1.5em;
+    font-weight: var(--fw-light);
+    line-height: 1;
+  }
+
+  details[open] summary::after {
+    content: '–';
+  }
+
+  .faq__answer {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: var(--measure);
+    padding-bottom: var(--space-m);
+  }
+
+  .faq__more {
+    margin-top: var(--space-xl);
+  }
+</style>

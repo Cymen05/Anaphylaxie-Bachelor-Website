@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Planned from '../components/Planned.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+
+const sections = [
+  { id: 'medikamente', label: 'Integrierbare Medikamente' },
+  { id: 'lagerung', label: 'Lagerung' },
+  { id: 'wechsel', label: 'Wechsel in der Apotheke' },
+  { id: 'nachbestellung', label: 'Nachbestellung' },
+  { id: 'apotheken', label: 'Apotheken in der Nähe' },
+  { id: 'kosten', label: 'Kosten und Arztgespräch' },
+];
+---
+
+<BaseLayout title="Medikamente" description={`Welche Medikamente in ${PRODUCT_NAME} passen, wie sie gelagert und gewechselt werden.`}>
+  <PageIntro
+    title="Medikamente"
+    lead="Welche Medikamente ins Set passen, wie sie gelagert werden und warum nur Apotheken sie wechseln."
+  />
+  <SectionNav items={sections} />
+
+  <div class="container page-sections">
+    <Planned
+      id="medikamente"
+      title="Integrierbare Medikamente"
+      text="Ein Notfallset bei Anaphylaxie enthält in Deutschland in der Regel drei Dinge: einen Adrenalin-Autoinjektor, ein Antihistaminikum und ein Kortisonpräparat."
+      todo={['Ob weitere Medikamente passen, z. B. ein Asthmaspray mit Salbutamol']}
+    >
+      <dl class="def-list">
+        <div>
+          <dt>Adrenalin</dt>
+          <dd>Als Autoinjektor, eigens gefertigt von unserem Pharmapartner. Oder als Nasenspray, zum Beispiel neffy.</dd>
+        </div>
+        <div>
+          <dt>Antihistaminikum</dt>
+          <dd>Als Tabletten, zum Beispiel mit Cetirizin, Loratadin oder Desloratadin. Oder als Tropfen, zum Beispiel mit Dimetinden.</dd>
+        </div>
+        <div>
+          <dt>Kortison</dt>
+          <dd>Als Tabletten, zum Beispiel mit Prednisolon.</dd>
+        </div>
+      </dl>
+      <p class="muted">Welche Medikamente und welche Dosis du brauchst, legt deine Ärztin oder dein Arzt fest.</p>
+    </Planned>
+
+    <Planned
+      id="lagerung"
+      title="Lagerung"
+      text="Viele Notfallmedikamente dürfen nicht über 25 °C gelagert werden. Einige brauchen Schutz vor Licht. Die Lagerhinweise in der Packungsbeilage gelten weiter."
+      todo={['Lagerhinweise je Medikament, aus den Fachinformationen']}
+    >
+      <p>
+        <a class="text-link" href={url('/produkt/#technische-daten')}>
+          Wie gut das Set vor Hitze schützt
+          <Icon name="arrow-right" />
+        </a>
+      </p>
+    </Planned>
+
+    <Planned id="wechsel" title="Wechsel nur durch Apotheken" text="Nur Apotheken wechseln die Medikamente in deinem Set. So läuft es ab:">
+      <ol class="exchange">
+        <li><strong>Set und neues Rezept mitbringen.</strong> Zum Beispiel, wenn ein Ablaufdatum näher rückt.</li>
+        <li><strong>Wechsel vor Ort.</strong> Die Apotheke öffnet das Set von Hand und setzt das neue Medikament ein.</li>
+        <li><strong>Display neu bespielen.</strong> Die neuen Daten kommen per NFC aufs Display.</li>
+      </ol>
+      <p><Ph>Warum der Wechsel in die Apotheke gehört (rechtlicher Hintergrund)</Ph></p>
+    </Planned>
+
+    <Planned
+      id="nachbestellung"
+      title="Nachbestellung"
+      text="Die App erinnert dich, bevor ein Medikament abläuft."
+      todo={['Wie Nachbestellung abläuft: Rezept, Erinnerung in der App, Apotheke']}
+    />
+
+    <Planned
+      id="apotheken"
+      title="Apotheken in der Nähe"
+      text={`Hier findest du bald Apotheken, die ${PRODUCT_NAME} kennen und befüllen.`}
+      todo={['Liste oder Suche teilnehmender Apotheken, ohne externe Kartendienste']}
+    >
+      <p>
+        <a class="text-link" href={url('/apotheken/')}>
+          Informationen für Apotheken
+          <Icon name="arrow-right" />
+        </a>
+      </p>
+    </Planned>
+
+    <Planned
+      id="kosten"
+      title="Kostenübernahme und Arztgespräch"
+      text="Zeig diese Seite deiner Ärztin oder deinem Arzt. So könnt ihr gemeinsam klären, welche Ausstattung zu dir passt."
+      todo={['Ob und wie Krankenkassen die Kosten übernehmen', 'Infoblatt für Ärztinnen und Ärzte zum Download']}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .exchange {
+    display: grid;
+    gap: var(--space-xs);
+    padding-left: 1.25em;
+  }
+</style>

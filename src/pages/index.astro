@@ -1,0 +1,796 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Render from '../components/Render.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import Icon from '../components/Icon.astro';
+import Ph from '../components/Ph.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+import setDunkelBreit from '../assets/renders/set-dunkel-karabiner-breit.jpg';
+import fotoSport from '../assets/fotos/alltag-sport.jpg';
+import fotoReise from '../assets/fotos/alltag-reise.jpg';
+import fotoBuero from '../assets/fotos/alltag-buero.jpg';
+import appMehr from '../assets/app/app-mehr.png';
+
+const benefits = [
+  {
+    title: 'Ein Set statt vieler Teile',
+    text: 'Autoinjektor, Tabletten und Tropfen haben feste Plätze in einer Hülle. Nichts fliegt lose in der Tasche herum.',
+  },
+  {
+    title: 'Geschützt vor Hitze und Licht',
+    text: 'Manche Notfallmedikamente dürfen nicht über 25 °C gelagert werden und brauchen Lichtschutz. Die isolierte Hülle schirmt sie ab.',
+  },
+  {
+    title: 'Verständlich für Helfende',
+    text: 'Das Display zeigt, was im Set steckt und wie es sich öffnet. Auch ohne Handy.',
+  },
+  {
+    title: 'Mit der App im Blick',
+    text: 'Die App erinnert dich an Ablaufdaten und hält deinen Notfallpass bereit.',
+  },
+];
+
+const comparison = [
+  {
+    before: 'Autoinjektor, Blister und Glasfläschchen liegen lose in einer großen Tasche.',
+    after: 'Alles steckt in einer kompakten Hülle mit festen Plätzen.',
+  },
+  {
+    before: 'Im Sommer kommen Kühltasche und Kühlakkus dazu.',
+    after: 'Die Isolierung ist im Gehäuse eingebaut.',
+  },
+  {
+    before: 'Ein selbst geschriebener Zettel erklärt Ersthelfenden, was zu tun ist.',
+    after: 'Das Display zeigt die wichtigsten Hinweise direkt am Set.',
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-titel">
+    <div class="hero__text">
+      <h1 id="hero-titel">Unauffällig im Alltag. Bereit im Notfall.</h1>
+      <p class="lead">
+        {PRODUCT_NAME} ist ein tragbares Notfallset für Menschen mit Anaphylaxierisiko. Adrenalin und
+        Begleitmedikamente stecken in einer isolierten Hülle. Das Display zeigt, was drin ist.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={url('/produkt/')}>
+          Produkt entdecken
+          <Icon name="arrow-right" />
+        </a>
+        <a class="text-link" href={url('/produkt/#funktionsweise')}>
+          So funktioniert es
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <Render
+        src={setDunkelBreit}
+        alt={`${PRODUCT_NAME} in Anthrazit mit Karabiner und Stoffschlaufe. Auf dem Display steht: Adrenaline Auto-Injector, Contains Epinephrine, Expiry Date 31.08.2028, Twist ends to unlock/use.`}
+        widths={[640, 960, 1280, 1643]}
+        sizes="(min-width: 56em) 50vw, 100vw"
+        position="50% 50%"
+        fill
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- Nutzen -->
+  <section class="section" aria-labelledby="nutzen-titel">
+    <div class="container benefits">
+      <div class="benefits__intro">
+        <h2 id="nutzen-titel">Alles, was im Ernstfall zählt. An einem Ort.</h2>
+        <p class="lead muted">
+          Wer ein Anaphylaxierisiko hat, trägt sein Notfallset jeden Tag bei sich. {PRODUCT_NAME} macht das
+          leichter.
+        </p>
+      </div>
+      <ol class="benefits__list" data-reveal="lines">
+        {
+          benefits.map((item, index) => (
+            <li class="benefits__item" style={`--i: ${index}`}>
+              <span class="benefits__number" aria-hidden="true">
+                <span class="benefits__digits">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </span>
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Vorteile gegenüber bisherigen Lösungen -->
+  <section class="section section--tint" aria-labelledby="vorteile-titel">
+    <div class="container compare">
+      <div class="compare__head">
+        <h2 id="vorteile-titel">Was sich gegenüber heute ändert</h2>
+        <figure class="quote">
+          <blockquote>
+            <p>
+              „Dieses ganze Set trage ich täglich zu jedem Zeitpunkt mit mir. Also ich lasse es NIE Zuhause.“
+            </p>
+          </blockquote>
+          <figcaption>
+            Person mit Anaphylaxierisiko, Interview <Ph>Freigabe des Zitats einholen</Ph>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="compare__rows" data-reveal="checks">
+        <div class="compare__labels" aria-hidden="true">
+          <span class="label">Heute</span>
+          <span class="label">Mit {PRODUCT_NAME}</span>
+        </div>
+        {
+          comparison.map((row, index) => (
+            <div class="compare__row" style={`--i: ${index}`}>
+              <p class="compare__before">
+                <span class="visually-hidden">Heute: </span>
+                {row.before}
+              </p>
+              <p class="compare__after">
+                <Icon name="check" class="compare__icon" />
+                <span>
+                  <span class="visually-hidden">Mit {PRODUCT_NAME}: </span>
+                  {row.after}
+                </span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Alltagssituationen -->
+  <section class="section" aria-labelledby="alltag-titel">
+    <div class="container">
+      <div class="situations__intro">
+        <h2 id="alltag-titel">Dabei, wo du bist.</h2>
+        <p class="lead muted">Beim Sport, auf Reisen, im Büro. Das Set passt sich deinem Tag an.</p>
+      </div>
+
+      <article class="situation situation--wide">
+        <ImagePlaceholder
+          motif="Person beim Laufen, das Set hängt mit Karabiner am Rucksackgurt"
+          src={fotoSport}
+          alt="Zwei Menschen laufen einen steinigen Waldweg hinauf."
+          position="50% 60%"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 84rem) 80rem, 100vw"
+          ratio="21 / 9"
+          class="situation__img situation__img--wide"
+          data-reveal="wipe"
+        />
+        <div class="situation__text">
+          <h3><Icon name="run" class="situation__icon" /> Sport</h3>
+          <p>
+            Mit dem Karabiner hängt das Set am Rucksack oder an der Sporttasche. Kommt es zu einer Reaktion, ist
+            es sofort greifbar. Auch andere finden es schnell.
+          </p>
+        </div>
+      </article>
+
+      <div class="situations__pair">
+        <article class="situation">
+          <ImagePlaceholder
+            motif="Set im Handgepäck am Flughafen, daneben Reisepass und Boardingpass"
+            src={fotoReise}
+            alt="Ein Rucksack steht auf einer Bank am Flughafen. In der Außentasche stecken Reisepass und Bordkarte."
+            widths={[480, 720, 1024]}
+            sizes="(min-width: 48em) 55vw, 100vw"
+            ratio="4 / 5"
+            aiGenerated
+            class="situation__img"
+            data-reveal="wipe"
+          />
+          <div class="situation__text">
+            <h3><Icon name="plane" class="situation__icon" /> Reisen</h3>
+            <p>
+              Für lange Tage unterwegs zählen Stauraum und Kühlung. Pack das Set ins Handgepäck und nimm ein
+              ärztliches Attest mit.
+            </p>
+          </div>
+        </article>
+
+        <article class="situation situation--offset">
+          <ImagePlaceholder
+            motif="Set auf dem Schreibtisch neben Laptop und Kaffeetasse"
+            src={fotoBuero}
+            alt="Schreibtisch von oben: aufgeklappter Laptop, eine Tasse Kaffee, Stifte und Haftnotizen."
+            widths={[480, 638]}
+            sizes="(min-width: 48em) 40vw, 100vw"
+            ratio="1 / 1"
+            class="situation__img"
+            data-reveal="wipe"
+          />
+          <div class="situation__text">
+            <h3><Icon name="briefcase" class="situation__icon" /> Büro</h3>
+            <p>
+              In der Uni, bei der Arbeit, beim Einkaufen: Das Set sieht nicht nach Klinik aus. Es steckt in der
+              Jacke oder hängt an der Tasche.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--tight" aria-labelledby="stimmen-titel">
+    <div class="container voices">
+      <div class="voices__head">
+        <h2 id="stimmen-titel">Stimmen</h2>
+        <p class="muted">Hier erzählen bald Menschen, wie sie {PRODUCT_NAME} im Alltag nutzen.</p>
+      </div>
+      <div class="voices__list">
+        <figure class="voice voice--main">
+          <blockquote>
+            <p><Ph>Testimonial 1: Zitat einer Testperson aus dem Alltag</Ph></p>
+          </blockquote>
+          <figcaption><Ph>Vorname, Kontext (z. B. Sport) – nur mit Einverständnis</Ph></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote>
+            <p><Ph>Testimonial 2: Zitat, z. B. von einer Begleitperson</Ph></p>
+          </blockquote>
+          <figcaption><Ph>Vorname, Kontext</Ph></figcaption>
+        </figure>
+        <figure class="voice">
+          <blockquote>
+            <p><Ph>Testimonial 3: Zitat, z. B. aus einer Apotheke</Ph></p>
+          </blockquote>
+          <figcaption><Ph>Name, Apotheke</Ph></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hinweis auf die App -->
+  <section class="section section--accent" aria-labelledby="app-titel">
+    <div class="container app-teaser">
+      <div class="app-teaser__media parallax" style="--parallax: 1.75rem">
+        <ImagePlaceholder
+          motif="App-Bildschirm „Mehr“"
+          src={appMehr}
+          alt="App-Bildschirm „Mehr“: Notfallpass, Notfallkontakt und Sprache. Darunter Infos zu Anaphylaxie, Schulungsvideo, Reisemodus, Community und Onlineshop. Unten die Navigation mit einem roten Notfallknopf in der Mitte."
+          widths={[480, 780]}
+          sizes="17rem"
+          ratio="780 / 1688"
+          kind="Screenshot"
+          contain
+          chip="top"
+          class="app-teaser__phone"
+        />
+      </div>
+      <div class="app-teaser__text">
+        <h2 id="app-titel">Die App zum Set.</h2>
+        <p class="lead">
+          Die App weiß, was in deinem Set steckt. Sie erinnert dich an Ablaufdaten und überträgt alle Infos per
+          NFC aufs Display.
+        </p>
+        <ul class="app-teaser__features">
+          <li><Icon name="bell" /> Erinnerungen an Ablaufdaten</li>
+          <li><Icon name="card" /> Notfallpass mit deinen Daten</li>
+          <li><Icon name="users" /> Notfallkontakte, direkt erreichbar</li>
+          <li><Icon name="nfc" /> Display per NFC aktualisieren</li>
+        </ul>
+        <div class="app-teaser__actions">
+          <a class="btn btn--primary" href={url('/app/')}>
+            Mehr zur App
+            <Icon name="arrow-right" />
+          </a>
+          <span class="btn" aria-disabled="true">iOS · bald verfügbar</span>
+          <span class="btn" aria-disabled="true">Android · bald verfügbar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero__text {
+    display: grid;
+    align-content: center;
+    gap: clamp(var(--space-s), 2.6vh, var(--space-m));
+    padding: clamp(2.5rem, 7vh, 6rem) var(--gutter);
+  }
+
+  .hero h1 {
+    max-width: 12ch;
+    font-size: var(--fs-display);
+    letter-spacing: var(--ls-display);
+    hyphens: manual;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+    margin-top: var(--space-xs);
+  }
+
+  .hero__media {
+    height: max(22rem, min(125vw, 80svh));
+    overflow: hidden;
+  }
+
+  @media (min-width: 56em) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      /* Passt in eine Bildschirmhöhe; wächst nur, wenn der Text mehr Platz braucht */
+      min-height: clamp(30rem, calc(100svh - var(--header-h)), 60rem);
+    }
+
+    .hero__text {
+      padding-left: max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+      padding-right: var(--space-xl);
+    }
+
+    .hero h1 {
+      max-width: 13ch;
+    }
+
+    .hero__media {
+      height: auto;
+      min-height: 0;
+    }
+  }
+
+  /* Hero-Animation: Text steigt auf, Bild öffnet sich, das Set pendelt am Karabiner aus */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__text > * {
+      animation: hero-rise 0.9s var(--ease-out) both;
+    }
+
+    .hero__text > :nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .hero__text > :nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .hero__media :global(.render__frame) {
+      animation: hero-reveal 1.1s var(--ease-out) both;
+    }
+
+    .hero__media :global(.render__img) {
+      transform-origin: 50% -12%;
+      animation: hero-swing 3.4s ease-in-out 0.2s both;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes hero-reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes hero-swing {
+    0% {
+      transform: scale(1.06) rotate(2deg);
+    }
+    22% {
+      transform: scale(1.045) rotate(-1.3deg);
+    }
+    44% {
+      transform: scale(1.03) rotate(0.7deg);
+    }
+    66% {
+      transform: scale(1.015) rotate(-0.3deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  /* Nutzen */
+  .benefits {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .benefits__intro {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+
+  .benefits__intro h2 {
+    max-width: 14ch;
+  }
+
+  .benefits__list {
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .benefits__item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-2xs) var(--space-m);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .benefits__number {
+    grid-row: span 2;
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.3em;
+  }
+
+  .benefits__item p {
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 64em) {
+    .benefits {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-3xl);
+    }
+
+    .benefits__intro {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-xl));
+    }
+
+    .benefits__item {
+      grid-template-columns: 3rem minmax(0, 0.9fr) minmax(0, 1.1fr);
+      padding-block: var(--space-l);
+    }
+
+    .benefits__number {
+      grid-row: auto;
+    }
+  }
+
+  .benefits__digits {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .benefits__digits > span {
+    display: block;
+  }
+
+  /* Linien ziehen sich auf, die Nummern rollen hoch */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .benefits__list[data-reveal] .benefits__item {
+      position: relative;
+      border-bottom-color: transparent;
+    }
+
+    :global(.js) .benefits__list[data-reveal] .benefits__item::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 1px;
+      background: var(--line);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 1.2s var(--ease-out) calc(var(--i) * 0.14s);
+    }
+
+    :global(.js) .benefits__list[data-reveal] .benefits__digits > span {
+      translate: 0 110%;
+      transition: translate 0.8s var(--ease-out) calc(0.2s + var(--i) * 0.14s);
+    }
+
+    :global(.js) .benefits__list.is-inview .benefits__item::after {
+      transform: none;
+    }
+
+    :global(.js) .benefits__list.is-inview .benefits__digits > span {
+      translate: 0 0;
+    }
+  }
+
+  /* Vergleich heute / mit Produkt */
+  .compare {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .compare__head {
+    display: grid;
+    gap: var(--space-xl);
+    align-content: start;
+  }
+
+  .compare__head h2 {
+    max-width: 14ch;
+  }
+
+  .quote blockquote p {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-light);
+    line-height: 1.35;
+  }
+
+  .quote figcaption {
+    margin-top: var(--space-s);
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
+
+  .compare__labels {
+    display: none;
+  }
+
+  .compare__row {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--line);
+  }
+
+  .compare__row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .compare__before {
+    color: var(--text-muted);
+  }
+
+  .compare__after {
+    display: flex;
+    gap: var(--space-xs);
+    font-weight: var(--fw-medium);
+  }
+
+  .compare__icon {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--icon);
+  }
+
+  /* Haken zeichnen sich nacheinander */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .compare__rows[data-reveal] .compare__icon :global(path) {
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
+      transition: stroke-dashoffset 0.7s var(--ease-out) calc(0.25s + var(--i) * 0.2s);
+    }
+
+    :global(.js) .compare__rows.is-inview .compare__icon :global(path) {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (min-width: 48em) {
+    .compare__labels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-l);
+      padding-bottom: var(--space-s);
+    }
+
+    .compare__row {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-l);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .compare {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-3xl);
+    }
+  }
+
+  /* Alltagssituationen */
+  .situations__intro {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .situation {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+
+  .situation__img--wide {
+    aspect-ratio: 4 / 3 !important;
+  }
+
+  .situation__text {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: var(--measure);
+  }
+
+  .situation__text h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .situation__icon {
+    flex: none;
+    color: var(--icon);
+  }
+
+  .situation__text p {
+    color: var(--text-muted);
+  }
+
+  .situations__pair {
+    display: grid;
+    gap: var(--space-2xl);
+    margin-top: var(--space-2xl);
+  }
+
+  @media (min-width: 48em) {
+    .situation__img--wide {
+      aspect-ratio: 21 / 9 !important;
+    }
+
+    .situation--wide .situation__text {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-l);
+      max-width: none;
+    }
+
+    .situations__pair {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .situation--offset {
+      margin-top: var(--space-3xl);
+    }
+  }
+
+  /* Stimmen */
+  .voices {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .voices__head {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+  }
+
+  .voices__list {
+    display: grid;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .voice {
+    display: grid;
+    gap: var(--space-s);
+    padding-block: var(--space-l);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .voice blockquote p {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-light);
+    line-height: 1.35;
+  }
+
+  .voice figcaption {
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
+
+  @media (min-width: 48em) {
+    .voices__list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-xl);
+    }
+
+    .voice--main {
+      grid-column: 1 / -1;
+    }
+
+    .voice--main blockquote p {
+      font-size: var(--fs-h2);
+      line-height: 1.2;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .voices {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-3xl);
+    }
+  }
+
+  /* App */
+  .app-teaser {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .app-teaser__media {
+    max-width: 17rem;
+  }
+
+  .app-teaser__phone {
+    --ph-radius: 2.25rem;
+  }
+
+  .app-teaser__text {
+    display: grid;
+    gap: var(--space-m);
+    align-content: start;
+  }
+
+  .app-teaser__features {
+    display: grid;
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .app-teaser__features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-weight: var(--fw-medium);
+  }
+
+  .app-teaser__features :global(svg) {
+    flex: none;
+  }
+
+  .app-teaser__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-xs);
+  }
+
+  @media (min-width: 48em) {
+    .app-teaser {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-3xl);
+    }
+
+    .app-teaser__media {
+      justify-self: center;
+      width: 100%;
+    }
+  }
+</style>

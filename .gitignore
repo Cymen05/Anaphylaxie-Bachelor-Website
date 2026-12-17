@@ -1,0 +1,21 @@
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+dist/
+.astro/
+
+# System- und Editor-Dateien
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+
+# Lokale Werkzeug-Einstellungen
+.claude/
+
+# Interne Notizen mit Namen und Prüfpunkten: bleiben lokal
+INHALTE-PRUEFEN.md
+*.private.md

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Planned from '../components/Planned.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import fotoProzess from '../assets/fotos/prozess-modelle.jpg';
+import { PRODUCT_NAME } from '../config/site';
+
+const sections = [
+  { id: 'mission', label: 'Mission' },
+  { id: 'entstehung', label: 'Entstehung und Research' },
+  { id: 'partner', label: 'Herstellungspartner' },
+];
+---
+
+<BaseLayout title="Über uns" description={`Wer hinter ${PRODUCT_NAME} steht und wie das Set entstanden ist.`}>
+  <PageIntro
+    title="Über uns"
+    lead="Wer ein Anaphylaxierisiko hat, trägt sein Notfallset jeden Tag bei sich. Wir wollen, dass das leichter wird."
+  />
+  <SectionNav items={sections} />
+
+  <div class="container page-sections">
+    <Planned id="mission" title="Mission" todo={['Mission und „Warum wir“, in euren Worten']} />
+
+    <Planned
+      id="entstehung"
+      title="Entstehung und Research"
+      text={`${PRODUCT_NAME} ist als Bachelorprojekt im Studiengang Produktgestaltung an der Hochschule für Gestaltung Schwäbisch Gmünd entstanden, im Wintersemester 2026/27.`}
+      todo={['Team: Namen und Fotos, falls gewünscht', 'Prozess: Skizzen, Modellbau, Tests, Gespräche mit Fachleuten']}
+    >
+      <p>
+        Am Anfang stand das Gespräch mit einer betroffenen Person. Sie lässt ihr Set nie zu Hause. Im Sommer trägt
+        sie es in einer isolierten Tasche mit Kühlakkus. Für Ersthelfende hat sie einen Zettel geschrieben.
+      </p>
+      <ImagePlaceholder
+        motif="Prozessbild: Skizzen und Modelle auf dem Arbeitstisch"
+        src={fotoProzess}
+        alt="Arbeitstisch im Projekt: ein Laptop mit Präsentationsfolien, daneben Skizzen und kleine blaue Schaummodelle. Eine Hand zeigt auf ein Modell."
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 56em) 55vw, 100vw"
+        ratio="3 / 2"
+        data-reveal="wipe"
+      />
+    </Planned>
+
+    <Planned
+      id="partner"
+      title="Herstellungspartner"
+      todo={['Pharmapartner für den Autoinjektor', 'Fertigung von Gehäuse und Display']}
+    />
+  </div>
+</BaseLayout>

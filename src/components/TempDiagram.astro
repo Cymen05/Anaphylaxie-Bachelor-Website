@@ -1,0 +1,188 @@
+---
+// Schema: Querschnitt durch das Gehäuse. Wärme von außen trifft auf die Hülle, die Isolierung hält sie ab.
+// Welche Isolierung es wird, steht noch nicht fest. Darum steht sie in eckigen Klammern.
+---
+
+<figure class="td" data-reveal="draw">
+  <svg class="td__svg" viewBox="0 0 400 400" role="img" aria-labelledby="td-titel" xmlns="http://www.w3.org/2000/svg">
+    <title id="td-titel">
+      Schema im Querschnitt: Wärme kommt von außen. Sie trifft auf die lichtdichte Außenhülle. Darunter liegt die
+      Isolierschicht. Innen liegen die Medikamente.
+    </title>
+    <defs>
+      <pattern id="td-schraffur" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0v9" class="td__hatch" />
+      </pattern>
+    </defs>
+
+    <!-- Wärme von außen -->
+    <g class="td__heat">
+      <path class="td__wave" style="--i: 0" d="M30 70c14 10 14 22 28 30s14 22 28 30" />
+      <path class="td__wave" style="--i: 1" d="M0 186c12 3 16 9 28 12s16 9 28 12" />
+      <path class="td__wave" style="--i: 2" d="M62 18c10 14 22 14 32 28s22 14 32 28l8 12" />
+    </g>
+
+    <!-- 1 Außenhülle -->
+    <circle class="td__shell" cx="220" cy="220" r="150" />
+    <!-- 2 Isolierschicht -->
+    <circle class="td__insulation" cx="220" cy="220" r="140" />
+    <!-- 3 Innenraum -->
+    <circle class="td__inner" cx="220" cy="220" r="92" />
+    <circle class="td__med" cx="220" cy="220" r="30" />
+    <circle class="td__med td__med--small" cx="270" cy="192" r="13" />
+    <circle class="td__med td__med--small" cx="176" cy="262" r="13" />
+
+    <g class="td__marks">
+      <circle class="td__badge" cx="332" cy="98" r="14" />
+      <text class="td__num" x="332" y="103">1</text>
+      <circle class="td__badge" cx="306" cy="306" r="14" />
+      <text class="td__num" x="306" y="311">2</text>
+      <circle class="td__badge" cx="220" cy="160" r="14" />
+      <text class="td__num" x="220" y="165">3</text>
+    </g>
+  </svg>
+  <figcaption>
+    <ol class="td__legend">
+      <li><span class="td__key" aria-hidden="true">1</span><span>Außenhülle, lichtdicht</span></li>
+      <li>
+        <span class="td__key" aria-hidden="true">2</span>
+        <span>Isolierschicht<br /><span class="ph-text">[z. B. Phasenwechselmaterial, Aerogel oder Vakuum]</span></span>
+      </li>
+      <li><span class="td__key" aria-hidden="true">3</span><span>Innenraum mit deinen Medikamenten</span></li>
+    </ol>
+    <p class="td__note">Schematische Darstellung, nicht maßstäblich.</p>
+  </figcaption>
+</figure>
+
+<style>
+  .td {
+    display: grid;
+    gap: var(--space-m);
+    margin: 0;
+    max-width: 30rem;
+  }
+
+  .td__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .td__shell {
+    fill: none;
+    stroke: var(--color-dunkelgruen);
+    stroke-width: 6;
+  }
+
+  .td__insulation {
+    fill: url(#td-schraffur);
+    stroke: var(--color-dunkelgruen);
+    stroke-width: 1.5;
+  }
+
+  .td__hatch {
+    stroke: var(--color-hellblau-3);
+    stroke-width: 2.5;
+  }
+
+  .td__inner {
+    fill: var(--color-weiss);
+    stroke: var(--color-dunkelgruen);
+    stroke-width: 1.5;
+  }
+
+  .td__med {
+    fill: var(--color-hellblau-2);
+    stroke: var(--color-dunkelgruen);
+    stroke-width: 1.5;
+  }
+
+  .td__med--small {
+    fill: var(--color-hellblau-3);
+  }
+
+  .td__wave {
+    fill: none;
+    stroke: var(--color-text-2);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .td__badge {
+    fill: var(--color-weiss);
+    stroke: var(--color-dunkelgruen);
+    stroke-width: 1.5;
+  }
+
+  .td__num {
+    fill: var(--color-dunkelgruen);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .td__legend {
+    display: grid;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .td__legend li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-xs);
+  }
+
+  .td__legend li > span:last-child {
+    padding-top: 0.1rem;
+  }
+
+  .td__key {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid var(--color-dunkelgruen);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+  }
+
+  .td__note {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+  }
+
+  /* Einmal beim Hineinscrollen: Wärmewellen laufen auf die Hülle zu, die Hülle schließt sich */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .td__wave {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      transition: stroke-dashoffset 1.4s var(--ease-out) calc(0.35s + var(--i) * 0.18s);
+    }
+
+    :global(.js) .td__shell {
+      stroke-dasharray: 943;
+      stroke-dashoffset: 943;
+      transition: stroke-dashoffset 1.6s var(--ease-out);
+    }
+
+    :global(.js) .td__marks {
+      opacity: 0;
+      transition: opacity 0.6s ease 1.4s;
+    }
+
+    :global(.js) .td.is-inview .td__wave,
+    :global(.js) .td.is-inview .td__shell {
+      stroke-dashoffset: 0;
+    }
+
+    :global(.js) .td.is-inview .td__marks {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Planned from '../components/Planned.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import Icon from '../components/Icon.astro';
+import { PRODUCT_NAME } from '../config/site';
+import appMehr from '../assets/app/app-mehr.png';
+
+const sections = [
+  { id: 'funktionen', label: 'Funktionen' },
+  { id: 'datenschutz', label: 'Datenschutz und Datensicherheit' },
+  { id: 'download', label: 'Download' },
+];
+
+const features = [
+  { icon: 'pill', text: 'Medikamente und Ablaufdaten im Blick' },
+  { icon: 'bell', text: 'Erinnerungen, bevor etwas abläuft' },
+  { icon: 'card', text: 'Notfallpass mit deinen wichtigsten Daten' },
+  { icon: 'users', text: 'Notfallkontakte, mit einem Tipp erreichbar' },
+  { icon: 'stethoscope', text: 'Deine Ärztin oder dein Arzt, mit Name und Kontakt' },
+  { icon: 'nfc', text: 'Set koppeln und Display per NFC aktualisieren' },
+  { icon: 'alert', text: 'Anleitung und Verhalten im Notfall' },
+] as const;
+---
+
+<BaseLayout title="App" description={`Die ${PRODUCT_NAME}-App: Ablaufdaten, Notfallpass, Notfallkontakte und Display-Updates per NFC.`}>
+  <PageIntro
+    title="Die App zum Set"
+    lead="Die App weiß, was in deinem Set steckt. Sie erinnert dich an Ablaufdaten und bringt alle Infos aufs Display."
+  />
+  <SectionNav items={sections} />
+
+  <div class="container page-sections">
+    <Planned id="funktionen" title="Funktionen">
+      <ul class="icon-list">
+        {
+          features.map((item) => (
+            <li>
+              <Icon name={item.icon} />
+              {item.text}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="screens">
+        <ImagePlaceholder
+          motif="App-Bildschirm „Mehr“"
+          src={appMehr}
+          alt="App-Bildschirm „Mehr“: Notfallpass, Notfallkontakt und Sprache. Darunter Infos zu Anaphylaxie, Schulungsvideo, Reisemodus, Community und Onlineshop."
+          widths={[480, 780]}
+          sizes="(min-width: 48em) 16rem, 60vw"
+          ratio="9 / 19"
+          kind="Screenshot"
+          contain
+          chip="top"
+        />
+        <ImagePlaceholder motif="Startbildschirm „Dein Notfallset“" ratio="9 / 19" kind="Screenshot" />
+        <ImagePlaceholder motif="Notfallpass" ratio="9 / 19" kind="Screenshot" />
+        <ImagePlaceholder motif="Display per NFC bespielen" ratio="9 / 19" kind="Screenshot" />
+      </div>
+    </Planned>
+
+    <Planned
+      id="datenschutz"
+      title="Datenschutz und Datensicherheit"
+      text="In der App stehen Gesundheitsdaten. Hier erklären wir, wie wir sie schützen."
+      todo={['Wo die Daten gespeichert werden: nur auf dem Gerät oder auch auf einem Server', 'Verschlüsselung, Freigaben und Löschen']}
+    />
+
+    <Planned id="download" title="Download" text="Die App ist bald für iOS und Android verfügbar.">
+      <div class="inline-actions">
+        <span class="btn" aria-disabled="true">iOS · bald verfügbar</span>
+        <span class="btn" aria-disabled="true">Android · bald verfügbar</span>
+      </div>
+    </Planned>
+  </div>
+</BaseLayout>
+
+<style>
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    max-width: 40rem;
+  }
+
+  @media (min-width: 40em) {
+    .screens {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .screens :global(.img-ph) {
+    --ph-radius: 1.25rem;
+    padding: var(--space-xs);
+  }
+</style>

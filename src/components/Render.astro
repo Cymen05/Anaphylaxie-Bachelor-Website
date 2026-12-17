@@ -1,0 +1,113 @@
+---
+// Produktbild mit Kennzeichnung "AI GENERATED" (EU-Label).
+// Wenn echte Renderings (Blender) da sind: aiGenerated={false} setzen oder Label entfernen.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { url } from '../lib/url';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** Breiten, die der Browser zur Auswahl bekommt. */
+  widths?: number[];
+  sizes?: string;
+  /** Seitenverhältnis des Ausschnitts, z. B. "4 / 5". Leer = Originalformat. */
+  ratio?: string;
+  /** Ausschnitt-Position, z. B. "50% 30%". */
+  position?: string;
+  caption?: string;
+  aiGenerated?: boolean;
+  priority?: boolean;
+  /** Bild füllt die Höhe des umgebenden Elements (z. B. Hero). */
+  fill?: boolean;
+  class?: string;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const {
+  src,
+  alt,
+  widths = [480, 800, 1200],
+  sizes = '(min-width: 64em) 50vw, 100vw',
+  ratio,
+  position = '50% 50%',
+  caption,
+  aiGenerated = true,
+  priority = false,
+  fill = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const usableWidths = widths.filter((w) => w <= src.width);
+if (usableWidths.length === 0) usableWidths.push(src.width);
+---
+
+<figure
+  class:list={['render', { 'render--ratio': ratio, 'render--fill': fill }, className]}
+  style={`--pos: ${position}` + (ratio ? `; --ratio: ${ratio}` : '')}
+  {...rest}
+>
+  <div class="render__frame">
+    <Image
+      src={src}
+      alt={alt}
+      widths={usableWidths}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      class="render__img"
+    />
+    {aiGenerated && <img class="render__label" src={url('/ai-generated.svg')} alt="KI-generiertes Bild" width="140" height="28" />}
+  </div>
+  {caption && <figcaption class="render__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .render {
+    margin: 0;
+  }
+
+  .render__frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--render-radius, 0);
+    background: var(--color-platzhalter);
+  }
+
+  .render__img {
+    width: 100%;
+    height: auto;
+  }
+
+  .render--ratio .render__img {
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    object-position: var(--pos);
+  }
+
+  .render--fill,
+  .render--fill .render__frame {
+    height: 100%;
+  }
+
+  .render--fill .render__img {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos);
+  }
+
+  .render__label {
+    position: absolute;
+    right: clamp(0.375rem, 3%, 1rem);
+    bottom: clamp(0.375rem, 3%, 1rem);
+    width: clamp(4.75rem, 22%, 8.5rem);
+    height: auto;
+  }
+
+  .render__caption {
+    margin-top: var(--space-xs);
+    color: var(--text-muted);
+    font-size: var(--fs-s);
+  }
+</style>

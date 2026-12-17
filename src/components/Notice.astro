@@ -1,0 +1,48 @@
+---
+// Hinweis-Kasten, z. B. der Disclaimer auf der Notfall-Seite.
+import Icon from './Icon.astro';
+
+interface Props {
+  tone?: 'info' | 'emergency';
+  title?: string;
+}
+
+const { tone = 'info', title } = Astro.props;
+---
+
+<aside class:list={['notice', `notice--${tone}`]} aria-label={title ?? 'Hinweis'}>
+  <Icon name="alert" class="notice__icon" />
+  <div class="notice__body">
+    {title && <p class="notice__title">{title}</p>}
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .notice {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    border: 1.5px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    max-width: 46rem;
+  }
+
+  .notice--emergency {
+    border-color: var(--emergency);
+  }
+
+  .notice--emergency .notice__icon {
+    color: var(--emergency);
+  }
+
+  .notice__title {
+    font-weight: var(--fw-semibold);
+  }
+
+  .notice__body > * + * {
+    margin-top: 0.4em;
+  }
+</style>

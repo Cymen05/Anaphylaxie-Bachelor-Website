@@ -1,0 +1,1023 @@
+---
+// Dev-Werkzeug oben links: Farben, Schriften und Größen live ausprobieren.
+// Änderungen gelten nur im eigenen Browser (localStorage) und ändern keine Dateien.
+// Gute Werte mit „CSS kopieren“ holen und in src/styles/tokens.css eintragen.
+// Ein- und ausschalten: DEV_TOOL in src/config/site.ts.
+---
+
+<div class="dt" data-devtool>
+  <button class="dt__tab" type="button" aria-expanded="false" aria-controls="dt-panel">
+    <span>Dev</span>
+  </button>
+
+  <section class="dt__panel" id="dt-panel" aria-label="Dev-Werkzeug" hidden>
+    <div class="dt__head">
+      <p class="dt__title">Dev-Werkzeug</p>
+      <button class="dt__close" type="button" aria-label="Dev-Werkzeug schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"
+          ><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          ></path></svg
+        >
+      </button>
+    </div>
+    <p class="dt__hint">Nur zum Ausprobieren. Die Werte bleiben in diesem Browser gespeichert.</p>
+
+    <details class="dt__group" open>
+      <summary>Farben</summary>
+      <ul class="dt__colors" data-colors></ul>
+      <div class="dt__picker" data-picker hidden>
+        <div
+          class="dt__sv"
+          data-sv
+          tabindex="0"
+          role="slider"
+          aria-label="Sättigung und Helligkeit (Pfeiltasten)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="dt__sv-thumb" data-sv-thumb></span>
+        </div>
+        <label class="dt__row">
+          <span>Farbton</span>
+          <input class="dt__hue" data-hue type="range" min="0" max="360" step="1" />
+        </label>
+        <div class="dt__row">
+          <label class="dt__hex-label">
+            <span>Hex</span>
+            <input class="dt__hex" data-hex type="text" maxlength="7" spellcheck="false" autocomplete="off" />
+          </label>
+          <button class="dt__btn" type="button" data-eyedropper hidden>Pipette</button>
+          <button class="dt__btn" type="button" data-picker-reset>Standard</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="dt__group" open>
+      <summary>Kontrast (WCAG)</summary>
+      <ul class="dt__contrast" data-contrast></ul>
+    </details>
+
+    <details class="dt__group" open>
+      <summary>Schrift</summary>
+      <label class="dt__field">
+        <span>Fließtext</span>
+        <select data-font="--font-sans"></select>
+      </label>
+      <label class="dt__field" data-custom-wrap="--font-sans" hidden>
+        <span>Eigene Schrift (muss auf dem Rechner installiert sein)</span>
+        <input type="text" data-custom="--font-sans" placeholder="z. B. Inter" />
+      </label>
+      <label class="dt__field">
+        <span>Überschriften</span>
+        <select data-font="--font-heading"></select>
+      </label>
+      <label class="dt__field" data-custom-wrap="--font-heading" hidden>
+        <span>Eigene Schrift (muss auf dem Rechner installiert sein)</span>
+        <input type="text" data-custom="--font-heading" placeholder="z. B. Inter" />
+      </label>
+      <div data-sliders></div>
+    </details>
+
+    <div class="dt__actions">
+      <button class="dt__btn dt__btn--main" type="button" data-export>CSS kopieren</button>
+      <button class="dt__btn" type="button" data-reset>Alles zurücksetzen</button>
+    </div>
+    <p class="dt__status" data-status aria-live="polite"></p>
+    <textarea class="dt__out" data-out readonly hidden aria-label="CSS zum Kopieren"></textarea>
+  </section>
+</div>
+
+<style is:global>
+  /* Global, weil das Skript Zeilen nachträglich einfügt. Alle Klassen beginnen mit .dt, also keine Konflikte.
+     Das Werkzeug nutzt eigene, feste Farben und Größen (px).
+     So bleibt es lesbar, egal welche Werte du gerade ausprobierst. */
+  .dt {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #1d1d1d;
+  }
+
+  /* Kleiner Reiter ganz links in der Kopfzeile, im Randabstand neben dem Logo */
+  .dt__tab {
+    position: fixed;
+    top: calc((var(--header-h) - 44px) / 2);
+    left: 0;
+    z-index: 95;
+    display: grid;
+    place-items: center;
+    width: 15px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    background: #1d1d1d;
+    color: #fff;
+    font: 700 8.5px/1 system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0.72;
+  }
+
+  .dt__tab span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .dt__tab:hover,
+  .dt__tab[aria-expanded='true'] {
+    opacity: 1;
+  }
+
+  .dt__tab:focus-visible,
+  .dt button:focus-visible,
+  .dt input:focus-visible,
+  .dt select:focus-visible,
+  .dt summary:focus-visible,
+  .dt__sv:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+  }
+
+  .dt__panel {
+    position: fixed;
+    top: calc(var(--header-h) + 8px);
+    left: 8px;
+    z-index: 96;
+    width: min(340px, calc(100vw - 16px));
+    max-height: calc(100svh - var(--header-h) - 16px);
+    overflow: auto;
+    padding: 14px;
+    border: 1px solid #d0d0d0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+    overscroll-behavior: contain;
+  }
+
+  .dt__panel[hidden] {
+    display: none;
+  }
+
+  .dt__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dt__title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .dt__close {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .dt__close:hover {
+    background: #f0f0f0;
+  }
+
+  .dt__hint {
+    margin-top: 2px;
+    color: #5c5c5c;
+  }
+
+  .dt__group {
+    margin-top: 12px;
+    border-top: 1px solid #e4e4e4;
+    padding-top: 8px;
+  }
+
+  .dt__group summary {
+    font-weight: 700;
+    cursor: pointer;
+    padding-block: 4px;
+  }
+
+  .dt__colors,
+  .dt__contrast {
+    display: grid;
+    gap: 2px;
+    margin-top: 6px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dt__color {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 78px;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+  }
+
+  .dt__swatch {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid rgb(0 0 0 / 0.25);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .dt__swatch[aria-expanded='true'] {
+    outline: 2px solid #1d1d1d;
+    outline-offset: 1px;
+  }
+
+  .dt__color-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dt__color-name small {
+    display: block;
+    color: #6b6b6b;
+    font-size: 11px;
+  }
+
+  .dt__color-hex,
+  .dt__hex,
+  .dt select,
+  .dt input[type='text'] {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 6px;
+    border: 1px solid #c8c8c8;
+    border-radius: 5px;
+    background: #fff;
+    color: #1d1d1d;
+    font: 12px/1.3 ui-monospace, Consolas, monospace;
+  }
+
+  .dt select {
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  .dt__color-hex.is-changed {
+    border-color: #1d1d1d;
+    font-weight: 700;
+  }
+
+  .dt__picker {
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f4f4f4;
+  }
+
+  .dt__picker[hidden] {
+    display: none;
+  }
+
+  .dt__sv {
+    position: relative;
+    height: 140px;
+    border-radius: 6px;
+    background:
+      linear-gradient(to top, #000, transparent),
+      linear-gradient(to right, #fff, hsl(var(--h, 0) 100% 50%));
+    cursor: crosshair;
+    touch-action: none;
+  }
+
+  .dt__sv-thumb {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.5),
+      inset 0 0 0 1px rgb(0 0 0 / 0.3);
+    pointer-events: none;
+  }
+
+  .dt__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dt__row > span {
+    flex: none;
+    width: 58px;
+  }
+
+  .dt__hue {
+    flex: 1;
+    height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(
+      to right,
+      #f00 0%,
+      #ff0 16.66%,
+      #0f0 33.33%,
+      #0ff 50%,
+      #00f 66.66%,
+      #f0f 83.33%,
+      #f00 100%
+    );
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .dt__hue::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+    appearance: none;
+  }
+
+  .dt__hue::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+  }
+
+  .dt__hex-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dt__hex-label span {
+    flex: none;
+    width: 58px;
+  }
+
+  .dt__btn {
+    flex: none;
+    padding: 5px 10px;
+    border: 1px solid #b8b8b8;
+    border-radius: 6px;
+    background: #fff;
+    color: #1d1d1d;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .dt__btn:hover {
+    border-color: #1d1d1d;
+  }
+
+  .dt__btn--main {
+    border-color: #1d1d1d;
+    background: #1d1d1d;
+    color: #fff;
+  }
+
+  .dt__contrast li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+  }
+
+  .dt__sample {
+    display: grid;
+    place-items: center;
+    height: 22px;
+    border: 1px solid rgb(0 0 0 / 0.15);
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .dt__ratio {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  .dt__ratio.is-fail {
+    color: #b3261e;
+  }
+
+  .dt__ratio.is-pass {
+    color: #1e6b33;
+  }
+
+  .dt__field {
+    display: grid;
+    gap: 3px;
+    margin-top: 8px;
+  }
+
+  .dt__field[hidden] {
+    display: none;
+  }
+
+  .dt__slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 2px 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .dt__slider label {
+    grid-column: 1 / -1;
+  }
+
+  .dt__slider input[type='range'] {
+    width: 100%;
+    accent-color: #1d1d1d;
+  }
+
+  .dt__slider output {
+    font: 12px ui-monospace, Consolas, monospace;
+    text-align: right;
+  }
+
+  .dt__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e4e4e4;
+  }
+
+  .dt__status {
+    min-height: 1.4em;
+    margin-top: 6px;
+    color: #1e6b33;
+  }
+
+  .dt__out {
+    width: 100%;
+    height: 140px;
+    margin-top: 6px;
+    font: 11px/1.4 ui-monospace, Consolas, monospace;
+  }
+
+  /* Ohne JavaScript funktioniert das Werkzeug nicht, also ausblenden */
+  html:not(.js) .dt {
+    display: none;
+  }
+
+  @media print {
+    .dt {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { DEVTOOL_KEY } from '../lib/devtool-key';
+
+  type State = { vars: Record<string, string>; rootSize?: string };
+
+  const root = document.documentElement;
+  const wrap = document.querySelector<HTMLElement>('[data-devtool]');
+
+  const COLORS: [string, string, string][] = [
+    ['--color-dunkelgruen', 'Dunkelgrün', 'Text, Links, Buttons, Footer'],
+    ['--color-gruen', 'Grün', 'Hover, kleine Akzente'],
+    ['--color-rot', 'Rot', 'nur Notfall'],
+    ['--color-rot-dunkel', 'Rot dunkel', 'Hover Notfall-Button'],
+    ['--color-hellblau-1', 'Hellblau 1', 'Akzentflächen'],
+    ['--color-hellblau-2', 'Hellblau 2', 'auf Dunkelgrün'],
+    ['--color-hellblau-3', 'Hellblau 3', 'Grafiken'],
+    ['--color-hintergrund', 'Hintergrund', 'Seite'],
+    ['--color-text-2', 'Sekundärtext', 'Blaugrau, auch Icons'],
+    ['--color-salbei', 'Salbei hell', 'Flächen in Grafiken'],
+    ['--color-platzhalter', 'Platzhalter', 'leere Bildflächen'],
+    ['--color-weiss', 'Weiß', 'Flächen'],
+  ];
+
+  // [Vordergrund, Hintergrund, Beschriftung, Mindestwert]
+  const PAIRS: [string, string, string, number][] = [
+    ['--color-dunkelgruen', '--color-hintergrund', 'Text auf Hintergrund', 4.5],
+    ['--color-text-2', '--color-hintergrund', 'Sekundärtext auf Hintergrund', 4.5],
+    ['--color-weiss', '--color-dunkelgruen', 'Button-Text', 4.5],
+    ['--color-weiss', '--color-gruen', 'Button-Text beim Hovern', 4.5],
+    ['--color-weiss', '--color-rot', 'Notfall-Button', 4.5],
+    ['--color-rot', '--color-hintergrund', 'Rot auf Hintergrund', 4.5],
+    ['--color-dunkelgruen', '--color-hellblau-1', 'Text auf Hellblau 1', 4.5],
+    ['--color-text-2', '--color-hellblau-1', 'Sekundärtext auf Hellblau 1', 4.5],
+    ['--color-hellblau-1', '--color-dunkelgruen', 'Footer-Text', 4.5],
+  ];
+
+  const FONTS: [string, string, string][] = [
+    ['urbanist', 'Urbanist (Standard)', "'Urbanist Variable', 'Urbanist', ui-sans-serif, system-ui, sans-serif"],
+    ['system', 'Systemschrift', "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"],
+    ['arial', 'Arial / Helvetica', 'Arial, Helvetica, sans-serif'],
+    ['verdana', 'Verdana', 'Verdana, Geneva, sans-serif'],
+    ['georgia', 'Georgia (Serif)', "Georgia, 'Times New Roman', serif"],
+    ['mono', 'Monospace', "ui-monospace, 'Cascadia Code', Consolas, monospace"],
+    ['custom', 'Eigene …', ''],
+  ];
+
+  // [Variable, Beschriftung, min, max, Schritt, Einheit]
+  const SLIDERS: [string, string, number, number, number, string][] = [
+    ['root-size', 'Grundgröße der Seite', 80, 130, 2.5, '%'],
+    ['--heading-scale', 'Größe der Überschriften', 0.6, 1.5, 0.02, ''],
+    ['--fw-heading', 'Strichstärke der Überschriften', 100, 900, 10, ''],
+    ['--ls-display', 'Laufweite Startseiten-Titel', -0.05, 0.12, 0.002, 'em'],
+    ['--ls-h1', 'Laufweite H1', -0.05, 0.12, 0.002, 'em'],
+    ['--ls-h2', 'Laufweite H2', -0.05, 0.12, 0.002, 'em'],
+    ['--ls-h3', 'Laufweite H3', -0.05, 0.1, 0.002, 'em'],
+    ['--lh-tight', 'Zeilenhöhe große Titel', 0.85, 1.5, 0.01, ''],
+    ['--lh-heading', 'Zeilenhöhe Überschriften', 0.9, 1.6, 0.01, ''],
+    ['--lh-body', 'Zeilenhöhe Fließtext', 1.2, 2.2, 0.02, ''],
+  ];
+
+  if (wrap) {
+    const tab = wrap.querySelector<HTMLButtonElement>('.dt__tab')!;
+    const panel = wrap.querySelector<HTMLElement>('.dt__panel')!;
+    const close = wrap.querySelector<HTMLButtonElement>('.dt__close')!;
+    const colorList = wrap.querySelector<HTMLUListElement>('[data-colors]')!;
+    const picker = wrap.querySelector<HTMLElement>('[data-picker]')!;
+    const sv = wrap.querySelector<HTMLElement>('[data-sv]')!;
+    const svThumb = wrap.querySelector<HTMLElement>('[data-sv-thumb]')!;
+    const hue = wrap.querySelector<HTMLInputElement>('[data-hue]')!;
+    const hexInput = wrap.querySelector<HTMLInputElement>('[data-hex]')!;
+    const eyedropper = wrap.querySelector<HTMLButtonElement>('[data-eyedropper]')!;
+    const pickerReset = wrap.querySelector<HTMLButtonElement>('[data-picker-reset]')!;
+    const contrastList = wrap.querySelector<HTMLUListElement>('[data-contrast]')!;
+    const sliderBox = wrap.querySelector<HTMLElement>('[data-sliders]')!;
+    const status = wrap.querySelector<HTMLElement>('[data-status]')!;
+    const out = wrap.querySelector<HTMLTextAreaElement>('[data-out]')!;
+
+    let state: State = load();
+
+    // Standardwerte aus tokens.css lesen (ohne die gespeicherten Änderungen)
+    const defaults: Record<string, string> = {};
+    const allVars = [...COLORS.map((c) => c[0]), ...SLIDERS.map((s) => s[0]).filter((v) => v.startsWith('--')), '--font-sans', '--font-heading'];
+    for (const v of allVars) {
+      const inline = root.style.getPropertyValue(v);
+      root.style.removeProperty(v);
+      const value = getComputedStyle(root).getPropertyValue(v).trim();
+      defaults[v] = v.startsWith('--color-') ? (normHex(value) ?? value) : value;
+      if (inline) root.style.setProperty(v, inline);
+    }
+    const defaultRootSize = '100';
+
+    function load(): State {
+      try {
+        const raw = localStorage.getItem(DEVTOOL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.vars) return parsed as State;
+        }
+      } catch {
+        /* nichts gespeichert */
+      }
+      return { vars: {} };
+    }
+
+    let saveTimer = 0;
+    function save() {
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        try {
+          if (Object.keys(state.vars).length === 0 && !state.rootSize) localStorage.removeItem(DEVTOOL_KEY);
+          else localStorage.setItem(DEVTOOL_KEY, JSON.stringify(state));
+        } catch {
+          /* Speichern nicht möglich, z. B. privater Modus */
+        }
+      }, 150);
+    }
+
+    function current(v: string): string {
+      return state.vars[v] ?? defaults[v] ?? '';
+    }
+
+    function setVar(v: string, value: string | null) {
+      if (value === null || value === defaults[v]) {
+        delete state.vars[v];
+        root.style.removeProperty(v);
+      } else {
+        state.vars[v] = value;
+        root.style.setProperty(v, value);
+      }
+      save();
+    }
+
+    // Farbe umrechnen
+    function normHex(input: string): string | null {
+      let h = input.trim().toLowerCase();
+      if (!h.startsWith('#')) h = `#${h}`;
+      if (/^#[0-9a-f]{3}$/.test(h)) h = `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}`;
+      return /^#[0-9a-f]{6}$/.test(h) ? h : null;
+    }
+
+    function hexToRgb(hex: string): [number, number, number] {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function rgbToHex(r: number, g: number, b: number): string {
+      return `#${[r, g, b].map((x) => Math.round(x).toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function rgbToHsv(r: number, g: number, b: number): [number, number, number] {
+      r /= 255;
+      g /= 255;
+      b /= 255;
+      const max = Math.max(r, g, b);
+      const min = Math.min(r, g, b);
+      const d = max - min;
+      let h = 0;
+      if (d) {
+        if (max === r) h = ((g - b) / d) % 6;
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h *= 60;
+        if (h < 0) h += 360;
+      }
+      return [h, max ? d / max : 0, max];
+    }
+
+    function hsvToRgb(h: number, s: number, v: number): [number, number, number] {
+      const c = v * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = v - c;
+      let rgb: [number, number, number];
+      if (h < 60) rgb = [c, x, 0];
+      else if (h < 120) rgb = [x, c, 0];
+      else if (h < 180) rgb = [0, c, x];
+      else if (h < 240) rgb = [0, x, c];
+      else if (h < 300) rgb = [x, 0, c];
+      else rgb = [c, 0, x];
+      return [(rgb[0] + m) * 255, (rgb[1] + m) * 255, (rgb[2] + m) * 255];
+    }
+
+    function luminance(hex: string): number {
+      const [r, g, b] = hexToRgb(hex).map((c) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contrast(a: string, b: string): number {
+      const la = luminance(a);
+      const lb = luminance(b);
+      return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    }
+
+    // Farbliste
+    const rows = new Map<string, { swatch: HTMLButtonElement; input: HTMLInputElement; li: HTMLLIElement }>();
+    for (const [v, name, hint] of COLORS) {
+      const li = document.createElement('li');
+      li.className = 'dt__color';
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
+      swatch.className = 'dt__swatch';
+      swatch.setAttribute('aria-expanded', 'false');
+      swatch.setAttribute('aria-label', `${name}: Farbwähler öffnen`);
+      const label = document.createElement('span');
+      label.className = 'dt__color-name';
+      label.innerHTML = `${name}<small>${hint}</small>`;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'dt__color-hex';
+      input.maxLength = 7;
+      input.spellcheck = false;
+      input.setAttribute('aria-label', `${name} als Hex-Wert`);
+      li.append(swatch, label, input);
+      colorList.append(li);
+      rows.set(v, { swatch, input, li });
+
+      swatch.addEventListener('click', () => openPicker(v));
+      input.addEventListener('change', () => {
+        const hex = normHex(input.value);
+        if (hex) applyColor(v, hex);
+        else input.value = current(v);
+      });
+    }
+
+    // Farbwähler
+    let editing = '';
+    let hsv: [number, number, number] = [0, 0, 0];
+
+    function openPicker(v: string) {
+      if (editing === v && !picker.hidden) {
+        closePicker();
+        return;
+      }
+      editing = v;
+      rows.forEach((row, key) => row.swatch.setAttribute('aria-expanded', String(key === v)));
+      rows.get(v)!.li.after(picker);
+      picker.hidden = false;
+      const hex = normHex(current(v)) ?? '#000000';
+      hsv = rgbToHsv(...hexToRgb(hex));
+      eyedropper.hidden = !('EyeDropper' in window);
+      paintPicker(hex);
+    }
+
+    function closePicker() {
+      picker.hidden = true;
+      rows.forEach((row) => row.swatch.setAttribute('aria-expanded', 'false'));
+      editing = '';
+    }
+
+    function paintPicker(hex: string) {
+      sv.style.setProperty('--h', String(Math.round(hsv[0])));
+      svThumb.style.left = `${hsv[1] * 100}%`;
+      svThumb.style.top = `${(1 - hsv[2]) * 100}%`;
+      sv.setAttribute('aria-valuenow', String(Math.round(hsv[1] * 100)));
+      sv.setAttribute(
+        'aria-valuetext',
+        `Sättigung ${Math.round(hsv[1] * 100)} Prozent, Helligkeit ${Math.round(hsv[2] * 100)} Prozent`,
+      );
+      hue.value = String(Math.round(hsv[0]));
+      if (document.activeElement !== hexInput) hexInput.value = hex;
+    }
+
+    function fromHsv() {
+      const hex = rgbToHex(...hsvToRgb(hsv[0] % 360, hsv[1], hsv[2]));
+      applyColor(editing, hex, false);
+      paintPicker(hex);
+    }
+
+    function applyColor(v: string, hex: string, repaint = true) {
+      setVar(v, hex);
+      updateRow(v);
+      updateContrast();
+      if (repaint && editing === v) {
+        hsv = rgbToHsv(...hexToRgb(hex));
+        paintPicker(hex);
+      }
+    }
+
+    function updateRow(v: string) {
+      const row = rows.get(v);
+      if (!row) return;
+      const value = current(v);
+      row.swatch.style.background = value;
+      row.input.value = value;
+      row.input.classList.toggle('is-changed', v in state.vars);
+    }
+
+    function svFromPointer(e: PointerEvent) {
+      const r = sv.getBoundingClientRect();
+      hsv[1] = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      hsv[2] = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      fromHsv();
+    }
+
+    sv.addEventListener('pointerdown', (e) => {
+      sv.setPointerCapture(e.pointerId);
+      svFromPointer(e);
+    });
+    sv.addEventListener('pointermove', (e) => {
+      if (sv.hasPointerCapture(e.pointerId)) svFromPointer(e);
+    });
+    sv.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 0.1 : 0.01;
+      if (e.key === 'ArrowLeft') hsv[1] = Math.max(0, hsv[1] - step);
+      else if (e.key === 'ArrowRight') hsv[1] = Math.min(1, hsv[1] + step);
+      else if (e.key === 'ArrowUp') hsv[2] = Math.min(1, hsv[2] + step);
+      else if (e.key === 'ArrowDown') hsv[2] = Math.max(0, hsv[2] - step);
+      else return;
+      e.preventDefault();
+      fromHsv();
+    });
+    hue.addEventListener('input', () => {
+      hsv[0] = Number(hue.value);
+      fromHsv();
+    });
+    hexInput.addEventListener('input', () => {
+      const hex = normHex(hexInput.value);
+      if (hex && editing) applyColor(editing, hex);
+    });
+    hexInput.addEventListener('blur', () => {
+      if (editing) hexInput.value = current(editing);
+    });
+    pickerReset.addEventListener('click', () => {
+      if (!editing) return;
+      setVar(editing, null);
+      applyColor(editing, normHex(defaults[editing]) ?? '#000000');
+    });
+    eyedropper.addEventListener('click', async () => {
+      try {
+        // EyeDropper gibt es nur in Chromium-Browsern
+        const Dropper = (window as unknown as { EyeDropper: new () => { open: () => Promise<{ sRGBHex: string }> } })
+          .EyeDropper;
+        const result = await new Dropper().open();
+        const hex = normHex(result.sRGBHex);
+        if (hex && editing) applyColor(editing, hex);
+      } catch {
+        /* abgebrochen */
+      }
+    });
+
+    // Kontrast
+    function updateContrast() {
+      contrastList.replaceChildren(
+        ...PAIRS.map(([fg, bg, label, min]) => {
+          const a = normHex(current(fg)) ?? '#000000';
+          const b = normHex(current(bg)) ?? '#ffffff';
+          const ratio = contrast(a, b);
+          const li = document.createElement('li');
+          const sample = document.createElement('span');
+          sample.className = 'dt__sample';
+          sample.style.color = a;
+          sample.style.background = b;
+          sample.textContent = 'Aa';
+          sample.setAttribute('aria-hidden', 'true');
+          const name = document.createElement('span');
+          name.textContent = label;
+          const value = document.createElement('span');
+          const ok = ratio >= min;
+          value.className = `dt__ratio ${ok ? 'is-pass' : 'is-fail'}`;
+          value.textContent = `${ratio.toFixed(2)} ${ok ? '✓' : '✗'}`;
+          value.title = ok ? `erfüllt AA (mind. ${min}:1)` : `zu wenig für AA (mind. ${min}:1)`;
+          li.append(sample, name, value);
+          return li;
+        }),
+      );
+    }
+
+    // Schriften
+    wrap.querySelectorAll<HTMLSelectElement>('[data-font]').forEach((select) => {
+      const v = select.dataset.font!;
+      const customWrap = wrap.querySelector<HTMLElement>(`[data-custom-wrap="${v}"]`)!;
+      const customInput = wrap.querySelector<HTMLInputElement>(`[data-custom="${v}"]`)!;
+      const options = v === '--font-heading' ? [['same', 'Wie Fließtext (Standard)', 'var(--font-sans)'], ...FONTS.slice(0)] : FONTS;
+      for (const [key, label] of options) {
+        const o = document.createElement('option');
+        o.value = key;
+        o.textContent = label;
+        select.append(o);
+      }
+      const saved = state.vars[v];
+      const match = options.find((f) => f[2] === saved);
+      if (!saved) select.value = v === '--font-heading' ? 'same' : 'urbanist';
+      else if (match) select.value = match[0];
+      else {
+        select.value = 'custom';
+        customWrap.hidden = false;
+        customInput.value = saved.split(',')[0].replace(/['"]/g, '').trim();
+      }
+
+      function applyFont() {
+        const key = select.value;
+        customWrap.hidden = key !== 'custom';
+        if (key === 'custom') {
+          const name = customInput.value.trim().replace(/['";{}]/g, '');
+          if (name) setVar(v, `'${name}', ${FONTS[0][2]}`);
+          return;
+        }
+        if (key === 'same' || (key === 'urbanist' && v === '--font-sans')) {
+          setVar(v, null);
+          return;
+        }
+        const font = options.find((f) => f[0] === key);
+        if (font) setVar(v, font[2]);
+      }
+      select.addEventListener('change', applyFont);
+      customInput.addEventListener('input', applyFont);
+    });
+
+    // Schieberegler
+    const sliderInputs = new Map<string, { input: HTMLInputElement; output: HTMLOutputElement; unit: string }>();
+    SLIDERS.forEach(([v, label, min, max, step, unit], i) => {
+      const box = document.createElement('div');
+      box.className = 'dt__slider';
+      const id = `dt-s${i}`;
+      const l = document.createElement('label');
+      l.htmlFor = id;
+      l.textContent = label;
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.id = id;
+      input.min = String(min);
+      input.max = String(max);
+      input.step = String(step);
+      const output = document.createElement('output');
+      output.htmlFor.add(id);
+      box.append(l, input, output);
+      sliderBox.append(box);
+      sliderInputs.set(v, { input, output, unit });
+
+      input.addEventListener('input', () => {
+        const value = `${Number(input.value)}${unit}`;
+        if (v === 'root-size') {
+          state.rootSize = input.value === defaultRootSize ? undefined : input.value;
+          root.style.fontSize = state.rootSize ? `${state.rootSize}%` : '';
+          save();
+        } else {
+          setVar(v, value);
+        }
+        output.value = value;
+      });
+    });
+
+    function readSliderDefault(v: string): number {
+      if (v === 'root-size') return Number(state.rootSize ?? defaultRootSize);
+      const raw = current(v);
+      const n = parseFloat(raw);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function updateSliders() {
+      sliderInputs.forEach(({ input, output, unit }, v) => {
+        // Werte wie var(--fw-light) auflösen
+        let n = readSliderDefault(v);
+        if (!Number.isFinite(n) || current(v).startsWith('var(')) {
+          n = parseFloat(getComputedStyle(root).getPropertyValue(v)) || 0;
+          if (v === '--fw-heading' && current(v).startsWith('var(')) n = parseFloat(getComputedStyle(root).getPropertyValue('--fw-light')) || 300;
+        }
+        input.value = String(n);
+        output.value = `${n}${unit}`;
+      });
+    }
+
+    // Export und Zurücksetzen
+    function cssText(): string {
+      const lines = Object.entries(state.vars).map(([k, val]) => `  ${k}: ${val};`);
+      let css = lines.length ? `:root {\n${lines.join('\n')}\n}\n` : '';
+      if (state.rootSize) css += `${css ? '\n' : ''}html {\n  font-size: ${state.rootSize}%;\n}\n`;
+      return css || '/* Keine Änderungen gegenüber tokens.css */\n';
+    }
+
+    wrap.querySelector('[data-export]')!.addEventListener('click', async () => {
+      const css = cssText();
+      out.value = css;
+      try {
+        await navigator.clipboard.writeText(css);
+        out.hidden = true;
+        status.textContent = 'Kopiert. Jetzt in src/styles/tokens.css einfügen.';
+      } catch {
+        out.hidden = false;
+        out.select();
+        status.textContent = 'Kopieren ging nicht automatisch. Text unten markieren und kopieren.';
+      }
+    });
+
+    wrap.querySelector('[data-reset]')!.addEventListener('click', () => {
+      for (const v of Object.keys(state.vars)) root.style.removeProperty(v);
+      root.style.fontSize = '';
+      state = { vars: {} };
+      save();
+      refresh();
+      wrap.querySelectorAll<HTMLSelectElement>('[data-font]').forEach((s) => {
+        s.value = s.dataset.font === '--font-heading' ? 'same' : 'urbanist';
+        wrap.querySelector<HTMLElement>(`[data-custom-wrap="${s.dataset.font}"]`)!.hidden = true;
+      });
+      closePicker();
+      out.hidden = true;
+      status.textContent = 'Alles zurückgesetzt.';
+    });
+
+    function refresh() {
+      COLORS.forEach(([v]) => updateRow(v));
+      updateContrast();
+      updateSliders();
+    }
+
+    // Öffnen und schließen
+    function setOpen(open: boolean) {
+      panel.hidden = !open;
+      tab.setAttribute('aria-expanded', String(open));
+      if (open) {
+        refresh();
+        close.focus();
+      }
+    }
+
+    tab.addEventListener('click', () => setOpen(panel.hidden));
+    close.addEventListener('click', () => {
+      setOpen(false);
+      tab.focus();
+    });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        tab.focus();
+      }
+    });
+
+    refresh();
+  }
+</script>
