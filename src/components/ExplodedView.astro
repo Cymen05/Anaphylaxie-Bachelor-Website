@@ -3,8 +3,15 @@
 // Beim Scrollen gehen die vier Teile nacheinander auseinander. Fährst du mit der Maus über ein Teil
 // oder einen Listeneintrag, hebt sich genau dieses Teil hervor. Ohne JavaScript und bei
 // "Bewegung reduzieren" ist die Ansicht einfach auseinandergezogen.
-// Wenn es ein echtes Explosions-Rendering gibt: Bild statt SVG einsetzen, die Liste bleibt.
+// Seit 23.12.2026: Die Teile sind Rhino-Renderings, je ein freigestelltes Bild pro Teil, alle mit
+// derselben Parallelprojektion. Übereinandergelegt ergeben sie das zusammengebaute Set.
+import { getImage } from 'astro:assets';
 import { PRODUCT_NAME } from '../config/site';
+import kappe from '../assets/renders/rhino/xv-1-kappe.png';
+import mittelteil from '../assets/renders/rhino/xv-2-mittelteil.png';
+import gehaeuse from '../assets/renders/rhino/xv-3-gehaeuse.png';
+import gehaeuseRoentgen from '../assets/renders/rhino/xv-3-gehaeuse-roentgen.png';
+import drehkappe from '../assets/renders/rhino/xv-4-drehkappe.png';
 
 interface Props {
   parts: { title: string; text: string }[];
@@ -12,6 +19,14 @@ interface Props {
 
 const { parts } = Astro.props;
 const titleId = 'xv-titel';
+
+const [img1, img2, img3, img3x, img4] = await Promise.all(
+  [kappe, mittelteil, gehaeuse, gehaeuseRoentgen, drehkappe].map((src) => getImage({ src, width: 900, format: 'webp' })),
+);
+
+// Ebenen: 1600 × 2400 px, das Set liegt darin bei x 621–979 und y 478–1922.
+// Im SVG im Maßstab 1:4, so dass das zusammengebaute Set bei x 124–214 und y 128–489 steht.
+const layer = { x: -31.25, y: 8.5, width: 400, height: 600 };
 ---
 
 <div class="xv" data-xv>
@@ -25,81 +40,62 @@ const titleId = 'xv-titel';
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id={titleId}>
-          {`Explosionsansicht von ${PRODUCT_NAME}: oben die Kappe mit Schlaufe, daneben das Mittelteil mit dem Autoinjektor, in der Mitte das Gehäuse mit Display, unten die Drehkappe.`}
+          {`Explosionsansicht von ${PRODUCT_NAME}: oben die Kappe, daneben das Mittelteil mit dem Autoinjektor, in der Mitte das Gehäuse mit Display, unten die Drehkappe.`}
         </title>
 
         <!-- 2 Mittelteil: liegt hinter dem Gehäuse und gleitet zur Seite heraus -->
-        <g class="xv__part" data-part="2" style="--dx: 150; --dy: 0">
-          <rect class="xv__fill-salbei" x="140" y="208" width="60" height="246" rx="12" />
-          <rect class="xv__fill-white" x="153" y="224" width="34" height="168" rx="9" />
-          <rect class="xv__fill-hb2" x="160" y="250" width="20" height="44" rx="4" />
-          <path class="xv__detail" d="M160 318h20M160 330h20" />
-          <rect class="xv__fill-gruen" x="153" y="392" width="34" height="44" rx="9" />
+        <g class="xv__part" data-part="2" style="--dx: 120; --dy: 0">
+          <image class="xv__img" href={img2.src} {...layer} />
           <g class="xv__callout">
-            <path class="xv__leader" d="M206 330h22" />
-            <circle class="xv__badge" cx="242" cy="330" r="14" />
-            <text class="xv__num" x="242" y="335">2</text>
+            <path class="xv__leader" d="M194 274h22" />
+            <circle class="xv__badge" cx="230" cy="274" r="14" />
+            <text class="xv__num" x="230" y="279">2</text>
           </g>
         </g>
 
-        <!-- 3 Gehäuse mit Display -->
-        <g class="xv__part" data-part="3" style="--dx: 0; --dy: 0">
-          <rect class="xv__housing" x="124" y="200" width="92" height="262" />
-          <g class="xv__display">
-            <rect class="xv__screen" x="140" y="318" width="60" height="96" rx="6" />
-            <g class="xv__screen-lines">
-              <path d="M150 336h40" />
-              <path d="M150 350h30" />
-              <path d="M150 370h40" />
-              <path d="M150 384h22" />
-            </g>
-            <circle class="xv__fill-dark" cx="170" cy="400" r="2.5" />
-          </g>
+        <!-- 1 Obere Kappe -->
+        <g class="xv__part" data-part="1" style="--dx: 0; --dy: -56">
+          <image class="xv__img" href={img1.src} {...layer} />
           <g class="xv__callout">
-            <path class="xv__leader" d="M92 290h32" />
-            <circle class="xv__badge" cx="78" cy="290" r="14" />
-            <text class="xv__num" x="78" y="295">3</text>
-          </g>
-        </g>
-
-        <!-- 1 Obere Kappe mit Schlaufe -->
-        <g class="xv__part" data-part="1" style="--dx: 0; --dy: -52">
-          <path
-            class="xv__strap"
-            fill-rule="evenodd"
-            d="M154 146V96a16 16 0 0 1 32 0v50ZM164 146V98a6 6 0 0 1 12 0v48Z"
-          />
-          <path class="xv__fill-white" d="M124 200v-22a46 46 0 0 1 92 0v22Z" />
-          <g class="xv__callout">
-            <path class="xv__leader" d="M92 172h32" />
-            <circle class="xv__badge" cx="78" cy="172" r="14" />
-            <text class="xv__num" x="78" y="177">1</text>
+            <path class="xv__leader" d="M92 160h32" />
+            <circle class="xv__badge" cx="78" cy="160" r="14" />
+            <text class="xv__num" x="78" y="165">1</text>
           </g>
         </g>
 
         <!-- 4 Drehkappe -->
-        <g class="xv__part" data-part="4" style="--dx: 0; --dy: 52">
-          <path class="xv__fill-hb3" d="M124 462h92v22a46 46 0 0 1-92 0Z" />
-          <path class="xv__mark" d="M170 474l6 10h-12Z" />
-          <path class="xv__twist" d="M114 514q56 30 112 0" />
-          <path class="xv__twist" d="M218 506l8 8-11 3" />
+        <g class="xv__part" data-part="4" style="--dx: 0; --dy: 56">
+          <image class="xv__img" href={img4.src} {...layer} />
+          <path class="xv__twist" d="M114 508q55 26 110 0" />
+          <path class="xv__twist" d="M216 500l8 8-11 3" />
           <g class="xv__callout">
-            <path class="xv__leader" d="M92 492h32" />
-            <circle class="xv__badge" cx="78" cy="492" r="14" />
-            <text class="xv__num" x="78" y="497">4</text>
+            <path class="xv__leader" d="M92 446h32" />
+            <circle class="xv__badge" cx="78" cy="446" r="14" />
+            <text class="xv__num" x="78" y="451">4</text>
+          </g>
+        </g>
+
+        <!-- 3 Gehäuse mit Display: liegt ganz oben, damit die Verbindungsstücke der Kappen beim Zusammenbau darin verschwinden. Wird durchsichtig, solange das Mittelteil herausgleitet -->
+        <g class="xv__part" data-part="3" style="--dx: 0; --dy: 0">
+          <image class="xv__img xv__xray" href={img3x.src} {...layer} />
+          <image class="xv__img xv__solid" href={img3.src} {...layer} />
+          <g class="xv__callout">
+            <path class="xv__leader" d="M92 300h30" />
+            <circle class="xv__badge" cx="78" cy="300" r="14" />
+            <text class="xv__num" x="78" y="305">3</text>
           </g>
         </g>
 
         <!-- Unsichtbare Flächen für die Maus. Sie bewegen sich nicht mit, damit das Hovern nicht flackert. -->
         <g class="xv__hits" aria-hidden="true">
-          <rect class="xv__hit" data-hit="1" x="56" y="16" width="176" height="184" />
-          <rect class="xv__hit" data-hit="3" x="56" y="200" width="176" height="262" />
-          <rect class="xv__hit" data-hit="2" x="232" y="200" width="196" height="262" />
-          <rect class="xv__hit" data-hit="4" x="56" y="462" width="176" height="140" />
+          <rect class="xv__hit" data-hit="1" x="56" y="16" width="176" height="172" />
+          <rect class="xv__hit" data-hit="3" x="56" y="188" width="176" height="235" />
+          <rect class="xv__hit" data-hit="2" x="232" y="150" width="196" height="280" />
+          <rect class="xv__hit" data-hit="4" x="56" y="423" width="176" height="180" />
         </g>
       </svg>
       <figcaption class="xv__caption">
-        <span>Schematische Darstellung</span>
+        <span>Rendering aus dem 3D-Modell</span>
         <button class="xv__toggle" type="button" aria-pressed="false" hidden>Alle Teile zeigen</button>
       </figcaption>
     </figure>
@@ -217,7 +213,6 @@ const titleId = 'xv-titel';
     --t: var(--t4);
   }
 
-  .xv__part rect,
   .xv__part path,
   .xv__part circle {
     stroke: var(--color-dunkelgruen);
@@ -227,57 +222,17 @@ const titleId = 'xv-titel';
     transition: stroke 0.3s ease;
   }
 
-  .xv__fill-white,
-  .xv__housing {
-    fill: var(--color-weiss);
+  .xv__img {
+    transition: filter 0.3s ease;
   }
 
-  .xv__housing {
-    fill-opacity: calc(1 - 0.82 * var(--xray));
+  /* Gehäuse: Überblendung zur Röntgen-Ebene */
+  .xv__solid {
+    opacity: calc(1 - var(--xray));
   }
 
-  .xv__display {
-    opacity: calc(1 - 0.7 * var(--xray));
-  }
-
-  .xv__fill-salbei {
-    fill: var(--color-salbei);
-  }
-
-  .xv__fill-hb2,
-  .xv__strap {
-    fill: var(--color-hellblau-2);
-  }
-
-  .xv__fill-hb3 {
-    fill: var(--color-hellblau-3);
-  }
-
-  .xv__fill-gruen {
-    fill: var(--color-gruen);
-  }
-
-  .xv__fill-dark,
-  .xv__mark {
-    fill: var(--color-dunkelgruen);
-  }
-
-  .xv__part .xv__detail {
-    fill: none;
-    stroke-width: 1.5;
-  }
-
-  .xv__screen {
-    fill: var(--color-hellblau-1);
-  }
-
-  /* Display füllt sich, wenn das Gehäuse dran ist */
-  .xv__screen-lines path {
-    fill: none;
-    stroke-width: 3;
-    transform-box: fill-box;
-    transform-origin: 0 50%;
-    transform: scaleX(var(--t3));
+  .xv__xray {
+    opacity: var(--xray);
   }
 
   /* Drehkappe: Pfeil zeigt die Drehung, die Markierung wandert mit */
@@ -285,10 +240,6 @@ const titleId = 'xv-titel';
     fill: none;
     stroke: var(--color-gruen);
     opacity: var(--t4);
-  }
-
-  .xv__mark {
-    transform: translateX(calc(var(--t4) * 22px));
   }
 
   /* Nummern an den Teilen */
@@ -315,30 +266,30 @@ const titleId = 'xv-titel';
   }
 
   /* Hervorheben: ein Teil aktiv, die anderen treten zurück.
-     Nur die Linien werden heller, die Flächen bleiben deckend (sonst schiene das Mittelteil durchs Gehäuse). */
+     Die Bilder bleiben deckend und werden nur blasser (sonst schiene das Mittelteil durchs Gehäuse). */
   .xv {
     --xv-dim: color-mix(in srgb, var(--color-dunkelgruen) 28%, var(--bg));
   }
 
-  .xv[data-active='1'] .xv__part:not([data-part='1']) :is(rect, path, circle),
-  .xv[data-active='2'] .xv__part:not([data-part='2']) :is(rect, path, circle),
-  .xv[data-active='3'] .xv__part:not([data-part='3']) :is(rect, path, circle),
-  .xv[data-active='4'] .xv__part:not([data-part='4']) :is(rect, path, circle) {
+  .xv[data-active='1'] .xv__part:not([data-part='1']) .xv__img,
+  .xv[data-active='2'] .xv__part:not([data-part='2']) .xv__img,
+  .xv[data-active='3'] .xv__part:not([data-part='3']) .xv__img,
+  .xv[data-active='4'] .xv__part:not([data-part='4']) .xv__img {
+    filter: saturate(0.2) brightness(1.12) contrast(0.8);
+  }
+
+  .xv[data-active='1'] .xv__part:not([data-part='1']) :is(path, circle),
+  .xv[data-active='2'] .xv__part:not([data-part='2']) :is(path, circle),
+  .xv[data-active='3'] .xv__part:not([data-part='3']) :is(path, circle),
+  .xv[data-active='4'] .xv__part:not([data-part='4']) :is(path, circle) {
     stroke: var(--xv-dim);
   }
 
-  .xv[data-active='1'] .xv__part:not([data-part='1']) :is(.xv__num, .xv__mark, .xv__fill-dark),
-  .xv[data-active='2'] .xv__part:not([data-part='2']) :is(.xv__num, .xv__mark, .xv__fill-dark),
-  .xv[data-active='3'] .xv__part:not([data-part='3']) :is(.xv__num, .xv__mark, .xv__fill-dark),
-  .xv[data-active='4'] .xv__part:not([data-part='4']) :is(.xv__num, .xv__mark, .xv__fill-dark) {
+  .xv[data-active='1'] .xv__part:not([data-part='1']) .xv__num,
+  .xv[data-active='2'] .xv__part:not([data-part='2']) .xv__num,
+  .xv[data-active='3'] .xv__part:not([data-part='3']) .xv__num,
+  .xv[data-active='4'] .xv__part:not([data-part='4']) .xv__num {
     fill: var(--xv-dim);
-  }
-
-  .xv[data-active='1'] .xv__part[data-part='1'] :is(rect, path, circle),
-  .xv[data-active='2'] .xv__part[data-part='2'] :is(rect, path, circle),
-  .xv[data-active='3'] .xv__part[data-part='3'] :is(rect, path, circle),
-  .xv[data-active='4'] .xv__part[data-part='4'] :is(rect, path, circle) {
-    stroke: var(--color-gruen);
   }
 
   .xv[data-active='1'] .xv__part[data-part='1'] .xv__badge,
@@ -442,13 +393,13 @@ const titleId = 'xv-titel';
     /* Große, ausreichend hohe Fenster: Bühne bleibt stehen, während du scrollst */
     @media (min-width: 56em) and (min-height: 34em) {
       :global(.js) .xv {
-        --stage-h: calc(100svh - var(--header-h) - var(--xv-offset));
+        --stage-h: calc(100svh - var(--header-h) - var(--areanav-h) - var(--xv-offset));
         height: calc(var(--stage-h) + 130svh);
       }
 
       :global(.js) .xv__stage {
         position: sticky;
-        top: calc(var(--header-h) + var(--xv-offset));
+        top: calc(var(--header-h) + var(--areanav-h) + var(--xv-offset));
         height: var(--stage-h);
         padding-block: var(--space-m);
       }

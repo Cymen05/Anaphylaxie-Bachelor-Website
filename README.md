@@ -31,6 +31,29 @@ Dann im Browser öffnen: <http://localhost:4321/Anaphylaxie-Bachelor-Website/>
 
 Änderungen an Dateien erscheinen sofort im Browser. Beenden mit `Strg + C` im Terminal.
 
+**Fünf Look-Varianten (Prototypen).** Alle nutzen dieselben Inhalte, dieselben sechs Farben plus Schwarz und Weiß und nur die Schrift Urbanist. Sie unterscheiden sich darin, wie Farbe, Schriftgewicht, Formen und Flächen eingesetzt werden:
+
+| Variante | Idee |
+| --- | --- |
+| V1 · Oura × Mastercard | Oura-Aufbau, ruhig: schwarze Schrift, mittleres Gewicht, dunkelgrüne Buttons, zentrierter Hero |
+| V2 · Oura × Wise | Oura-Aufbau, laut: sehr fette Überschriften, Buttons in Hellblau 3 mit dunkelgrüner Schrift, Konfigurator-Widget im Hero |
+| V3 · Oura × Starbucks | Oura-Aufbau mit Starbucks-Farbrhythmus: grüne H1, Pill-Buttons, die beim Drücken kleiner werden, Karten mit weichem Schatten, runder Warenkorb-Button unten rechts |
+| V4 · Mastercard pur | Mastercard-Formensprache mit Oura-Reihenfolge: schwebende Pill-Navigation, Kreisbilder mit Pfeil-Satelliten, Orbit-Linien, große Wasserzeichen-Wörter |
+| **V5 · Oura pur (Standard)** | Nur Oura als Vorbild: Hellblau 1 als „Papier“ statt Creme, sehr große dünne Titel (Urbanist 300), eine Aktionsfarbe (Grün), Dunkelgrün als „Tinte“ für dunkle Bänder, ein festes Raster: Titel links, Inhalt ab der Seitenmitte. Haarlinie = zum Lesen, Fläche = zum Anklicken, unterstrichen = hier bist du. Die Regeln stehen oben in `src/styles/oura.css` |
+
+Umschalten: im Dev-Werkzeug oben links unter „Look-Variante“ oder über die Adresse, z. B. `…/Anaphylaxie-Bachelor-Website/?v=v3`. Die Wahl bleibt im Browser gespeichert. Ohne Wahl gilt V5 (`DEFAULT_VARIANT` in `src/config/site.ts`). In V5 sind alle Seiten nach denselben Regeln gestaltet. In V1 bis V4 sind es Start, Produkt, Shop, Kasse, Anwendung, Medikamente und Notfall, die übrigen Seiten übernehmen Farben und Schrift.
+
+**Vier Bereiche.** Die Navigation teilt die Website in vier Bereiche mit eigener Farbwelt und eigener Unternavigation unter dem Header:
+
+| Bereich | Farbe | Seiten |
+| --- | --- | --- |
+| Entdecken | Hellblau | Start, Produkt, App, Über uns |
+| Shop | Weiß, neutral | Set zusammenstellen, Zubehör und Ersatzteile, Trainer, Warenkorb und Kasse |
+| Anwendung & Medikamente | Grün | Anwendung, Medikamente, Reinigung und Pflege, Für Apotheken, Hilfe & FAQ |
+| Notfall | Rot | Verhalten im Notfall, Du hast ein Set gefunden?, Was ist Anaphylaxie? |
+
+Welche Seite zu welchem Bereich gehört, steht in `src/config/site.ts` bei `AREAS`. Rot gibt es nur im Notfall-Bereich. Dort ist auch jede Animation abgeschaltet.
+
 Fertige Seiten bauen und testen, so wie sie später online sind:
 
 ```bash
@@ -42,9 +65,11 @@ npm run preview
 
 | Was | Datei |
 | --- | --- |
-| Produktname, Firmenname, Navigation, Footer-Links, Kontakt-E-Mail, Disclaimer | `src/config/site.ts` |
+| Produktname, Firmenname, Bereiche und Navigation, Footer-Links, Look-Varianten, Kontakt-E-Mail, Disclaimer | `src/config/site.ts` |
 | Startseite | `src/pages/index.astro` |
 | Produkt | `src/pages/produkt.astro` |
+| Shop (Set zusammenstellen, Zubehör, Trainer), Preise | `src/pages/shop.astro` |
+| Warenkorb und Kasse | `src/pages/kasse.astro` |
 | Anwendung | `src/pages/anwendung.astro` |
 | Verhalten im Notfall | `src/pages/notfall.astro` |
 | Medikamente | `src/pages/medikamente.astro` |
@@ -62,14 +87,16 @@ Jede `.astro`-Datei hat oben (zwischen den `---`) Listen mit Texten, z. B. die t
 
 **Platzhalter finden:** In VS Code mit `Strg + Umschalt + F` nach `PLATZHALTER` suchen. Im Code steht ein Platzhalter als `<Ph>was fehlt</Ph>` oder in einer `todo`-Liste.
 
-**Farben, Schrift, Abstände, Radien:** `src/styles/tokens.css`. Ein Wert dort ändert die ganze Website. Bitte die Kontrastregeln oben in der Datei beachten.
+**Farben, Schrift, Abstände, Radien:** `src/styles/tokens.css`. Ein Wert dort ändert die ganze Website. Bitte die Kontrastregeln oben in der Datei beachten. Wie jede Look-Variante die Farben einsetzt, steht in `src/styles/variants.css`.
 
 **Ausprobieren ohne Code: das Dev-Werkzeug.** Oben links am Rand sitzt ein kleiner schwarzer Reiter „DEV“. Er öffnet ein Fenster, in dem du:
 
+- zwischen den fünf Look-Varianten wechselst,
 - jede Farbe einzeln änderst (Farbfeld, Farbton-Regler, Hex-Feld, in Chrome und Edge auch mit Pipette),
 - sofort siehst, ob die wichtigsten Farbpaare noch genug Kontrast haben (WCAG AA),
 - Schriftart für Fließtext und Überschriften wechselst (Urbanist bleibt Standard),
-- Grundgröße, Größe, Strichstärke, Laufweite und Zeilenhöhe der Überschriften mit Reglern änderst.
+- Grundgröße, Größe, Strichstärke, Laufweite und Zeilenhöhe der Überschriften mit Reglern änderst,
+- mit „Fertige Ansicht“ eckige Klammern und Platzhalter-Hinweise ausblendest, zum Beispiel für eine Präsentation. Das KI-Label bleibt sichtbar.
 
 Die Werte bleiben nur in deinem Browser gespeichert. Andere sehen sie nicht. Mit **„CSS kopieren“** holst du deine Werte und fügst sie in `src/styles/tokens.css` ein. Erst dann gelten sie für alle. **„Alles zurücksetzen“** stellt den Ausgangszustand wieder her.
 
@@ -113,7 +140,7 @@ Gut zu wissen vorher:
 - Mit einem kostenlosen GitHub-Konto muss das Repository **öffentlich** sein, damit GitHub Pages funktioniert. Dann kann jede Person den Code sehen, auch diese README. Private Notizen gehören deshalb nicht ins Repository: `INHALTE-PRUEFEN.md` steht in `.gitignore` und wird nicht hochgeladen.
 - `noindex` sorgt nur dafür, dass Suchmaschinen die Seiten nicht aufnehmen sollen. Die Seite ist kein Passwortschutz: Wer den Link hat, kann sie öffnen.
 
-Vorbereitet ist schon: Git ist im Projektordner eingerichtet (Branch `main`), `.gitignore` hält `node_modules`, `dist` und private Dateien heraus, und der Workflow für GitHub Pages liegt bereit. Es gibt noch keine Verbindung zu GitHub und nichts ist hochgeladen.
+Vorbereitet ist schon: Git ist im Projektordner eingerichtet (Branch `main`), `.gitignore` hält `node_modules`, `dist` und private Dateien heraus, und der Workflow für GitHub Pages liegt bereit. Das Repository ist mit GitHub verbunden. Jeder Push auf `main` veröffentlicht die Website automatisch, die Schritte 1 bis 3 sind nur bei einem neuen Repository nötig.
 
 Vor dem Hochladen einmal prüfen, ob alles baut:
 
@@ -157,7 +184,9 @@ Coding Website/
 │  ├─ lib/url.ts                  Baut Links passend zum Unterordner
 │  ├─ lib/devtool-key.ts          Speicherplatz des Dev-Werkzeugs im Browser
 │  ├─ pages/                      Eine Datei = eine Seite
-│  └─ styles/                     tokens.css (Design-Werte), base.css (Grundstile)
+│  └─ styles/                     tokens.css (Design-Werte), base.css (Grundstile),
+│                                 kit.css (gemeinsame Bausteine), variants.css (Look-Varianten V1 bis V4),
+│                                 oura.css (V5 · Oura pur)
 ├─ astro.config.mjs               Astro-Einstellungen
 ├─ INHALTE-PRUEFEN.md             Was inhaltlich geprüft werden muss (nur lokal, nicht im Repo)
 └─ package.json                   Abhängigkeiten und Befehle
@@ -165,7 +194,12 @@ Coding Website/
 
 **Bausteine in `src/components/`:**
 
-- `Header.astro`, `Footer.astro`: Kopf und Fuß jeder Seite. Der rote „Im Notfall“-Button sitzt im Header und ist immer sichtbar, auch mobil.
+- `Header.astro`, `Footer.astro`: Kopf und Fuß jeder Seite. Der rote „Im Notfall“-Button sitzt im Header und ist immer sichtbar, auch mobil. Daneben sitzt der Warenkorb.
+- `AreaNav.astro`: Unternavigation des Bereichs direkt unter dem Header.
+- `CartDrawer.astro`: Warenkorb-Klickdummy (seitliches Fenster, Hinweis „liegt im Warenkorb“).
+- `SectionNav.astro`: Sprungnavigation innerhalb einer langen Seite (V1 bis V4). In V5 steht dafür `PageToc.astro` im Seitenkopf.
+- `NextSteps.astro`: zwei Links zu passenden Seiten am Ende jeder Unterseite.
+- `HeroSet.astro`: das liegende Set auf der Startseite (V5). Es öffnet sich einmal beim Laden.
 - `Icon.astro`: Linien-Icons. Ein neues Icon trägst du dort in die Liste ein.
 - `Render.astro`: Produktbild mit KI-Label.
 - `ImagePlaceholder.astro`: graue Fläche oder vorläufiges Bild mit dem Hinweis „Platzhalterbild“.
@@ -173,18 +207,21 @@ Coding Website/
 - `TempDiagram.astro`: Schema der Isolierung (Produktseite, Temperaturisolierung).
 - `DevTool.astro`: das Dev-Werkzeug oben links.
 - `Ph.astro`: `[PLATZHALTER: …]` im Text.
-- `PageIntro.astro`, `SectionNav.astro`, `Planned.astro`, `FactTable.astro`, `Notice.astro`: Seitenkopf, Sprungnavigation, geplanter Abschnitt, Datentabelle, Hinweiskasten.
+- `PageIntro.astro`, `Planned.astro`, `FactTable.astro`, `Notice.astro`: Seitenkopf, Sprungnavigation, geplanter Abschnitt, Datentabelle, Hinweiskasten.
 
 **Animationen:** Startseite (Hero, Linien und Nummern bei den Vorteilen, Haken im Vergleich, Bilder öffnen sich beim Hineinscrollen, App-Bild bewegt sich leicht mit), Produktseite (Explosionsansicht, Temperatur-Schema, Bilder). Alles hält sich an die Einstellung „Bewegung reduzieren“ des Betriebssystems: Dann steht alles still und ist sofort sichtbar. Die Notfallseite hat bewusst keine Animationen. Elemente mit `data-reveal="wipe"` öffnen sich beim Hineinscrollen.
 
-## 7. Später: Shop, Kundenkonto, Konfigurator
+## 7. Shop und Kasse (Klickdummy)
 
-Sind noch nicht gebaut. Vorgesehen sind:
+Der Shop ist ein Klickdummy. Er sieht aus wie ein echter Shop, bestellt aber nichts:
 
-- **Shop und Kundenkonto:** rechts im Header, vor dem Notfall-Button. Einschalten in `src/config/site.ts` bei `SHOP` (`enabled: true`).
-- **Konfigurator:** auf der Produktseite im Abschnitt „Modelle“. Die Stelle ist im Code markiert.
+- **Shop** (`/shop/`): Set zusammenstellen (Mittelteil, Deckel, Farbe, Befestigung), Zubehör und Ersatzteile, Trainer. Alle Preise sind Beispielwerte in eckigen Klammern.
+- **Warenkorb:** Knöpfe „In den Warenkorb“ legen Artikel in einen Warenkorb, der nur im Browser gespeichert wird. Er öffnet sich über das Taschen-Symbol im Header.
+- **Kasse** (`/kasse/`): vier Schritte (Gast oder Kundenkonto, Adresse, Versand, Zahlungsart). Es gibt keine Felder für Karten- oder Kontodaten und keine Passwörter. Nach „Bestellen“ leert sich der Warenkorb und eine Beispiel-Bestellnummer erscheint. Eingaben werden nicht gespeichert oder gesendet.
 
-Für echte Bestellungen braucht es einen externen Shop-Dienst. Das ist eine eigene Entscheidung.
+Ausschalten: in `src/config/site.ts` bei `SHOP` `enabled: false` setzen. Für echte Bestellungen braucht es einen externen Shop-Dienst. Das ist eine eigene Entscheidung, auch wegen Datenschutz.
+
+**Verschoben:** Trainer und Zubehör stehen jetzt im Shop, „Reinigung und Pflege“ auf der Anwendungsseite (`/anwendung/#pflege`).
 
 ## 8. Kontaktformular
 

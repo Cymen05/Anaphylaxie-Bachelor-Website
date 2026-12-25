@@ -1,17 +1,53 @@
 ---
+// App (Bereich Entdecken): Bildschirme, Funktionen, Datenschutz, Download.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import SectionNav from '../components/SectionNav.astro';
-import Planned from '../components/Planned.astro';
+import NextSteps from '../components/NextSteps.astro';
+import Entwurf from '../components/Entwurf.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import Icon from '../components/Icon.astro';
 import { PRODUCT_NAME } from '../config/site';
 import appMehr from '../assets/app/app-mehr.png';
+import appStart from '../assets/app/app-start-lang.jpg';
+import appNotfallpass from '../assets/app/app-notfallpass-lang.jpg';
+import appNfc from '../assets/app/app-nfc-lang.jpg';
 
 const sections = [
   { id: 'funktionen', label: 'Funktionen' },
   { id: 'datenschutz', label: 'Datenschutz und Datensicherheit' },
   { id: 'download', label: 'Download' },
+];
+
+const screens = [
+  {
+    motif: 'Startbildschirm „Dein Notfallset“',
+    caption: 'Dein Notfallset',
+    src: appStart,
+    alt: 'App-Startbildschirm „Dein Notfallset“: Alles bereit. Darunter der Inhalt mit Ablaufdaten: Adrenalin-Autoinjektor, Antihistaminikum als Tabletten und Tropfen, die bald ablaufen.',
+    ai: true,
+  },
+  {
+    motif: 'Notfallpass',
+    caption: 'Notfallpass',
+    src: appNotfallpass,
+    alt: 'App-Bildschirm Notfallpass in Deutsch, Englisch oder Spanisch: Name, Allergien, Notfallmedikament und Notfallkontakt mit Anruf-Knopf.',
+    ai: true,
+  },
+  {
+    motif: 'Display per NFC bespielen',
+    caption: 'Display aktualisieren',
+    src: appNfc,
+    alt: 'App-Bildschirm „Display aktualisieren“: Ein Handy wird ans Set gehalten, ein Balken zeigt, dass Daten übertragen werden.',
+    ai: true,
+  },
+  {
+    motif: 'App-Bildschirm „Mehr“',
+    caption: 'Mehr',
+    src: appMehr,
+    alt: 'App-Bildschirm „Mehr“: Notfallpass, Notfallkontakt und Sprache. Darunter Infos zu Anaphylaxie, Schulungsvideo, Reisemodus, Community und Onlineshop.',
+    ai: false,
+  },
 ];
 
 const features = [
@@ -29,72 +65,122 @@ const features = [
   <PageIntro
     title="Die App zum Set"
     lead="Die App weiß, was in deinem Set steckt. Sie erinnert dich an Ablaufdaten und bringt alle Infos aufs Display."
+    sections={sections}
   />
   <SectionNav items={sections} />
 
-  <div class="container page-sections">
-    <Planned id="funktionen" title="Funktionen">
-      <ul class="icon-list">
+  <!-- Funktionen -->
+  <section class="o-section o-band--soft" id="funktionen" aria-labelledby="funktionen-titel">
+    <div class="container">
+      <div class="o-block">
+        <div class="o-block__head">
+          <h2 id="funktionen-titel">Funktionen</h2>
+        </div>
+        <ul class="features">
+          {
+            features.map((item) => (
+              <li>
+                <Icon name={item.icon} />
+                {item.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <ul class="screens">
         {
-          features.map((item) => (
+          screens.map((screen) => (
             <li>
-              <Icon name={item.icon} />
-              {item.text}
+              <ImagePlaceholder
+                motif={screen.motif}
+                src={screen.src}
+                alt={screen.alt}
+                widths={[480, 780]}
+                sizes="(min-width: 56em) 22vw, 45vw"
+                ratio="780 / 1688"
+                kind="Screenshot"
+                contain
+                compact
+                aiGenerated={screen.ai}
+                class="phone"
+              />
+              <p class="img-caption">{screen.caption}</p>
             </li>
           ))
         }
       </ul>
-      <div class="screens">
-        <ImagePlaceholder
-          motif="App-Bildschirm „Mehr“"
-          src={appMehr}
-          alt="App-Bildschirm „Mehr“: Notfallpass, Notfallkontakt und Sprache. Darunter Infos zu Anaphylaxie, Schulungsvideo, Reisemodus, Community und Onlineshop."
-          widths={[480, 780]}
-          sizes="(min-width: 48em) 16rem, 60vw"
-          ratio="9 / 19"
-          kind="Screenshot"
-          contain
-          chip="top"
-        />
-        <ImagePlaceholder motif="Startbildschirm „Dein Notfallset“" ratio="9 / 19" kind="Screenshot" />
-        <ImagePlaceholder motif="Notfallpass" ratio="9 / 19" kind="Screenshot" />
-        <ImagePlaceholder motif="Display per NFC bespielen" ratio="9 / 19" kind="Screenshot" />
-      </div>
-    </Planned>
+    </div>
+  </section>
 
-    <Planned
-      id="datenschutz"
-      title="Datenschutz und Datensicherheit"
-      text="In der App stehen Gesundheitsdaten. Hier erklären wir, wie wir sie schützen."
-      todo={['Wo die Daten gespeichert werden: nur auf dem Gerät oder auch auf einem Server', 'Verschlüsselung, Freigaben und Löschen']}
-    />
-
-    <Planned id="download" title="Download" text="Die App ist bald für iOS und Android verfügbar.">
-      <div class="inline-actions">
-        <span class="btn" aria-disabled="true">iOS · bald verfügbar</span>
-        <span class="btn" aria-disabled="true">Android · bald verfügbar</span>
+  <!-- Datenschutz -->
+  <section class="o-section" id="datenschutz" aria-labelledby="datenschutz-titel">
+    <div class="container o-block">
+      <div class="o-block__head">
+        <h2 id="datenschutz-titel">Datenschutz und Datensicherheit</h2>
       </div>
-    </Planned>
-  </div>
+      <div class="o-block__body">
+        <p class="lead">In der App stehen Gesundheitsdaten. Hier erklären wir, wie wir sie schützen.</p>
+        <p><Entwurf>Deine Gesundheitsdaten bleiben verschlüsselt auf deinem Handy. Ohne deine Zustimmung geht nichts an einen Server.</Entwurf></p>
+        <p><Entwurf>Du entscheidest, wer deinen Notfallpass sieht. Löschst du die App, sind alle Daten weg.</Entwurf></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="o-section o-band--feature" id="download" aria-labelledby="download-titel">
+    <div class="container o-block">
+      <div class="o-block__head">
+        <h2 id="download-titel">Download</h2>
+      </div>
+      <div class="o-block__body">
+        <p class="lead">Die App ist bald für iOS und Android verfügbar.</p>
+      </div>
+    </div>
+  </section>
+
+  <NextSteps
+    items={[
+      { title: 'Produkt', text: 'Aufbau, Temperaturschutz und technische Daten.', href: '/produkt/' },
+      { title: 'Set zusammenstellen', text: 'Mittelteil, Deckel, Farbe und Befestigung wählen.', href: '/shop/' },
+    ]}
+  />
 </BaseLayout>
 
 <style>
+  .features {
+    padding: 0;
+    list-style: none;
+  }
+
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .features li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .features :global(svg) {
+    flex: none;
+    color: var(--icon);
+  }
+
   .screens {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-s);
-    margin-top: var(--space-m);
-    max-width: 40rem;
+    gap: var(--space-l) var(--cards-gap, var(--space-m));
+    margin-top: var(--space-2xl);
+    padding: 0;
+    list-style: none;
   }
 
-  @media (min-width: 40em) {
+  @media (min-width: 56em) {
     .screens {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-  }
-
-  .screens :global(.img-ph) {
-    --ph-radius: 1.25rem;
-    padding: var(--space-xs);
   }
 </style>

@@ -1,5 +1,6 @@
 ---
-// Sprungnavigation innerhalb einer Seite.
+// Sprungnavigation innerhalb einer Seite, läuft beim Scrollen mit (V1 bis V4).
+// In V5 steht dieselbe Liste im Seitenkopf (PageToc.astro), damit nicht drei Leisten übereinander liegen.
 interface Props {
   items: { id: string; label: string }[];
   label?: string;
@@ -8,7 +9,7 @@ interface Props {
 const { items, label = 'Auf dieser Seite' } = Astro.props;
 ---
 
-<nav class="section-nav" aria-label={label}>
+<nav class="section-nav not-v5" aria-label={label}>
   <div class="container">
     <ul class="section-nav__list">
       {
@@ -30,7 +31,7 @@ const { items, label = 'Auf dieser Seite' } = Astro.props;
 
   .section-nav__list {
     display: flex;
-    gap: var(--space-l);
+    gap: var(--space-2xs);
     margin-inline: calc(var(--gutter) * -1);
     padding: 0 var(--gutter);
     list-style: none;
@@ -44,7 +45,7 @@ const { items, label = 'Auf dieser Seite' } = Astro.props;
 
   .section-nav a {
     display: block;
-    padding-block: var(--space-s);
+    padding-block: var(--space-2xs);
     color: var(--text);
     font-size: var(--fs-s);
     font-weight: var(--fw-medium);
@@ -52,16 +53,21 @@ const { items, label = 'Auf dieser Seite' } = Astro.props;
     white-space: nowrap;
   }
 
+  .section-nav a {
+    margin-block: var(--space-2xs);
+    padding-inline: 0.9em;
+    border: 1.5px solid var(--line);
+    border-radius: var(--tab-radius, var(--radius-pill));
+  }
+
   .section-nav a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.45em;
+    border-color: var(--text);
   }
 
   @media (min-width: 64em) {
     .section-nav {
       position: sticky;
-      top: var(--header-h);
+      top: calc(var(--header-h) + var(--areanav-h));
       z-index: 40;
     }
   }

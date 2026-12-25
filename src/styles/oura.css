@@ -1,0 +1,1245 @@
+/*
+  V5 · Oura pur (neu geordnet am 25.12.2026)
+
+  Ein System mit wenigen festen Regeln. Bitte neue Abschnitte nach denselben Regeln bauen:
+
+  1. Eine Achse.      Jede Zeile hat zwei Hälften. Titel stehen immer links, Text und Inhalt beginnen immer
+                      auf der Seitenmitte. Nichts ist zentriert.
+  2. Ein Kopf.        Jede Unterseite hat denselben Seitenkopf (Titel und Einleitung links, „Auf dieser Seite“
+                      rechts). Jeder Abschnitt hat denselben Abschnittskopf (h2 links, Einleitung rechts).
+  3. Haarlinie = lesen, Fläche = anfassen.
+                      Informationen stehen offen unter einer Haarlinie. Eine Fläche bekommt nur, was man
+                      kauft, auswählt, ausfüllt oder tun muss, dazu Bilder.
+  4. Unterstrichen = hier bist du.
+                      Navigation, Bereichsleiste und Reiter zeigen die aktuelle Wahl immer mit einer Linie.
+  5. Schrift.         Fünf Größen: Titel 1, Titel 2, Titel 3, Text, klein. Große Titel dünn (300), Titel 3
+                      kräftig (500), Text 400. Text ist schwarz, Notizen sind dunkelgrün.
+  6. Radien.          24 px für Bilder und Flächen, 12 px für Felder, Pill für alles zum Drücken.
+  7. Farbe.           Entdecken: Hellblau 1 als Papier. Shop, Anwendung, Notfall: Weiß. Höchstens ein grünes
+                      Band je Seite, und keins auf Seiten, deren Kopf schon grün ist.
+*/
+
+/* ═════════════ 1. Grundwerte ═════════════ */
+:root[data-variant='v5'] {
+  --text: var(--color-schwarz);
+  --text-muted: var(--color-schwarz);
+  --note: var(--color-dunkelgruen);
+  --link: var(--color-dunkelgruen);
+  --icon: var(--color-dunkelgruen);
+  --line: color-mix(in srgb, var(--color-schwarz) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-schwarz) 42%, transparent);
+
+  --fs-base: clamp(1.0625rem, 1.02rem + 0.18vw, 1.125rem);
+  --fs-lead: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --fs-small: 0.9375rem;
+  --fs-display: calc(clamp(2.875rem, 0.9rem + 6.6vw, 6.75rem) * var(--heading-scale));
+  --fs-h1: calc(clamp(2.75rem, 1.4rem + 4vw, 4.75rem) * var(--heading-scale));
+  --fs-h2: calc(clamp(2rem, 1.4rem + 1.9vw, 3rem) * var(--heading-scale));
+  --fs-h3: calc(clamp(1.1875rem, 1.12rem + 0.25vw, 1.3125rem) * var(--heading-scale));
+  --fs-h4: var(--fs-h3);
+  --fw-heading: 300;
+  --fw-h2: 300;
+  --fw-h3: 500;
+  --fw-body: 400;
+  --ls-display: -0.02em;
+  --ls-h1: -0.015em;
+  --ls-h2: -0.01em;
+  --ls-h3: 0;
+  --lh-tight: 1.05;
+  --lh-display: 1.02;
+  --lh-heading: 1.12;
+  --lh-body: 1.55;
+
+  --space-section: clamp(4rem, 2.4rem + 5.4vw, 7.5rem);
+  --col-gap: clamp(2rem, 1rem + 3vw, 4rem);
+  --cards-gap: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+  --areanav-h: 2.75rem;
+
+  /* Buttons */
+  --action: var(--color-gruen);
+  --action-text: var(--color-weiss);
+  --action-hover: var(--color-dunkelgruen);
+  --action-border: transparent;
+  --action-2-bg: transparent;
+  --action-2-text: var(--color-dunkelgruen);
+  --action-2-border: var(--color-dunkelgruen);
+  --action-2-hover-bg: var(--color-dunkelgruen);
+  --action-2-hover-text: var(--color-weiss);
+  --btn-h: 3rem;
+  --btn-pad: 0 1.6em;
+  --btn-radius: 999px;
+  --btn-fs: 1rem;
+  --btn-weight: 600;
+  --btn-press: 1;
+  --on-dark-action: var(--color-hellblau-1);
+  --on-dark-action-text: var(--color-dunkelgruen);
+  --on-dark-action-hover: var(--color-weiss);
+  --on-dark-card: var(--color-weiss);
+
+  /* Formen: ein Radius für Flächen und Bilder */
+  --radius-card: 24px;
+  --radius-media: 24px;
+  --radius-product: 24px;
+  --radius-stage: 24px;
+  --radius-hero: 0;
+  --radius-input: 12px;
+  --card-border: 0;
+  --card-shadow: none;
+  --card-pad: clamp(1.25rem, 1rem + 1vw, 2rem);
+  --card-title-fs: var(--fs-h3);
+
+  --logo-color: var(--color-dunkelgruen);
+  --logo-weight: 600;
+  --nav-weight: 500;
+  --header-border: 0;
+  --header-shadow: none;
+
+  --pick-radius: 999px;
+  --pick-active: var(--color-schwarz);
+  --band-feature: var(--color-gruen);
+  --band-dark: var(--color-dunkelgruen);
+  --footer-bg: var(--color-dunkelgruen);
+  --count-bg: var(--color-gruen);
+  --step-bg: transparent;
+  --step-text: currentColor;
+  --eyebrow-dot: none;
+}
+
+/* Papier je Bereich und die Fläche, die sich davon abhebt */
+:root[data-variant='v5'] body {
+  --bg: var(--color-weiss);
+  --raised: var(--color-hellblau-1);
+  --surface: var(--raised);
+  --header-bg: var(--bg);
+  --hero-bg: var(--bg);
+  --band-soft: var(--raised);
+  --stage: var(--raised);
+  --card-bg: var(--raised);
+  --color-platzhalter: var(--raised);
+}
+
+:root[data-variant='v5'] body[data-area='entdecken'] {
+  --bg: var(--color-hellblau-1);
+  --raised: var(--color-weiss);
+}
+
+:root[data-variant='v5'] .o-band--soft {
+  --surface: var(--bg);
+  --card-bg: var(--bg);
+  --stage: var(--bg);
+  --color-platzhalter: var(--bg);
+}
+
+:root[data-variant='v5'] :is(.o-band--feature, .o-band--dark, .site-footer, .area-nav) {
+  --note: currentColor;
+}
+
+:root[data-variant='v5'] :is(.o-band--feature, .o-band--dark) .o-card {
+  --note: var(--color-dunkelgruen);
+  --text-muted: var(--color-schwarz);
+}
+
+/* ═════════════ 2. Schrift ═════════════ */
+/* Kleine Überzeilen wiederholen nur, was Navigation und Titel schon sagen */
+:root[data-variant='v5'] .eyebrow {
+  display: none;
+}
+
+:root[data-variant='v5'] :is(h3, .o-card h3, .o-step h3, .o-tile__body h3, .o-product-card__body h3) {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-h3);
+  line-height: 1.3;
+}
+
+:root[data-variant='v5'] .lead {
+  max-width: 36rem;
+  color: inherit;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+:root[data-variant='v5'] :is(.muted, .o-picker__hint, .form-note, figcaption, .o-badge) {
+  color: var(--note);
+}
+
+/* Textlink: Linie statt Pfeil */
+:root[data-variant='v5'] .text-link {
+  width: fit-content;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+:root[data-variant='v5'] .text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+:root[data-variant='v5'] :is(.text-link, .btn) :is([data-icon='arrow-right'], [data-icon='arrow-down']) {
+  display: none;
+}
+
+:root[data-variant='v5'] .o-badge {
+  padding: 0;
+  background: none;
+  font-size: var(--fs-small);
+  font-weight: 400;
+}
+
+:root[data-variant='v5'] .ph-text {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 1em;
+}
+
+/* ═════════════ 3. Header und Bereichsleiste ═════════════ */
+:root[data-variant='v5'] .site-header__logo {
+  font-size: 1.1875rem;
+}
+
+:root[data-variant='v5'] .site-nav__link {
+  padding: 0.5em 0.75em;
+  color: var(--color-dunkelgruen);
+  font-size: 1rem;
+}
+
+:root[data-variant='v5'] .site-nav__link::before {
+  display: none;
+}
+
+/* Aufgeklapptes Menü: Kopfzeile bleibt stehen, Einträge auf derselben Linie wie das Logo */
+@media (max-width: 67.99em) {
+  :root[data-variant='v5'] .is-open .site-header__bar {
+    padding-top: 0.75rem;
+  }
+
+  :root[data-variant='v5'] .site-nav__link {
+    padding: 0.625rem 0;
+    font-size: 1.25rem;
+  }
+}
+
+:root[data-variant='v5'] .site-nav__link:hover,
+:root[data-variant='v5'] .site-nav__link[aria-current],
+:root[data-variant='v5'] .area-nav__list a:hover,
+:root[data-variant='v5'] .area-nav__list a[aria-current='page'] {
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5em;
+}
+
+:root[data-variant='v5'] .site-nav__link[aria-current],
+:root[data-variant='v5'] .area-nav__list a[aria-current='page'] {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+}
+
+:root[data-variant='v5'] .icon-link:hover {
+  background: var(--raised);
+}
+
+:root[data-variant='v5'] .menu-toggle {
+  border: 1px solid var(--line-strong);
+}
+
+:root[data-variant='v5'] .emergency-link {
+  min-height: 2.5rem;
+  padding: 0 1.1em 0 0.85em;
+  font-size: var(--fs-small);
+}
+
+:root[data-variant='v5'] .area-nav {
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+
+:root[data-variant='v5'] .site-header.is-scrolled {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+:root[data-variant='v5'] .area-nav__name {
+  display: none;
+}
+
+:root[data-variant='v5'] .area-nav__list {
+  gap: clamp(1.25rem, 0.8rem + 1.2vw, 2rem);
+}
+
+:root[data-variant='v5'] .area-nav__list a {
+  padding: 0.45em 0;
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+@media (max-width: 30em) {
+  :root[data-variant='v5'] .site-header__actions {
+    gap: 0.25rem;
+  }
+}
+
+/* ═════════════ 4. Die Achse: zwei Hälften ═════════════ */
+:root[data-variant='v5'] :is(.o-head, .o-block, .o-split, .compare, .planned, .page-intro__inner, .o-stage > .o-split__text) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem var(--col-gap);
+  align-items: start;
+  justify-items: stretch;
+  text-align: left;
+}
+
+:root[data-variant='v5'] .o-stage > .o-split__text {
+  max-width: none;
+}
+
+:root[data-variant='v5'] :is(.o-head h2, .o-block__head h2, .o-split__text h2, .compare__head h2, .page-sections .planned .planned__head h2, .small-h2) {
+  max-width: 15ch;
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-h2);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-h2);
+}
+
+:root[data-variant='v5'] .o-head {
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+:root[data-variant='v5'] .o-head .lead {
+  margin: 0;
+}
+
+:root[data-variant='v5'] :is(.o-block__head, .compare__head) {
+  display: grid;
+  gap: 1rem;
+}
+
+:root[data-variant='v5'] .o-block__head p {
+  max-width: 28rem;
+}
+
+:root[data-variant='v5'] :is(.o-block__body, .planned__body) {
+  gap: 1.25rem;
+  max-width: 38rem;
+}
+
+:root[data-variant='v5'] .o-split > .o-split__text {
+  gap: 1.25rem;
+  max-width: 36rem;
+}
+
+:root[data-variant='v5'] .o-split > .o-split__text {
+  order: -1;
+}
+
+@media (min-width: 56em) {
+  :root[data-variant='v5'] :is(.o-head, .o-block, .o-split, .compare, .planned, .page-intro__inner, .o-stage > .o-split__text) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Titel und Text rechts daneben stehen auf derselben Grundlinie */
+  :root[data-variant='v5'] :is(.o-head, .o-stage > .o-split__text),
+  :root[data-variant='v5'] :is(.o-block, .planned):has(> :is(.o-block__body, .planned__body) > p:first-child) {
+    align-items: first baseline;
+  }
+
+  :root[data-variant='v5'] .o-split {
+    align-items: start;
+  }
+}
+
+/* Textseiten: jeder Abschnitt eine Zeile, dazwischen eine Haarlinie */
+:root[data-variant='v5'] .planned {
+  padding-block: clamp(2.5rem, 1.8rem + 2.4vw, 4.5rem);
+}
+
+:root[data-variant='v5'] .page-sections > .planned:first-child {
+  border-top: 0;
+  padding-top: var(--space-section);
+}
+
+:root[data-variant='v5'] .page-sections > .planned:last-child {
+  border-bottom: 0;
+}
+
+:root[data-variant='v5'] .page-sections {
+  padding-bottom: calc(var(--space-section) * 0.5);
+}
+
+:root[data-variant='v5'] body[data-area='entdecken'] .page-sections > .planned:first-child {
+  padding-top: clamp(2.5rem, 1.8rem + 2.4vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+:root[data-variant='v5'] .planned .img-ph {
+  --ph-radius: var(--radius-media);
+  margin-top: 0.75rem;
+}
+
+/* Notizen unter einem Raster, Antworten und Rechtstexte beginnen ebenfalls auf der Achse */
+@media (min-width: 56em) {
+  :root[data-variant='v5'] :is(.meds-notes, .after-steps, .products__more, .faq__answer, .page-sections > .prose) {
+    max-width: none;
+    margin-left: calc(50% + var(--col-gap) / 2);
+  }
+}
+
+:root[data-variant='v5'] :is(.meds-notes, .after-steps, .products__more) {
+  margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+}
+
+:root[data-variant='v5'] .page-sections > .faq {
+  margin-block: var(--space-section) calc(var(--space-section) * 0.5);
+}
+
+:root[data-variant='v5'] .faq summary {
+  font-size: var(--fs-h3);
+}
+
+:root[data-variant='v5'] .page-sections > .prose > h2:first-child {
+  margin-top: 0;
+}
+
+:root[data-variant='v5'] .prose h2 {
+  font-weight: 500;
+}
+
+/* ═════════════ 5. Seitenkopf ═════════════ */
+:root[data-variant='v5'] .page-intro,
+:root[data-variant='v5'] .o-hero__inner {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+}
+
+:root[data-variant='v5'] [data-area='entdecken'] .page-intro {
+  --intro-ink: var(--color-schwarz);
+}
+
+:root[data-variant='v5'] .page-intro__main {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+:root[data-variant='v5'] .page-intro__inner {
+  align-items: end;
+}
+
+:root[data-variant='v5'] .page-intro h1 {
+  max-width: 13ch;
+  hyphens: manual;
+}
+
+:root[data-variant='v5'] .page-toc ul {
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-variant='v5'] .page-toc li {
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+:root[data-variant='v5'] .page-toc li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+:root[data-variant='v5'] .page-toc a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+:root[data-variant='v5'] .page-toc a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+:root[data-variant='v5'] .page-toc svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ═════════════ 6. Startseite: Titel, das Set, Einleitung ═════════════ */
+:root[data-variant='v5'] .o-hero__text {
+  display: grid;
+  gap: 1.5rem var(--col-gap);
+  justify-items: start;
+}
+
+:root[data-variant='v5'] .o-hero--start .lead {
+  text-wrap: balance;
+}
+
+:root[data-variant='v5'] .o-hero__text h1 {
+  max-width: none;
+}
+
+:root[data-variant='v5'] .o-hero--start .o-hero__inner {
+  padding-block: clamp(2.5rem, 1rem + 5vh, 5rem) clamp(2.5rem, 1rem + 5vh, 5rem);
+}
+
+:root[data-variant='v5'] .o-hero--start .o-hero__text {
+  row-gap: clamp(1.75rem, 0.5rem + 4.5vh, 4rem);
+}
+
+:root[data-variant='v5'] .o-hero .o-actions {
+  margin: 0;
+}
+
+@media (min-width: 56em) {
+  :root[data-variant='v5'] .o-hero--start .o-hero__text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  :root[data-variant='v5'] .o-hero--start :is(h1, .hero-set) {
+    grid-column: 1 / -1;
+  }
+
+  /* Seitenkopf der Produktseite: gleiche Hälften wie jede Unterseite */
+  :root[data-variant='v5'] .o-hero--page .o-hero__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem var(--col-gap);
+    align-items: end;
+  }
+}
+
+:root[data-variant='v5'] .o-hero--page h1 {
+  max-width: 13ch;
+  font-size: var(--fs-h1);
+  letter-spacing: var(--ls-h1);
+  line-height: var(--lh-tight);
+}
+
+:root[data-variant='v5'] .o-hero--page .o-hero__media {
+  --hero-media-h: auto;
+  height: auto;
+  aspect-ratio: 16 / 7;
+}
+
+@media (max-width: 47.99em) {
+  :root[data-variant='v5'] .o-hero--page .o-hero__media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ═════════════ 7. Lesen: offene Spalten unter einer Haarlinie ═════════════ */
+:root[data-variant='v5'] .o-cards--open {
+  gap: clamp(2rem, 1.4rem + 1.8vw, 3rem) var(--cards-gap);
+}
+
+:root[data-variant='v5'] .o-cards--open > .o-card {
+  gap: 0.5rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+}
+
+:root[data-variant='v5'] .o-card .o-card__icon {
+  display: block;
+  place-items: start;
+  width: auto;
+  height: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 0;
+  background: none;
+  color: var(--icon);
+}
+
+:root[data-variant='v5'] .o-card__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+:root[data-variant='v5'] .o-card__num {
+  display: none;
+}
+
+:root[data-variant='v5'] .o-cards--open p {
+  max-width: 34rem;
+}
+
+/* Schritte: die Zahl steht vor dem Titel, weil es wirklich eine Reihenfolge ist */
+:root[data-variant='v5'] .o-steps {
+  gap: clamp(2rem, 1.4rem + 1.8vw, 3rem) var(--cards-gap);
+}
+
+:root[data-variant='v5'] .o-step {
+  grid-template-columns: 1ch minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 0.75rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+}
+
+:root[data-variant='v5'] .o-step:has(.o-step__media) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+:root[data-variant='v5'] .o-step::before {
+  display: block;
+  width: auto;
+  height: auto;
+  background: none;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+:root[data-variant='v5'] .o-step__text {
+  gap: 0.5rem;
+}
+
+:root[data-variant='v5'] .o-step__media {
+  margin-bottom: 1.25rem;
+  --ph-radius: var(--radius-media);
+}
+
+/* Notfall-Schritte sind zum Tun: rote Fläche */
+:root[data-variant='v5'] .o-step--emergency {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: var(--card-pad);
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--emergency);
+  color: var(--color-weiss);
+  --link: var(--color-weiss);
+  --text: var(--color-weiss);
+  --text-muted: var(--color-weiss);
+}
+
+/* Zahl im Kreis, damit „2“ und „112“ nie zusammen gelesen werden */
+:root[data-variant='v5'] .o-step.o-step--emergency::before {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-weiss);
+  color: var(--emergency);
+  font-size: var(--fs-h3);
+  line-height: 1;
+}
+
+:root[data-variant='v5'] .steps .o-step.o-step--emergency h3 {
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+}
+
+:root[data-variant='v5'] .steps .steps__call {
+  color: inherit !important;
+}
+
+:root[data-variant='v5'] .first__title.first__title {
+  color: var(--text);
+  max-width: none;
+}
+
+/* Zeilen und Tabellen */
+:root[data-variant='v5'] .o-rows {
+  border-top-color: var(--line-strong);
+}
+
+:root[data-variant='v5'] .o-rows > div {
+  padding-block: 1rem;
+}
+
+:root[data-variant='v5'] :is(.o-rows dt, .fact-table th) {
+  font-weight: 500;
+}
+
+/* Weiter: letzter Abschnitt jeder Seite */
+:root[data-variant='v5'] .next-steps {
+  padding-block: var(--space-section);
+}
+
+/* ═════════════ 8. Anfassen: Flächen ═════════════ */
+:root[data-variant='v5'] .o-card {
+  gap: 0.5rem;
+}
+
+:root[data-variant='v5'] .o-card--emergency {
+  border: 0;
+  background: var(--emergency);
+  color: var(--color-weiss);
+  --text: var(--color-weiss);
+  --text-muted: var(--color-weiss);
+  --action-text: var(--emergency);
+}
+
+:root[data-variant='v5'] .o-card--emergency .btn--emergency {
+  background: var(--color-weiss);
+  color: var(--emergency);
+}
+
+:root[data-variant='v5'] .o-card--emergency .btn--emergency:hover {
+  box-shadow: inset 0 0 0 2px var(--emergency);
+}
+
+/* Wegweiser zu den vier Bereichen */
+:root[data-variant='v5'] .o-tiles {
+  gap: 2rem var(--cards-gap);
+}
+
+:root[data-variant='v5'] .o-tile {
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: none;
+}
+
+:root[data-variant='v5'] .o-tile__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-media);
+}
+
+:root[data-variant='v5'] .o-tile[data-area='shop'] .o-tile__media {
+  background: var(--color-weiss);
+}
+
+:root[data-variant='v5'] .o-tile__go {
+  display: none;
+}
+
+:root[data-variant='v5'] .o-tile__body {
+  gap: 0.375rem;
+  padding: 1.125rem 0 0;
+}
+
+:root[data-variant='v5'] .o-tile:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+/* Handy: zwei mal zwei statt vier hohe Bilder untereinander */
+@media (max-width: 39.99em) {
+  :root[data-variant='v5'] .o-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-variant='v5'] .o-tile__body p {
+    font-size: var(--fs-small);
+  }
+}
+
+/* Reiter: aktuelle Wahl unterstrichen, wie in der Navigation */
+:root[data-variant='v5'] .o-tabs__list {
+  gap: 0 clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+:root[data-variant='v5'] .o-tab {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--color-dunkelgruen);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+:root[data-variant='v5'] .o-tab:hover {
+  border-bottom-color: var(--line-strong);
+}
+
+:root[data-variant='v5'] .o-tab[aria-selected='true'] {
+  border-bottom-color: currentColor;
+  background: none;
+  color: var(--color-schwarz);
+}
+
+:root[data-variant='v5'] .o-tab svg {
+  display: none;
+}
+
+:root[data-variant='v5'] .o-tabpanel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+:root[data-variant='v5'] .o-tabpanel__media .img-ph {
+  aspect-ratio: 16 / 8 !important;
+}
+
+:root[data-variant='v5'] .o-tabpanel__text {
+  display: grid;
+  gap: 0.5rem var(--col-gap);
+  max-width: none;
+}
+
+:root[data-variant='v5'] .o-tabpanel__text h3 {
+  font-size: var(--fs-h2);
+  font-weight: 300;
+  line-height: var(--lh-heading);
+}
+
+:root[data-variant='v5'] .o-tabpanel__text p {
+  max-width: 36rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+@media (min-width: 56em) {
+  :root[data-variant='v5'] .o-tabpanel__text {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: first baseline;
+  }
+}
+
+@media (max-width: 47.99em) {
+  :root[data-variant='v5'] .o-tabpanel__media .img-ph {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+
+/* ═════════════ 9. Vergleich, Modelle, App, Stimmen ═════════════ */
+:root[data-variant='v5'] .compare__labels .eyebrow {
+  display: block;
+  color: inherit;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-variant='v5'] .compare__labels {
+  padding-bottom: 1rem;
+}
+
+:root[data-variant='v5'] .compare__row {
+  padding-block: 1.25rem;
+}
+
+:root[data-variant='v5'] .compare__after {
+  font-weight: 600;
+}
+
+:root[data-variant='v5'] .compare__after svg {
+  display: none;
+}
+
+/* Modelle: Abschnittskopf, darunter drei gleich große Bilder */
+:root[data-variant='v5'] .o-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  overflow: visible;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+:root[data-variant='v5'] .o-stage > .o-split__text {
+  order: -1;
+}
+
+@media (min-width: 56em) {
+  :root[data-variant='v5'] .o-stage > .o-split__text > * {
+    grid-column: 2;
+  }
+
+  :root[data-variant='v5'] .o-stage > .o-split__text > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  :root[data-variant='v5'] .o-stage > .o-split__text > .lead {
+    grid-row: 1;
+  }
+}
+
+:root[data-variant='v5'] :is(.models, .configs-row) {
+  display: grid;
+  gap: 1.5rem var(--cards-gap);
+}
+
+/* Handy: Bilder in einer Reihe zum Wischen, das nächste schaut am Rand heraus */
+@media (max-width: 39.99em) {
+  :root[data-variant='v5'] .container :is(.models, .configs-row) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  :root[data-variant='v5'] .container :is(.models, .configs-row) > * {
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 40em) {
+  :root[data-variant='v5'] :is(.models, .configs-row) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+:root[data-variant='v5'] .models > .render:nth-child(2) {
+  margin-top: 0;
+}
+
+:root[data-variant='v5'] :is(.render__caption, .img-caption) {
+  margin-top: 0.75rem;
+  color: var(--text);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+/* Freigestellte Renderings auf einer Fläche */
+:root[data-variant='v5'] .cutout {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  padding: 1rem;
+  border-radius: var(--radius-media);
+  background: var(--card-bg);
+}
+
+:root[data-variant='v5'] .cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* App-Bildschirme: überall gleich gerahmt. Hinter dem Bildschirm immer Weiß. */
+:root[data-variant='v5'] .phone {
+  --ph-radius: clamp(1.25rem, 1rem + 1vw, 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--color-weiss);
+}
+
+:root[data-variant='v5'] .phone .img-ph__img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* Hinweise im freien Streifen über der Tableiste, damit sie nichts verdecken */
+:root[data-variant='v5'] .img-ph.phone.img-ph--compact .img-ph__chip,
+:root[data-variant='v5'] .img-ph.phone .img-ph__ai.img-ph__ai--small {
+  bottom: 14.5%;
+}
+
+/* Stimmen */
+:root[data-variant='v5'] .o-quotes {
+  gap: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+:root[data-variant='v5'] .o-quotes .o-head {
+  display: block;
+  margin: 0;
+}
+
+:root[data-variant='v5'] .o-quote blockquote p {
+  max-width: 24ch;
+  font-size: clamp(2.125rem, 1.2rem + 3.2vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+:root[data-variant='v5'] .o-quote-cards {
+  gap: 2rem var(--cards-gap);
+}
+
+:root[data-variant='v5'] .o-band--dark .o-quote-card {
+  min-height: 0;
+  gap: 1rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 0;
+  background: none;
+  color: var(--color-weiss);
+}
+
+:root[data-variant='v5'] .o-quote-card blockquote p {
+  max-width: 24rem;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+:root[data-variant='v5'] :is(.o-quote, .o-quote-card) figcaption {
+  color: var(--color-hellblau-2);
+  font-size: var(--fs-small);
+}
+
+/* Display auf der Produktseite: Rendering und Anzeige gleich hoch */
+:root[data-variant='v5'] .display-block .display-block__title {
+  max-width: 15ch;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-h2);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-h2);
+}
+
+:root[data-variant='v5'] .display-block .display-block__media {
+  align-items: stretch;
+  gap: var(--cards-gap);
+}
+
+:root[data-variant='v5'] .display-block :is(.render, .render__frame, .render__img) {
+  height: 100%;
+}
+
+:root[data-variant='v5'] .display-block .display-block__eink img {
+  border-radius: var(--radius-media);
+}
+
+:root[data-variant='v5'] .display-block figcaption {
+  display: none;
+}
+
+/* Explosionsansicht: Liste beginnt auf der Achse */
+@media (min-width: 56em) {
+  :root[data-variant='v5'] .xv .xv__stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--col-gap);
+  }
+}
+
+:root[data-variant='v5'] .xv .xv__item h3 {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+/* ═════════════ 10. Shop, Kasse, Formulare ═════════════ */
+:root[data-variant='v5'] .shop-top {
+  padding-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+}
+
+:root[data-variant='v5'] .shop-top h1 {
+  margin: 0;
+}
+
+:root[data-variant='v5'] .shop-top .shop-gallery .shop-gallery__media {
+  max-width: none;
+}
+
+@media (min-width: 60em) {
+  :root[data-variant='v5'] :is(.shop-top .shop-hero, .checkout-wrap .checkout) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+
+  :root[data-variant='v5'] .contact.container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+  }
+}
+
+:root[data-variant='v5'] .contact .contact-form {
+  max-width: none;
+}
+
+:root[data-variant='v5'] .contact .contact__topics .planned {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 1.25rem 2rem;
+}
+
+:root[data-variant='v5'] .contact .contact__topics .planned h2 {
+  max-width: none;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+:root[data-variant='v5'] .contact .contact__topics .planned__body {
+  gap: 0.5rem;
+}
+
+:root[data-variant='v5'] .o-section.checkout-wrap {
+  padding-top: 0;
+}
+
+:root[data-variant='v5'] .checkout .checkout__num {
+  width: auto;
+  height: auto;
+  font-size: inherit;
+}
+
+:root[data-variant='v5'] .td .td__note {
+  margin-top: 0.5rem;
+  font-size: var(--fs-small);
+}
+
+:root[data-variant='v5'] .o-picker legend {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+:root[data-variant='v5'] .o-picker__option span {
+  border: 1px solid var(--line-strong);
+  background: var(--color-weiss);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+:root[data-variant='v5'] .o-picker__option input:checked + span {
+  border-color: var(--color-dunkelgruen);
+  background: var(--color-dunkelgruen);
+  color: var(--color-weiss);
+}
+
+:root[data-variant='v5'] .o-picker__option input:checked + span :is(small, em) {
+  color: inherit;
+}
+
+:root[data-variant='v5'] .o-price {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+:root[data-variant='v5'] .o-product-card {
+  grid-template-rows: auto 1fr;
+}
+
+:root[data-variant='v5'] .o-product-card__body {
+  grid-template-rows: auto 1fr auto;
+  gap: 0.375rem;
+  padding: 1.25rem;
+}
+
+:root[data-variant='v5'] .o-product-card__foot {
+  display: grid;
+  gap: 1rem;
+  justify-content: stretch;
+  margin-top: 1rem;
+}
+
+:root[data-variant='v5'] .o-product-card__foot .btn {
+  width: 100%;
+}
+
+:root[data-variant='v5'] :is(.o-field span, .field label) {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+:root[data-variant='v5'] :is(.o-field, .field) :is(input, select, textarea) {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-input);
+  background: var(--color-weiss);
+}
+
+:root[data-variant='v5'] .notice {
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--raised);
+}
+
+:root[data-variant='v5'] .page-intro .notice {
+  background: var(--color-weiss);
+}
+
+:root[data-variant='v5'] :is(.cart__head h2, .checkout__title) {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+/* ═════════════ 11. Kennzeichnung auf Bildern ═════════════ */
+/* Beide Hinweise gleich hoch, unten auf einer Linie. Kleine Bilder bekommen die Kurzform. */
+:root[data-variant='v5'] :is(.render__label, .img-ph__ai:not(.img-ph__ai--small)) {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 6.25rem;
+  height: 1.25rem;
+}
+
+:root[data-variant='v5'] .img-ph__chip,
+:root[data-variant='v5'] .img-ph.img-ph--compact .img-ph__chip {
+  top: auto;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 0.6em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+:root[data-variant='v5'] .img-ph .img-ph__ai.img-ph__ai--small {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 1.75rem;
+}
+
+/* ═════════════ 12. Footer ═════════════ */
+:root[data-variant='v5'] .site-footer {
+  --text-muted: var(--color-hellblau-1);
+}
+
+:root[data-variant='v5'] .site-footer__claim {
+  display: none;
+}
+
+:root[data-variant='v5'] .site-footer__top {
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) 3.5rem;
+}
+
+@media (min-width: 72em) {
+  :root[data-variant='v5'] .site-footer__top {
+    grid-template-columns: 1.55fr 0.75fr 1.15fr 1.35fr 1.25fr 0.95fr;
+  }
+
+  :root[data-variant='v5'] .site-footer__title {
+    white-space: nowrap;
+  }
+}
+
+:root[data-variant='v5'] .site-footer__title {
+  color: var(--color-weiss);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+:root[data-variant='v5'] .site-footer__title::before {
+  display: none;
+}
+
+:root[data-variant='v5'] .site-footer__group a {
+  color: var(--color-hellblau-1);
+  font-size: var(--fs-small);
+}
+
+:root[data-variant='v5'] .site-footer__disclaimer {
+  font-weight: 400;
+}
+
+/* Helles Band direkt vor dem Footer braucht keinen zusätzlichen Rand, dunkles Band schon */
+:root[data-variant='v5'] .site-footer {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+/* ═════════════ 13. Notfall: Titel kräftiger, unter Stress schneller lesbar ═════════════ */
+:root[data-variant='v5'] body[data-area='notfall'] main {
+  --fw-heading: 400;
+  --fw-h2: 400;
+  --fw-h3: 600;
+}

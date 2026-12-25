@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import NextSteps from '../components/NextSteps.astro';
 import SectionNav from '../components/SectionNav.astro';
 import Planned from '../components/Planned.astro';
+import Entwurf from '../components/Entwurf.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
 import fotoProzess from '../assets/fotos/prozess-modelle.jpg';
 import { PRODUCT_NAME } from '../config/site';
@@ -18,22 +20,30 @@ const sections = [
   <PageIntro
     title="Über uns"
     lead="Wer ein Anaphylaxierisiko hat, trägt sein Notfallset jeden Tag bei sich. Wir wollen, dass das leichter wird."
+    sections={sections}
   />
   <SectionNav items={sections} />
 
   <div class="container page-sections">
-    <Planned id="mission" title="Mission" todo={['Mission und „Warum wir“, in euren Worten']} />
+    <Planned id="mission" title="Mission">
+      <p>
+        <Entwurf>Ein Notfallset, das man gern dabeihat. Wir wollen, dass Menschen mit Anaphylaxierisiko ihr Set nicht mehr verstecken oder vergessen. Und dass Helfende im Ernstfall sofort wissen, was zu tun ist.</Entwurf>
+      </p>
+    </Planned>
 
     <Planned
       id="entstehung"
       title="Entstehung und Research"
       text={`${PRODUCT_NAME} ist als Bachelorprojekt im Studiengang Produktgestaltung an der Hochschule für Gestaltung Schwäbisch Gmünd entstanden, im Wintersemester 2026/27.`}
-      todo={['Team: Namen und Fotos, falls gewünscht', 'Prozess: Skizzen, Modellbau, Tests, Gespräche mit Fachleuten']}
     >
       <p>
         Am Anfang stand das Gespräch mit einer betroffenen Person. Sie lässt ihr Set nie zu Hause. Im Sommer trägt
         sie es in einer isolierten Tasche mit Kühlakkus. Für Ersthelfende hat sie einen Zettel geschrieben.
       </p>
+      <p>
+        <Entwurf>Danach kamen Skizzen, Schaummodelle und 3D-Drucke, Tests im Alltag und viele Gespräche mit Betroffenen, Apotheken und Fachleuten.</Entwurf>
+      </p>
+      <p><Entwurf>Das Team: Namen und Fotos folgen.</Entwurf></p>
       <ImagePlaceholder
         motif="Prozessbild: Skizzen und Modelle auf dem Arbeitstisch"
         src={fotoProzess}
@@ -41,14 +51,22 @@ const sections = [
         widths={[480, 800, 1200, 1600]}
         sizes="(min-width: 56em) 55vw, 100vw"
         ratio="3 / 2"
-        data-reveal="wipe"
       />
     </Planned>
 
     <Planned
       id="partner"
       title="Herstellungspartner"
-      todo={['Pharmapartner für den Autoinjektor', 'Fertigung von Gehäuse und Display']}
-    />
+    >
+      <p><Entwurf>Den Autoinjektor fertigt ein Pharmapartner eigens für das Set. Gehäuse und Display entstehen bei Fertigungspartnern in Deutschland.</Entwurf></p>
+    </Planned>
   </div>
+
+  <NextSteps
+    soft
+    items={[
+      { title: 'Produkt', text: 'Aufbau, Temperaturschutz und technische Daten.', href: '/produkt/' },
+      { title: 'Kontakt', text: 'Fragen, Feedback oder eine Presseanfrage.', href: '/kontakt/' },
+    ]}
+  />
 </BaseLayout>

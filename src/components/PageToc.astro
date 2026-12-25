@@ -1,0 +1,26 @@
+---
+// „Auf dieser Seite“: Sprungliste im Seitenkopf der Variante V5, rechte Hälfte.
+// In V1 bis V4 übernimmt das die mitlaufende Leiste (SectionNav.astro).
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { id: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="page-toc only-v5" aria-label="Auf dieser Seite">
+  <ul>
+    {
+      items.map((item) => (
+        <li>
+          <a href={`#${item.id}`}>
+            {item.label}
+            <Icon name="arrow-down" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

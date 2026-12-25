@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Planned from '../components/Planned.astro';
+import Entwurf from '../components/Entwurf.astro';
 import { CONTACT_EMAIL, PRODUCT_NAME } from '../config/site';
 
 const topics = ['Feedback', 'Presse', 'Produkt live erleben', 'Apotheke', 'Sonstiges'];
@@ -50,8 +51,9 @@ const topics = ['Feedback', 'Presse', 'Produkt live erleben', 'Apotheke', 'Sonst
         id="presse"
         title="Presse"
         text="Für Presseanfragen wähle im Formular „Presse“."
-        todo={['Pressekit: Bilder, Texte und Logo zum Download']}
-      />
+      >
+        <p><Entwurf>Das Pressekit mit Bildern, Texten und Logo steht hier zum Marktstart zum Download bereit.</Entwurf></p>
+      </Planned>
       <Planned
         id="feedback"
         title="Feedback"
@@ -61,8 +63,9 @@ const topics = ['Feedback', 'Presse', 'Produkt live erleben', 'Apotheke', 'Sonst
         id="live-erleben"
         title="Produkt live erleben"
         text="Du möchtest das Set einmal in die Hand nehmen?"
-        todo={['Termine und Orte, z. B. Messen oder ein Showroom']}
-      />
+      >
+        <p><Entwurf>Termine folgen, zum Beispiel auf Messen und Ausstellungen. Schreib uns, dann melden wir uns.</Entwurf></p>
+      </Planned>
     </div>
   </div>
 </BaseLayout>

@@ -1,0 +1,277 @@
+---
+// Warenkorb und Kasse (Bereich Shop). Reine Attrappe zum Zeigen des Ablaufs:
+// Das Formular sendet nichts, speichert nichts und fragt keine Zahlungsdaten ab.
+// Für echte Bestellungen braucht es einen externen Shop-Dienst (eigene Entscheidung, auch wegen Datenschutz).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Notice from '../components/Notice.astro';
+import Icon from '../components/Icon.astro';
+import Entwurf from '../components/Entwurf.astro';
+import { url } from '../lib/url';
+
+// Beispielwerte in [eckigen Klammern]
+const shipping = [
+  { value: 'standard', label: 'Standardversand', note: '[3 bis 5 Werktage]', price: 4.9 },
+  { value: 'express', label: 'Expressversand', note: '[1 bis 2 Werktage]', price: 9.9 },
+];
+const money = (n: number) => `[${n.toFixed(2).replace('.', ',')} €]`;
+---
+
+<BaseLayout title="Warenkorb und Kasse" description="Warenkorb und Kasse als Klickdummy. Es wird nichts bestellt.">
+  <PageIntro title="Warenkorb und Kasse" lead="So würde eine Bestellung ablaufen. Alles ist eine Attrappe: Es wird nichts bestellt und nichts gesendet." />
+
+  <section class="o-section checkout-wrap">
+    <div class="container checkout" data-checkout>
+      <form class="checkout__form" data-checkout-form novalidate>
+        <Notice title="Klickdummy">
+          <p>Dieses Formular sendet und speichert nichts. Zahlungsdaten werden hier nicht abgefragt.</p>
+        </Notice>
+
+        <fieldset class="o-picker checkout__step">
+          <legend><span class="checkout__num">1</span> Wie möchtest du bestellen?</legend>
+          <div class="o-picker__options">
+            <label class="o-picker__option">
+              <input type="radio" name="art" value="gast" checked />
+              <span>Als Gast</span>
+            </label>
+            <label class="o-picker__option">
+              <input type="radio" name="art" value="konto" />
+              <span>Mit Kundenkonto</span>
+            </label>
+          </div>
+          <p class="o-picker__hint" data-account-hint hidden>
+            <Entwurf>Mit Kundenkonto siehst du deine Bestellungen und Ablaufdaten und bestellst Teile mit einem Klick nach.</Entwurf>
+          </p>
+        </fieldset>
+
+        <fieldset class="o-picker checkout__step">
+          <legend><span class="checkout__num">2</span> Lieferadresse</legend>
+          <div class="o-fields o-fields--2">
+            <label class="o-field"><span>Vorname</span><input name="vorname" autocomplete="off" /></label>
+            <label class="o-field"><span>Nachname</span><input name="nachname" autocomplete="off" /></label>
+          </div>
+          <label class="o-field"><span>Straße und Hausnummer</span><input name="strasse" autocomplete="off" /></label>
+          <div class="o-fields o-fields--2">
+            <label class="o-field"><span>PLZ</span><input name="plz" inputmode="numeric" autocomplete="off" /></label>
+            <label class="o-field"><span>Ort</span><input name="ort" autocomplete="off" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="o-picker checkout__step">
+          <legend><span class="checkout__num">3</span> Versand</legend>
+          <div class="checkout__choices">
+            {
+              shipping.map((s, i) => (
+                <label class="o-picker__option checkout__choice">
+                  <input type="radio" name="versand" value={s.value} data-price={String(s.price)} checked={i === 0} />
+                  <span>
+                    <strong>{s.label}</strong>
+                    <small>{s.note}</small>
+                    <em>{money(s.price)}</em>
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset class="o-picker checkout__step">
+          <legend><span class="checkout__num">4</span> Zahlung</legend>
+          <div class="o-picker__options">
+            <label class="o-picker__option"><input type="radio" name="zahlung" value="rechnung" checked /><span>Rechnung</span></label>
+            <label class="o-picker__option"><input type="radio" name="zahlung" value="karte" /><span>Kreditkarte</span></label>
+            <label class="o-picker__option"><input type="radio" name="zahlung" value="lastschrift" /><span>Lastschrift</span></label>
+          </div>
+          <p class="o-picker__hint"><Entwurf>Weitere Zahlungsarten folgen.</Entwurf></p>
+        </fieldset>
+
+        <button class="btn btn--primary checkout__submit" type="submit" data-cart-filled>
+          Bestellung abschicken (Attrappe)
+          <Icon name="arrow-right" />
+        </button>
+      </form>
+
+      <aside class="checkout__summary o-card" aria-labelledby="summe-titel">
+        <h2 id="summe-titel" class="checkout__title">Dein Warenkorb</h2>
+        <ul class="cart-list" data-cart-list></ul>
+        <p class="cart-empty" data-cart-empty>
+          Dein Warenkorb ist leer. <a href={url('/shop/')}>Zum Shop</a>
+        </p>
+        <div class="checkout__sums" data-cart-filled>
+          <p class="cart-sum"><span>Zwischensumme</span><span data-cart-total>[0,00 €]</span></p>
+          <p class="cart-sum checkout__light"><span>Versand</span><span data-shipping>[4,90 €]</span></p>
+          <p class="cart-sum checkout__total"><span>Gesamt</span><span data-grand-total>[0,00 €]</span></p>
+          <p class="muted checkout__light"><span class="nur-entwurf">Beispielpreise in eckigen Klammern.</span><span class="nur-fertig">Alle Preise sind Beispiele.</span>{' '}<Entwurf>Alle Preise inklusive 19 % Mehrwertsteuer.</Entwurf></p>
+        </div>
+      </aside>
+
+      <div class="checkout__done o-card" data-checkout-done hidden tabindex="-1">
+        <span class="o-card__icon" aria-hidden="true"><Icon name="check" /></span>
+        <h2>Danke! So sähe die Bestellbestätigung aus.</h2>
+        <p>Bestellnummer <strong>[2026-000123]</strong>. Es wurde nichts bestellt.</p>
+        <p>Sendungsverfolgung: <Entwurf>Den Link bekommst du per E-Mail, sobald dein Paket unterwegs ist.</Entwurf></p>
+        <p>
+          <a class="btn btn--primary" href={url('/shop/')}>Zurück zum Shop</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { CART_KEY } from '../lib/devtool-key';
+
+  const box = document.querySelector<HTMLElement>('[data-checkout]');
+  const form = box?.querySelector<HTMLFormElement>('[data-checkout-form]');
+  const done = box?.querySelector<HTMLElement>('[data-checkout-done]');
+  const summary = box?.querySelector<HTMLElement>('.checkout__summary');
+  const shippingOut = box?.querySelector<HTMLElement>('[data-shipping]');
+  const totalOut = box?.querySelector<HTMLElement>('[data-grand-total]');
+  const accountHint = box?.querySelector<HTMLElement>('[data-account-hint]');
+  const money = (n: number) => `[${n.toFixed(2).replace('.', ',')} €]`;
+
+  function subtotal(): number {
+    try {
+      const items = JSON.parse(localStorage.getItem(CART_KEY) || '[]') as { price: number; qty: number }[];
+      return items.reduce((n, i) => n + i.price * i.qty, 0);
+    } catch {
+      return 0;
+    }
+  }
+
+  function updateTotals() {
+    if (!form || !shippingOut || !totalOut) return;
+    const ship = Number(form.querySelector<HTMLInputElement>('input[name="versand"]:checked')?.dataset.price ?? 0);
+    shippingOut.textContent = money(ship);
+    totalOut.textContent = money(subtotal() + ship);
+  }
+
+  if (form && done && summary) {
+    form.addEventListener('change', () => {
+      if (accountHint) accountHint.hidden = form.querySelector<HTMLInputElement>('input[name="art"]:checked')?.value !== 'konto';
+      updateTotals();
+    });
+    document.addEventListener('cart:render', updateTotals);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      // Nichts wird gesendet oder gespeichert. Formular leeren, Warenkorb leeren, Bestätigung zeigen.
+      form.reset();
+      document.dispatchEvent(new CustomEvent('cart:clear'));
+      form.hidden = true;
+      summary.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+
+    updateTotals();
+  }
+</script>
+
+<style>
+  .checkout {
+    display: grid;
+    gap: var(--space-xl) var(--space-3xl);
+    align-items: start;
+  }
+
+  .checkout__form {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .checkout__step {
+    gap: var(--space-s);
+  }
+
+  .checkout__step legend {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--fs-h4);
+  }
+
+  .checkout__num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--step-bg, var(--color-dunkelgruen));
+    color: var(--step-text, var(--color-weiss));
+    font-size: var(--fs-s);
+  }
+
+  .checkout__choices {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .checkout__choice span {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    width: 100%;
+    border-radius: var(--radius-input, var(--radius-m));
+  }
+
+  .checkout__choice small {
+    grid-column: 1;
+    color: var(--text-muted);
+  }
+
+  .checkout__choice em {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-style: normal;
+  }
+
+  .checkout__submit {
+    justify-self: start;
+  }
+
+  .checkout__summary {
+    gap: var(--space-s);
+  }
+
+  .checkout__title,
+  .checkout__done h2 {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-semibold);
+    line-height: 1.2;
+  }
+
+  .checkout__sums {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-top: var(--space-s);
+  }
+
+  .checkout__light {
+    font-weight: var(--fw-regular);
+    font-size: var(--fs-s);
+  }
+
+  .checkout__total {
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-lead);
+  }
+
+  .checkout__done {
+    grid-column: 1 / -1;
+    justify-items: start;
+    max-width: 40rem;
+  }
+
+  @media (min-width: 60em) {
+    .checkout {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .checkout__summary {
+      position: sticky;
+      top: calc(var(--header-h) + var(--areanav-h) + var(--space-m));
+    }
+  }
+</style>

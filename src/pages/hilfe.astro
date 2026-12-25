@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import Ph from '../components/Ph.astro';
+import NextSteps from '../components/NextSteps.astro';
+import Entwurf from '../components/Entwurf.astro';
 import { PRODUCT_NAME } from '../config/site';
 import { url } from '../lib/url';
 ---
@@ -23,41 +24,45 @@ import { url } from '../lib/url';
         <summary>Brauche ich die App?</summary>
         <div class="faq__answer">
           <p>Das Display ist auch ohne Handy lesbar. Mit der App überträgst du neue Daten aufs Display.</p>
-          <p><Ph>Ob das Set ganz ohne App nutzbar ist</Ph></p>
+          <p><Entwurf>Das Set funktioniert auch ganz ohne App. Beim Wechsel bespielt die Apotheke das Display.</Entwurf></p>
         </div>
       </details>
       <details>
         <summary>Darf ich das Set ins Flugzeug mitnehmen?</summary>
-        <div class="faq__answer"><p><Ph>Antwort, mit Quelle</Ph></p></div>
+        <div class="faq__answer"><p><Entwurf>Ja, im Handgepäck. Nimm ein ärztliches Attest mit und frag vor der Reise bei deiner Fluggesellschaft nach.</Entwurf></p></div>
       </details>
       <details>
         <summary>Was mache ich, wenn das Display nichts mehr anzeigt?</summary>
-        <div class="faq__answer"><p><Ph>Antwort</Ph></p></div>
+        <div class="faq__answer"><p><Entwurf>Das Display braucht keinen Strom, um etwas anzuzeigen. Ist es leer, halte dein Handy mit der App ans Set und bespiel es neu. Hilft das nicht, geh zu deiner Apotheke.</Entwurf></p></div>
       </details>
       <details>
         <summary>Wie oft muss ich die Medikamente wechseln?</summary>
-        <div class="faq__answer"><p><Ph>Antwort: abhängig vom Ablaufdatum, Erinnerung in der App</Ph></p></div>
+        <div class="faq__answer"><p><Entwurf>Wenn ein Ablaufdatum erreicht ist oder nachdem du ein Medikament angewendet hast. Die App erinnert dich rechtzeitig.</Entwurf></p></div>
       </details>
       <details>
         <summary>Übernimmt die Krankenkasse die Kosten?</summary>
-        <div class="faq__answer"><p><Ph>Antwort</Ph></p></div>
+        <div class="faq__answer"><p><Entwurf>Das klären wir gerade mit den Krankenkassen. Die Medikamente bekommst du wie bisher auf Rezept.</Entwurf></p></div>
       </details>
       <details>
         <summary>Wie reinige ich das Set?</summary>
         <div class="faq__answer">
-          <p><a href={url('/produkt/#pflege')}>Zu Reinigung und Pflege</a></p>
+          <p><a href={url('/anwendung/#pflege')}>Zu Reinigung und Pflege</a></p>
         </div>
       </details>
     </div>
-    <p class="faq__more">
-      Noch Fragen? <a href={url('/kontakt/')}>Schreib uns.</a>
-    </p>
   </div>
+
+  <NextSteps
+    soft
+    items={[
+      { title: 'Kontakt', text: 'Fragen, Feedback oder eine Presseanfrage.', href: '/kontakt/' },
+      { title: 'Anwendung', text: 'Set öffnen, Autoinjektor anwenden, Symbole verstehen.', href: '/anwendung/' },
+    ]}
+  />
 </BaseLayout>
 
 <style>
   .faq {
-    max-width: 52rem;
     border-top: 1px solid var(--line-strong);
   }
 
@@ -98,9 +103,5 @@ import { url } from '../lib/url';
     gap: var(--space-xs);
     max-width: var(--measure);
     padding-bottom: var(--space-m);
-  }
-
-  .faq__more {
-    margin-top: var(--space-xl);
   }
 </style>

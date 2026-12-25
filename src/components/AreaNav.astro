@@ -1,0 +1,32 @@
+---
+// Leiste des aktuellen Bereichs unter dem Header: Name des Bereichs und seine Seiten.
+// Farbe kommt aus data-area (src/styles/kit.css, 1. Bereiche).
+import { areaById, type AreaId } from '../config/site';
+import { url, stripBase } from '../lib/url';
+
+interface Props {
+  area: AreaId;
+}
+
+const { area } = Astro.props;
+const current = areaById(area);
+const path = stripBase(Astro.url.pathname);
+const here = path.endsWith('/') ? path : path + '/';
+---
+
+<nav class="area-nav" aria-label={`Bereich ${current.label}`} data-area={area}>
+  <div class="container area-nav__inner">
+    <p class="area-nav__name">{current.label}</p>
+    <ul class="area-nav__list">
+      {
+        current.pages.map((page) => (
+          <li>
+            <a href={url(page.href)} aria-current={!page.href.includes('#') && page.href === here ? 'page' : undefined}>
+              {page.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

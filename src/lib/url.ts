@@ -21,3 +21,10 @@ export function isCurrent(href: string, currentPath: string): boolean {
   if (href === '/') return current === target;
   return current.startsWith(target);
 }
+
+// Pfad ohne den Unterordner, z. B. '/Anaphylaxie-Bachelor-Website/shop/' -> '/shop/'.
+export function stripBase(pathname: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const rest = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return rest.startsWith('/') ? rest : '/' + rest;
+}

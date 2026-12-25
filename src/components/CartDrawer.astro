@@ -1,0 +1,190 @@
+---
+// Warenkorb als Seitenleiste (Klickdummy). Liegt nur im Browser (localStorage), es wird nichts bestellt.
+// Buttons mit data-add-to-cart legen etwas hinein (data-id, data-name, data-desc, data-price).
+// Elemente mit data-cart-open öffnen die Leiste, data-cart-count zeigt die Anzahl,
+// data-cart-list und data-cart-total werden überall auf der Seite gefüllt (auch auf /kasse/).
+import Icon from './Icon.astro';
+import { url } from '../lib/url';
+---
+
+<dialog class="cart" data-cart aria-labelledby="cart-titel">
+  <div class="cart__inner">
+    <div class="cart__head">
+      <h2 id="cart-titel">Warenkorb</h2>
+      <button class="icon-link" type="button" data-cart-close>
+        <Icon name="close" />
+        <span class="visually-hidden">Warenkorb schließen</span>
+      </button>
+    </div>
+    <div class="cart__body">
+      <p class="o-badge">Klickdummy: Es wird nichts bestellt.</p>
+      <ul class="cart-list" data-cart-list></ul>
+      <p class="cart-empty" data-cart-empty>Dein Warenkorb ist leer.</p>
+    </div>
+    <div class="cart__foot">
+      <p class="cart-sum"><span>Zwischensumme</span><span data-cart-total>[0,00 €]</span></p>
+      <p class="muted" style="font-size: var(--fs-xs)">Beispielpreise in eckigen Klammern, noch nicht final.</p>
+      <a class="btn btn--primary" href={url('/kasse/')}>Zur Kasse <Icon name="arrow-right" /></a>
+      <button class="btn btn--secondary" type="button" data-cart-close>Weiter einkaufen</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Starbucks-Variante (V3): runder schwebender Button unten rechts -->
+<a class="frap only-v3" href={url('/kasse/')} data-cart-open>
+  <Icon name="bag" />
+  <span class="visually-hidden">Warenkorb öffnen</span>
+  <span class="cart-count" data-cart-count data-empty aria-hidden="true">0</span>
+</a>
+
+<p class="toast" data-toast hidden></p>
+<p class="visually-hidden" aria-live="polite" data-cart-live></p>
+
+<script>
+  import { CART_KEY } from '../lib/devtool-key';
+
+  type Item = { id: string; name: string; desc?: string; price: number; qty: number };
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-cart]');
+  const toast = document.querySelector<HTMLElement>('[data-toast]');
+  const live = document.querySelector<HTMLElement>('[data-cart-live]');
+
+  function load(): Item[] {
+    try {
+      const value = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function store(items: Item[]) {
+    try {
+      if (items.length) localStorage.setItem(CART_KEY, JSON.stringify(items));
+      else localStorage.removeItem(CART_KEY);
+    } catch {
+      /* Speichern nicht möglich, z. B. privater Modus */
+    }
+    render();
+  }
+
+  const money = (n: number) => `[${n.toFixed(2).replace('.', ',')} €]`;
+
+  function button(label: string, text: string, onClick: () => void, className = 'cart-step') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.textContent = text;
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function change(id: string, delta: number) {
+    const items = load();
+    const item = items.find((i) => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    store(items.filter((i) => i.qty > 0));
+  }
+
+  function render() {
+    const items = load();
+    const count = items.reduce((n, i) => n + i.qty, 0);
+    const total = items.reduce((n, i) => n + i.qty * i.price, 0);
+
+    document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
+      el.textContent = String(count);
+      el.toggleAttribute('data-empty', count === 0);
+    });
+    document.querySelectorAll<HTMLElement>('[data-cart-total]').forEach((el) => (el.textContent = money(total)));
+    document.querySelectorAll<HTMLElement>('[data-cart-empty]').forEach((el) => (el.hidden = count > 0));
+    document.querySelectorAll<HTMLElement>('[data-cart-filled]').forEach((el) => (el.hidden = count === 0));
+
+    document.querySelectorAll<HTMLUListElement>('[data-cart-list]').forEach((list) => {
+      list.replaceChildren(
+        ...items.map((item) => {
+          const li = document.createElement('li');
+          li.className = 'cart-item';
+          const name = document.createElement('p');
+          name.className = 'cart-item__name';
+          name.textContent = item.name;
+          const price = document.createElement('p');
+          price.className = 'cart-item__price';
+          price.textContent = money(item.price * item.qty);
+          li.append(name, price);
+          if (item.desc) {
+            const desc = document.createElement('p');
+            desc.className = 'cart-item__desc';
+            desc.textContent = item.desc;
+            li.append(desc);
+          }
+          const controls = document.createElement('div');
+          controls.className = 'cart-item__controls';
+          const qty = document.createElement('span');
+          qty.className = 'cart-item__qty';
+          qty.textContent = String(item.qty);
+          qty.setAttribute('aria-label', `Anzahl ${item.qty}`);
+          controls.append(
+            button(`${item.name}: eins weniger`, '−', () => change(item.id, -1)),
+            qty,
+            button(`${item.name}: eins mehr`, '+', () => change(item.id, 1)),
+            button(`${item.name} entfernen`, 'Entfernen', () => change(item.id, -item.qty), 'cart-remove'),
+          );
+          li.append(controls);
+          return li;
+        }),
+      );
+    });
+
+    document.dispatchEvent(new CustomEvent('cart:render', { detail: { count, total } }));
+  }
+
+  let toastTimer = 0;
+  function notify(text: string) {
+    if (live) live.textContent = text;
+    if (!toast) return;
+    toast.textContent = text;
+    toast.hidden = false;
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => (toast.hidden = true), 2600);
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+
+    const add = target.closest<HTMLElement>('[data-add-to-cart]');
+    if (add) {
+      const { id, name, desc, price } = add.dataset;
+      if (!id || !name) return;
+      const items = load();
+      const existing = items.find((i) => i.id === id);
+      if (existing) existing.qty += 1;
+      else items.push({ id, name, desc, price: Number(price) || 0, qty: 1 });
+      store(items);
+      notify(`${name} liegt im Warenkorb.`);
+      return;
+    }
+
+    const open = target.closest<HTMLElement>('[data-cart-open]');
+    if (open && dialog) {
+      event.preventDefault();
+      dialog.showModal();
+      return;
+    }
+
+    if (target.closest('[data-cart-close]') && dialog) {
+      dialog.close();
+      return;
+    }
+
+    // Klick auf den abgedunkelten Hintergrund schließt
+    if (target === dialog) dialog.close();
+  });
+
+  // Andere Skripte (z. B. die Kasse) können den Warenkorb leeren oder neu zeichnen lassen.
+  document.addEventListener('cart:clear', () => store([]));
+  window.addEventListener('storage', (e) => e.key === CART_KEY && render());
+
+  render();
+</script>

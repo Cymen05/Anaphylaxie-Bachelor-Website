@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
+  <defs>
+    <style>
+      .title { font-family: 'Urbanist', sans-serif; font-weight: 800; font-size: 96px; fill: #194129; }
+      .step-num { font-family: 'Urbanist', sans-serif; font-weight: 800; font-size: 56px; fill: #FFFFFF; }
+      .step-title { font-family: 'Urbanist', sans-serif; font-weight: 700; font-size: 58px; fill: #194129; }
+      .step-body { font-family: 'Urbanist', sans-serif; font-weight: 500; font-size: 46px; fill: #194129; }
+      .emergency-text { font-family: 'Urbanist', sans-serif; font-weight: 800; font-size: 112px; fill: #FFFFFF; letter-spacing: 3px; }
+      .footer { font-family: 'Urbanist', sans-serif; font-weight: 500; font-size: 36px; fill: #2F5F30; }
+      .placeholder-label { font-family: 'Urbanist', sans-serif; font-weight: 600; font-size: 34px; fill: #2F5F30; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="2480" height="3508" fill="#FFFFFF" />
+
+  
+  <rect x="140" y="130" width="2200" height="240" rx="36" fill="#DCEBF1" />
+  <text x="1240" y="282" text-anchor="middle" class="title">Im Notfall: so wendest du das Set an</text>
+
+  
+  <g transform="translate(140, 460)">
+    <rect x="0" y="0" width="2200" height="580" rx="40" fill="#DCEBF1" fill-opacity="0.45" stroke="#C1DDE7" stroke-width="4" />
+    
+    <rect x="50" y="50" width="760" height="480" rx="28" fill="#FFFFFF" stroke="#9FC9D9" stroke-width="4" stroke-dasharray="16 12" />
+    <text x="430" y="298" text-anchor="middle" class="placeholder-label">Platzhalter: schritt-1-oeffnen.png</text>
+
+    
+    <circle cx="920" cy="140" r="46" fill="#2F5F30" />
+    <text x="920" y="160" text-anchor="middle" class="step-num">1</text>
+
+    
+    <text x="995" y="158" class="step-title">Set öffnen</text>
+    <text x="995" y="250" class="step-body">
+      <tspan x="995" dy="0">Dreh die Drehkappe, bis das Symbol</tspan>
+      <tspan x="995" dy="66">„entriegelt“ erscheint.</tspan>
+      <tspan x="995" dy="80">Zieh den Autoinjektor heraus.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(140, 1100)">
+    <rect x="0" y="0" width="2200" height="580" rx="40" fill="#DCEBF1" fill-opacity="0.45" stroke="#C1DDE7" stroke-width="4" />
+    
+    <rect x="50" y="50" width="760" height="480" rx="28" fill="#FFFFFF" stroke="#9FC9D9" stroke-width="4" stroke-dasharray="16 12" />
+    <text x="430" y="298" text-anchor="middle" class="placeholder-label">Platzhalter: schritt-2-anwenden.png</text>
+
+    
+    <circle cx="920" cy="140" r="46" fill="#2F5F30" />
+    <text x="920" y="160" text-anchor="middle" class="step-num">2</text>
+
+    
+    <text x="995" y="158" class="step-title">Anwenden</text>
+    <text x="995" y="245" class="step-body">
+      <tspan x="995" dy="0">Nimm die Schutzkappe ab.</tspan>
+      <tspan x="995" dy="70">Drück den Autoinjektor fest gegen die</tspan>
+      <tspan x="995" dy="66">Außenseite des Oberschenkels, auch durch</tspan>
+      <tspan x="995" dy="66">die Kleidung. Halte ihn, wie es das Display zeigt.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(140, 1740)">
+    <rect x="0" y="0" width="2200" height="580" rx="40" fill="#DCEBF1" fill-opacity="0.45" stroke="#C1DDE7" stroke-width="4" />
+    
+    <rect x="50" y="50" width="760" height="480" rx="28" fill="#FFFFFF" stroke="#9FC9D9" stroke-width="4" stroke-dasharray="16 12" />
+    <text x="430" y="298" text-anchor="middle" class="placeholder-label">Platzhalter: schritt-3-danach.png</text>
+
+    
+    <circle cx="920" cy="140" r="46" fill="#B52519" />
+    <text x="920" y="160" text-anchor="middle" class="step-num">3</text>
+
+    
+    <text x="995" y="158" class="step-title">112 anrufen</text>
+    <text x="995" y="250" class="step-body">
+      <tspan x="995" dy="0">Sag „Verdacht auf Anaphylaxie“.</tspan>
+      <tspan x="995" dy="76">Merk dir die Uhrzeit.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(140, 2380)">
+    <rect x="0" y="0" width="2200" height="580" rx="40" fill="#DCEBF1" fill-opacity="0.45" stroke="#C1DDE7" stroke-width="4" />
+    
+    <rect x="50" y="50" width="760" height="480" rx="28" fill="#FFFFFF" stroke="#9FC9D9" stroke-width="4" stroke-dasharray="16 12" />
+    <text x="430" y="298" text-anchor="middle" class="placeholder-label">Platzhalter: helfende.png</text>
+
+    
+    <circle cx="920" cy="140" r="46" fill="#2F5F30" />
+    <text x="920" y="160" text-anchor="middle" class="step-num">4</text>
+
+    
+    <text x="995" y="158" class="step-title">Dabeibleiben</text>
+    <text x="995" y="250" class="step-body">
+      <tspan x="995" dy="0">Lass die Person nicht allein,</tspan>
+      <tspan x="995" dy="70">auch wenn es ihr besser geht.</tspan>
+    </text>
+  </g>
+
+  
+  <rect x="0" y="3050" width="2480" height="240" fill="#B52519" />
+  <text x="1240" y="3208" text-anchor="middle" class="emergency-text">Notruf 112</text>
+
+  
+  <text x="1240" y="3408" text-anchor="middle" class="footer">Entwurf, noch nicht medizinisch geprüft</text>
+</svg>

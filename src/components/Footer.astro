@@ -1,8 +1,11 @@
 ---
+// Fuß jeder Seite: die vier Bereiche als Spalten, Kontakt, Rechtliches, Disclaimer.
+// Gestaltung: src/styles/kit.css (5. Footer). Der große Satz oben erscheint nur in V1 und V4 (Mastercard).
 import {
   PRODUCT_NAME,
   COMPANY_NAME,
   DISCLAIMER,
+  AREAS,
   FOOTER_NAV,
   LEGAL_NAV,
   EMERGENCY_LINK,
@@ -11,9 +14,13 @@ import { url } from '../lib/url';
 import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
+const areaIds = new Map(AREAS.map((a) => [a.label, a.id]));
 ---
 
 <footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__claim h2" aria-hidden="true">Wir sind da, wenn du uns brauchst.</p>
+  </div>
   <div class="container site-footer__top">
     <div class="site-footer__brand">
       <a class="site-footer__logo" href={url('/')}>{PRODUCT_NAME}</a>
@@ -27,7 +34,9 @@ const year = new Date().getFullYear();
     {
       FOOTER_NAV.map((group) => (
         <nav class="site-footer__group" aria-label={group.title}>
-          <h2 class="site-footer__title">{group.title}</h2>
+          <h2 class="site-footer__title" data-area={areaIds.get(group.title)}>
+            {group.title}
+          </h2>
           <ul>
             {group.items.map((item) => (
               <li>
@@ -42,143 +51,19 @@ const year = new Date().getFullYear();
 
   <div class="container">
     <div class="site-footer__bottom">
-    <p class="site-footer__disclaimer">{DISCLAIMER}</p>
-    <div class="site-footer__legal">
-      <ul>
-        {
-          LEGAL_NAV.map((item) => (
-            <li>
-              <a href={url(item.href)}>{item.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-      <p>© {year} {COMPANY_NAME}</p>
-    </div>
+      <p class="site-footer__disclaimer">{DISCLAIMER}</p>
+      <div class="site-footer__legal">
+        <ul>
+          {
+            LEGAL_NAV.map((item) => (
+              <li>
+                <a href={url(item.href)}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p>© {year} {COMPANY_NAME}</p>
+      </div>
     </div>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    --link: var(--color-weiss);
-    --focus: var(--color-hellblau-2);
-    background: var(--color-dunkelgruen);
-    color: var(--color-hellblau-1);
-    font-size: var(--fs-s);
-  }
-
-  .site-footer a {
-    color: var(--color-weiss);
-    text-decoration: none;
-  }
-
-  .site-footer a:hover {
-    text-decoration: underline;
-  }
-
-  .site-footer__top {
-    display: grid;
-    gap: var(--space-xl) var(--space-l);
-    padding-block: var(--space-2xl) var(--space-xl);
-  }
-
-  .site-footer__brand {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: var(--space-s);
-    max-width: 22rem;
-  }
-
-  .site-footer__logo {
-    font-size: 1.375rem;
-    font-weight: var(--fw-semibold);
-  }
-
-  .site-footer__emergency {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45em;
-    margin-top: var(--space-2xs);
-    padding: 0.55em 1.05em 0.55em 0.85em;
-    border-radius: var(--radius-pill);
-    background: var(--emergency);
-    font-weight: var(--fw-semibold);
-  }
-
-  .site-footer__title {
-    margin-bottom: var(--space-s);
-    color: var(--color-hellblau-2);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .site-footer__group ul,
-  .site-footer__legal ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .site-footer__group li + li {
-    margin-top: var(--space-2xs);
-  }
-
-  .site-footer__group a {
-    display: inline-block;
-    padding-block: 0.2em;
-    font-size: var(--fs-base);
-  }
-
-  .site-footer__bottom {
-    display: grid;
-    gap: var(--space-m);
-    padding-block: var(--space-l) var(--space-xl);
-    border-top: 1px solid rgb(255 255 255 / 0.18);
-  }
-
-  .site-footer__disclaimer {
-    color: var(--color-weiss);
-    font-weight: var(--fw-medium);
-  }
-
-  .site-footer__legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-s) var(--space-l);
-  }
-
-  .site-footer__legal ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-l);
-  }
-
-  @media (min-width: 40em) {
-    .site-footer__top {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .site-footer__brand {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 64em) {
-    .site-footer__top {
-      grid-template-columns: 2fr 1fr 1fr;
-    }
-
-    .site-footer__brand {
-      grid-column: auto;
-    }
-
-    .site-footer__bottom {
-      grid-template-columns: 1fr auto;
-      align-items: center;
-    }
-  }
-</style>

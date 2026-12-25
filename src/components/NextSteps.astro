@@ -1,0 +1,92 @@
+---
+// „Wie geht es weiter?“: letzter Abschnitt jeder Unterseite, immer mit zwei Zielen.
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  items: { title: string; text: string; href: string }[];
+  /** Helles Band statt Papier, wenn der Abschnitt davor schon Papier ist. */
+  soft?: boolean;
+}
+
+const { items, soft = false } = Astro.props;
+---
+
+<section class:list={['next-steps', 'o-section', { 'o-band--soft': soft }]} aria-labelledby="weiter-titel">
+  <div class="container">
+    <h2 id="weiter-titel" class="visually-hidden">Wie geht es weiter?</h2>
+    <ul class="next-steps__list">
+      {
+        items.map((item) => (
+          <li class="next-steps__item">
+            <h3 class="next-steps__title">
+              <a href={url(item.href)}>{item.title}</a>
+            </h3>
+            <p>{item.text}</p>
+            <Icon name="arrow-right" size={28} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .next-steps__list {
+    display: grid;
+    gap: var(--space-l) var(--col-gap, var(--space-xl));
+    padding: 0;
+    list-style: none;
+  }
+
+  .next-steps__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem var(--space-m);
+    align-content: start;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .next-steps .next-steps__title.next-steps__title {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-h2, var(--fw-heading));
+    line-height: var(--lh-heading);
+    letter-spacing: var(--ls-h2);
+  }
+
+  .next-steps__title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .next-steps__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .next-steps__item:hover a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .next-steps__item p {
+    max-width: 30rem;
+    grid-column: 1;
+  }
+
+  .next-steps__item :global(svg) {
+    grid-area: 1 / 2;
+    align-self: center;
+    color: var(--icon);
+  }
+
+  @media (min-width: 56em) {
+    .next-steps__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

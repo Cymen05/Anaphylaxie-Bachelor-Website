@@ -1,13 +1,17 @@
 ---
 // Datenschutzerklärung: Entwurf, nicht rechtlich geprüft. Vor dem Livegang von einer fachkundigen Person prüfen lassen.
 // Grundlage: statische Website auf GitHub Pages, keine Cookies, kein Tracking, Schrift lokal,
-// Kontaktformular öffnet nur das E-Mail-Programm, localStorage nur für das Dev-Werkzeug.
+// Kontaktformular öffnet nur das E-Mail-Programm, localStorage nur für Warenkorb-Klickdummy und Dev-Werkzeug.
 // Wenn sich daran etwas ändert (z. B. Shop, Newsletter, Analyse), muss dieser Text angepasst werden.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import Ph from '../components/Ph.astro';
-import { COMPANY_NAME, CONTACT_EMAIL, DEV_TOOL, PRODUCT_NAME } from '../config/site';
+import Entwurf from '../components/Entwurf.astro';
+import { COMPANY_NAME, CONTACT_EMAIL, DEV_TOOL, PRODUCT_NAME, SHOP } from '../config/site';
 import { url } from '../lib/url';
+
+// Abschnitt „Speicher im Browser“ gibt es nur, wenn Warenkorb oder Dev-Werkzeug eingeschaltet sind.
+const STORAGE = SHOP.enabled || DEV_TOOL;
+const n = (base: number) => (STORAGE ? base + 1 : base);
 ---
 
 <BaseLayout title="Datenschutz" description={`Datenschutzerklärung von ${PRODUCT_NAME}.`}>
@@ -20,17 +24,25 @@ import { url } from '../lib/url';
       <h2>1. Wer ist verantwortlich?</h2>
       <p>
         {COMPANY_NAME}<br />
-        <Ph>Vor- und Nachname der verantwortlichen Person</Ph><br />
-        <Ph>Straße, PLZ und Ort</Ph><br />
+        <Entwurf>Max Mustermann</Entwurf><br />
+        <Entwurf>Musterstraße 1, 73525 Schwäbisch Gmünd</Entwurf><br />
         E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
       <p>Mehr Angaben findest du im <a href={url('/impressum/')}>Impressum</a>.</p>
 
       <h2>2. Was beim Besuch dieser Website passiert</h2>
       <p>
-        Die Website besteht aus festen Seiten. Es gibt kein Kundenkonto, keinen Shop und keinen Newsletter. Wir setzen
-        keine Cookies und keine Analyse- oder Werbedienste ein.
+        Die Website besteht aus festen Seiten. Es gibt kein Kundenkonto und keinen Newsletter. Wir setzen keine
+        Cookies und keine Analyse- oder Werbedienste ein.
       </p>
+      {
+        SHOP.enabled && (
+          <p>
+            Shop und Kasse sind ein Klickdummy. Es wird nichts bestellt und nichts verschickt. Was du in das
+            Kassenformular eintippst, verlässt deinen Browser nicht und wird nicht gespeichert.
+          </p>
+        )
+      }
       <p>
         Die Schrift wird zusammen mit der Website ausgeliefert. Dein Browser lädt sie nicht von Google oder einem
         anderen Anbieter.
@@ -64,33 +76,33 @@ import { url } from '../lib/url';
         Aufbewahrungspflicht besteht.
       </p>
       <p>Bitte schick uns keine Gesundheitsdaten, die wir für deine Anfrage nicht brauchen.</p>
-      <p><Ph>Anbieter des E-Mail-Postfachs</Ph></p>
+      <p><Entwurf>Unser Postfach liegt bei einem E-Mail-Anbieter in Deutschland. Mit ihm haben wir einen Vertrag zur Auftragsverarbeitung geschlossen.</Entwurf></p>
 
       {
-        DEV_TOOL && (
+        STORAGE && (
           <>
-            <h2>5. Speicher im Browser (Dev-Werkzeug)</h2>
+            <h2>5. Speicher im Browser</h2>
+            <p>Dein Browser speichert einige Angaben im lokalen Speicher (localStorage):</p>
+            <ul>
+              {SHOP.enabled && <li>den Inhalt deines Warenkorbs, solange du ihn nicht leerst</li>}
+              {DEV_TOOL && <li>deine Einstellungen im Werkzeug oben links (Look-Variante, Ansicht, Farben, Schriften)</li>}
+            </ul>
             <p>
-              Oben links gibt es ein Werkzeug zum Ausprobieren von Farben und Schriften. Wenn du es benutzt, speichert
-              dein Browser deine Einstellungen im lokalen Speicher (localStorage). Die Daten bleiben auf deinem Gerät.
-              Wir erhalten sie nicht.
-            </p>
-            <p>
-              Das Speichern ist nötig, damit das Werkzeug funktioniert, das du selbst aufrufst (§ 25 Abs. 2 Nr. 2
-              TDDDG). Mit „Alles zurücksetzen“ im Werkzeug oder über die Einstellungen deines Browsers löschst du die
-              Daten.
+              Die Daten bleiben auf deinem Gerät. Wir erhalten sie nicht. Das Speichern ist nötig, damit Funktionen
+              arbeiten, die du selbst aufrufst (§ 25 Abs. 2 Nr. 2 TDDDG). Du löschst die Daten, indem du den
+              Warenkorb leerst, im Werkzeug „Alles zurücksetzen“ wählst oder die Einstellungen deines Browsers nutzt.
             </p>
           </>
         )
       }
 
-      <h2>{DEV_TOOL ? '6' : '5'}. Die App</h2>
+      <h2>{n(5)}. Die App</h2>
       <p>
         Diese Website verarbeitet keine Daten aus der {PRODUCT_NAME}-App. Für die App gibt es eine eigene
-        Datenschutzerklärung. <Ph>Link zur Datenschutzerklärung der App</Ph>
+        Datenschutzerklärung. <Entwurf>Sie erscheint hier, sobald die App verfügbar ist.</Entwurf>
       </p>
 
-      <h2>{DEV_TOOL ? '7' : '6'}. Deine Rechte</h2>
+      <h2>{n(6)}. Deine Rechte</h2>
       <p>Du hast jederzeit das Recht auf:</p>
       <ul>
         <li>Auskunft über deine gespeicherten Daten (Art. 15 DSGVO)</li>
@@ -106,7 +118,7 @@ import { url } from '../lib/url';
         Informationsfreiheit.
       </p>
 
-      <h2>{DEV_TOOL ? '8' : '7'}. Änderungen</h2>
+      <h2>{n(7)}. Änderungen</h2>
       <p>
         Wenn sich die Website ändert, passen wir diese Erklärung an. Es gilt die Fassung, die hier veröffentlicht ist.
       </p>

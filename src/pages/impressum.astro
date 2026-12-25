@@ -3,7 +3,7 @@
 // Name und Anschrift fehlen noch (Platzhalter). Ohne echte Anschrift ist ein Impressum nicht vollständig.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import Ph from '../components/Ph.astro';
+import Entwurf from '../components/Entwurf.astro';
 import { COMPANY_NAME, CONTACT_EMAIL, PRODUCT_NAME } from '../config/site';
 import { url } from '../lib/url';
 ---
@@ -15,22 +15,22 @@ import { url } from '../lib/url';
       <h2>Angaben gemäß § 5 DDG</h2>
       <p>
         {COMPANY_NAME}<br />
-        <Ph>Vor- und Nachname der verantwortlichen Person oder Rechtsform</Ph><br />
-        <Ph>Straße und Hausnummer</Ph><br />
-        <Ph>PLZ und Ort</Ph><br />
+        <Entwurf>Max Mustermann</Entwurf><br />
+        <Entwurf>Musterstraße 1</Entwurf><br />
+        <Entwurf>73525 Schwäbisch Gmünd</Entwurf><br />
         Deutschland
       </p>
 
       <h2>Kontakt</h2>
       <p>
         E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
-        Telefon: <Ph>Telefonnummer, optional</Ph>
+        Telefon: <Entwurf>+49 7171 000000</Entwurf>
       </p>
       <p>Am schnellsten erreichst du uns über das <a href={url('/kontakt/')}>Kontaktformular</a>.</p>
 
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
       <p>
-        <Ph>Vor- und Nachname</Ph><br />
+        <Entwurf>Max Mustermann</Entwurf><br />
         Anschrift wie oben
       </p>
 
@@ -69,22 +69,19 @@ import { url } from '../lib/url';
       <ul>
         <li>
           Produktbilder: KI-generierte Visualisierungen des Teams, erstellt mit Vizcom und gekennzeichnet mit „AI
-          GENERATED“. Sie werden durch echte Renderings ersetzt. Ausschnitte daraus zeigen das Zubehör.
+          GENERATED“. Ausschnitte daraus zeigen Karabiner und Stoffschlaufe.
         </li>
         <li>
-          Reisefoto auf der Startseite: KI-generiert mit der Bildfunktion von Figma, gekennzeichnet mit „AI
-          GENERATED“.
+          Renderings ohne Kennzeichnung (liegendes Set, Explosionsansicht, Deckel, Ausstattungen, Trainer, Detailansichten, Standbild
+          zum Video): aus dem 3D-Modell des Teams, gerendert in Rhino.
         </li>
         <li>
-          Sportfoto auf der Startseite: „Running Fitness“ von David Marcu, über{' '}
-          <a href="https://stocksnap.io/photo/running-fitness-SA83WAUPEP">StockSnap</a>, Lizenz CC0.
-        </li>
-        <li>
-          Bürofoto auf der Startseite: „Macbook Laptop“ von Lauren Mancke, über{' '}
-          <a href="https://stocksnap.io/photo/macbook-laptop-F7OLW2SG0C">StockSnap</a>, Lizenz CC0.
+          Fotos auf der Startseite und unter „Für Apotheken“, Anleitungs-Illustrationen und drei App-Bildschirme:
+          KI-generiert mit Google Gemini, gekennzeichnet mit „AI GENERATED“.
         </li>
         <li>Prozessfoto unter „Über uns“: eigenes Foto des Teams.</li>
-        <li>App-Bildschirm: Entwurf des Teams.</li>
+        <li>App-Bildschirm „Mehr“ und Display-Anzeige: Entwürfe des Teams.</li>
+        <li>Icons: eigene Linien-Icons, einige nach Entwürfen von Google Gemini.</li>
         <li>Schrift: Urbanist, SIL Open Font License, lokal eingebunden.</li>
       </ul>
 

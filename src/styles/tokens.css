@@ -20,13 +20,17 @@
   --color-hellblau-2: #c1dde7;
   --color-hellblau-3: #9fc9d9;
 
-  /* Abgeleitete Töne */
-  --color-hintergrund: #f2f8fa; /* Seitenhintergrund, wie in der App */
-  --color-text-2: #4d6470; /* Sekundärtext, Blaugrau */
-  --color-salbei: #e9f0ea; /* Icon-Flächen, wie in der App */
-  --color-platzhalter: #e2ecf0; /* Flächen für fehlende Bilder */
-  --color-rot-dunkel: #8f1d14; /* Hover für Notfall-Buttons */
+  /* Dazu nur Weiß und Schwarz (Schwarz nur für Text und feine Linien). Stand 22.12.2026 */
   --color-weiss: #ffffff;
+  --color-schwarz: #000000;
+
+  /* Früher abgeleitete Töne. Seit 22.12.2026 zeigen sie auf Farben der Palette,
+     damit keine Zwischentöne mehr auftauchen (Wunsch: strikt bei den 6 Farben bleiben). */
+  --color-hintergrund: var(--color-weiss);
+  --color-text-2: var(--color-dunkelgruen);
+  --color-salbei: var(--color-hellblau-1);
+  --color-platzhalter: var(--color-hellblau-1);
+  --color-rot-dunkel: var(--color-rot);
 
   /* Rollen: welche Farbe wofür */
   --bg: var(--color-hintergrund);
@@ -97,6 +101,7 @@
   --max-width: 84rem;
   --measure: 38rem;
   --header-h: 4.25rem;
+  --areanav-h: 3rem; /* Leiste des Bereichs unter dem Header */
 
   /* Radien */
   --radius-s: 6px;

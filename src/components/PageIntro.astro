@@ -1,41 +1,44 @@
 ---
-// Kopf einer Unterseite: Titel und kurzer Einleitungstext.
+// Kopf einer Unterseite: Label des Bereichs, Titel, kurzer Einleitungstext.
+// Die Fläche hat die Farbe des Bereichs (src/styles/kit.css, 5. Seitenkopf).
+import { areaById, areaForPath } from '../config/site';
+import { stripBase } from '../lib/url';
+import PageToc from './PageToc.astro';
+
 interface Props {
   title: string;
   lead?: string;
+  /** Kleines Label über dem Titel. Leer = Name des Bereichs. */
+  eyebrow?: string;
+  /** Abschnitte der Seite: erscheinen in V5 rechts als „Auf dieser Seite“. */
+  sections?: { id: string; label: string }[];
+  /** Blasse Riesen-Schrift im Hintergrund (nur Variante V4). */
+  ghost?: string;
+  /** Veraltet, bleibt für alte Seiten: Notfall-Farbe kommt jetzt aus dem Bereich. */
   tone?: 'default' | 'emergency';
 }
 
-const { title, lead, tone = 'default' } = Astro.props;
+const { title, lead, eyebrow, ghost, sections } = Astro.props;
+const area = areaById(areaForPath(stripBase(Astro.url.pathname)));
 ---
 
-<section class:list={['page-intro', `page-intro--${tone}`]}>
+<section class="page-intro">
+  {ghost && <p class="o-ghost only-v4" aria-hidden="true">{ghost}</p>}
   <div class="container page-intro__inner">
-    <h1>{title}</h1>
-    {lead && <p class="lead page-intro__lead">{lead}</p>}
-    <slot />
+    <div class="page-intro__main">
+      <p class="eyebrow">{eyebrow ?? area.label}</p>
+      <h1>{title}</h1>
+      {lead && <p class="lead page-intro__lead">{lead}</p>}
+      <slot />
+    </div>
+    {sections && <PageToc items={sections} />}
   </div>
 </section>
 
 <style>
-  .page-intro {
-    padding-block: clamp(3.5rem, 2rem + 6vw, 7.5rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-  }
-
-  .page-intro__inner {
-    display: grid;
-    gap: var(--space-m);
-  }
-
-  .page-intro h1 {
-    max-width: 16ch;
-  }
-
-  .page-intro__lead {
-    color: var(--text);
-  }
-
-  .page-intro--emergency h1 {
-    color: var(--emergency);
+  .o-ghost {
+    right: -0.05em;
+    bottom: -0.12em;
+    --ghost-color: color-mix(in srgb, currentColor 14%, transparent);
   }
 </style>

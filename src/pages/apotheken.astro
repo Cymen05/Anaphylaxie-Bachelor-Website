@@ -1,16 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import NextSteps from '../components/NextSteps.astro';
 import Planned from '../components/Planned.astro';
+import Entwurf from '../components/Entwurf.astro';
 import Icon from '../components/Icon.astro';
+import ImagePlaceholder from '../components/ImagePlaceholder.astro';
+import fotoWechsel from '../assets/fotos/apotheke-wechsel.jpg';
 import { PRODUCT_NAME } from '../config/site';
 import { url } from '../lib/url';
+
+const sections = [
+  { id: 'ablauf', label: 'Ablauf beim Wechsel' },
+  { id: 'display', label: 'Display aktualisieren' },
+  { id: 'bestellung', label: 'Bestellung' },
+  { id: 'kontakt', label: 'Kontakt für Apotheken' },
+];
 ---
 
 <BaseLayout title="Für Apotheken" description={`Informationen für Apotheken: Medikamente in ${PRODUCT_NAME} wechseln, Display aktualisieren, bestellen.`}>
   <PageIntro
     title="Für Apotheken"
     lead={`Bei ${PRODUCT_NAME} wechseln nur Apotheken die Medikamente. Hier steht, wie das abläuft.`}
+    sections={sections}
   />
 
   <div class="container page-sections">
@@ -18,15 +30,33 @@ import { url } from '../lib/url';
       id="ablauf"
       title="Ablauf beim Wechsel"
       text="Die Kundin oder der Kunde bringt das Set und ein neues Rezept. Das Set lässt sich von Hand öffnen, ohne Werkzeug."
-      todo={['Schritt-für-Schritt-Anleitung für Apothekenteams']}
-    />
+    >
+      <ol>
+        <li><Entwurf>Rezept prüfen und das Set entgegennehmen.</Entwurf></li>
+        <li><Entwurf>Drehkappe aufdrehen und das Mittelteil von Hand herausziehen.</Entwurf></li>
+        <li><Entwurf>Altes Medikament entnehmen, neues einsetzen, Dichtungen prüfen.</Entwurf></li>
+        <li><Entwurf>Set schließen und drehen, bis das Symbol „verriegelt“ erscheint.</Entwurf></li>
+      </ol>
+      <ImagePlaceholder
+        motif="Hände an der Apothekentheke öffnen das Set, daneben ein neuer Autoinjektor"
+        src={fotoWechsel}
+        alt="Apothekentheke: Hände in weißen Kittelärmeln öffnen das helle Set. Daneben liegt ein neuer Autoinjektor."
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 56em) 55vw, 100vw"
+        ratio="4 / 3"
+        aiGenerated
+      />
+    </Planned>
     <Planned
       id="display"
       title="Display aktualisieren"
       text="Nach dem Wechsel kommen die neuen Daten per NFC aufs Display."
-      todo={['Womit die Apotheke das Display bespielt: App oder eigenes Gerät']}
-    />
-    <Planned id="bestellung" title="Bestellung" todo={['Bezug von Sets, Mittelteilen, Deckeln und Ersatzteilen']} />
+    >
+      <p><Entwurf>Mit der Apotheken-Version der App auf einem Smartphone oder Tablet. Gerät ans Set halten, Daten bestätigen, fertig.</Entwurf></p>
+    </Planned>
+    <Planned id="bestellung" title="Bestellung">
+      <p><Entwurf>Sets, Mittelteile, Deckel und Ersatzteile bestellt ihr über den pharmazeutischen Großhandel oder direkt bei uns.</Entwurf></p>
+    </Planned>
     <Planned id="kontakt" title="Kontakt für Apotheken" text="Fragen zum Set, zum Wechsel oder zur Bestellung? Schreib uns.">
       <p>
         <a class="text-link" href={url('/kontakt/')}>
@@ -36,4 +66,20 @@ import { url } from '../lib/url';
       </p>
     </Planned>
   </div>
+
+  <NextSteps
+    soft
+    items={[
+      { title: 'Medikamente', text: 'Was ins Set passt und wer es befüllt.', href: '/medikamente/' },
+      { title: 'Hilfe & FAQ', text: 'Antworten auf häufige Fragen.', href: '/hilfe/' },
+    ]}
+  />
 </BaseLayout>
+
+<style>
+  ol {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-left: 1.25em;
+  }
+</style>

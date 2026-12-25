@@ -3,11 +3,14 @@
 // Änderungen gelten nur im eigenen Browser (localStorage) und ändern keine Dateien.
 // Gute Werte mit „CSS kopieren“ holen und in src/styles/tokens.css eintragen.
 // Ein- und ausschalten: DEV_TOOL in src/config/site.ts.
+// Ganz oben: Umschalter für die Look-Varianten V1 bis V5 (src/styles/variants.css, oura.css)
+// und „Fertige Ansicht“: blendet Entwurfsklammern und „Platzhalterbild“ zum Zeigen aus.
+import { VARIANTS } from '../config/site';
 ---
 
 <div class="dt" data-devtool>
   <button class="dt__tab" type="button" aria-expanded="false" aria-controls="dt-panel">
-    <span>Dev</span>
+    <span>Dev <b data-variant-tab>V1</b></span>
   </button>
 
   <section class="dt__panel" id="dt-panel" aria-label="Dev-Werkzeug" hidden>
@@ -21,6 +24,32 @@
       </button>
     </div>
     <p class="dt__hint">Nur zum Ausprobieren. Die Werte bleiben in diesem Browser gespeichert.</p>
+
+    <fieldset class="dt__group dt__variants">
+      <legend>Look-Variante</legend>
+      {
+        VARIANTS.map((v) => (
+          <label class="dt__variant">
+            <input type="radio" name="dt-variant" value={v.id} />
+            <span>
+              <strong>{v.label}</strong>
+              <small>{v.text}</small>
+            </span>
+          </label>
+        ))
+      }
+    </fieldset>
+
+    <fieldset class="dt__group dt__variants">
+      <legend>Zeigen</legend>
+      <label class="dt__variant">
+        <input type="checkbox" data-final-view />
+        <span>
+          <strong>Fertige Ansicht</strong>
+          <small>Ohne [Entwurfsklammern] und ohne „Platzhalterbild“. Die KI-Kennzeichnung bleibt.</small>
+        </span>
+      </label>
+    </fieldset>
 
     <details class="dt__group" open>
       <summary>Farben</summary>
@@ -103,13 +132,13 @@
   /* Kleiner Reiter ganz links in der Kopfzeile, im Randabstand neben dem Logo */
   .dt__tab {
     position: fixed;
-    top: calc((var(--header-h) - 44px) / 2);
+    top: calc((var(--header-h) - 64px) / 2 + 6px);
     left: 0;
     z-index: 95;
     display: grid;
     place-items: center;
     width: 15px;
-    height: 44px;
+    height: 64px;
     padding: 0;
     border: 0;
     border-radius: 0 6px 6px 0;
@@ -125,6 +154,59 @@
   .dt__tab span {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
+    white-space: nowrap;
+  }
+
+  .dt__tab b {
+    font-weight: 800;
+  }
+
+  .dt__variants {
+    display: grid;
+    gap: 4px;
+    margin: 0 0 10px;
+    padding: 8px 10px 10px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+  }
+
+  .dt__variants legend {
+    padding: 0 4px;
+    font-weight: 700;
+  }
+
+  .dt__variant {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    align-items: start;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .dt__variant:hover {
+    background: #f1f1f1;
+  }
+
+  .dt__variant:has(input:checked) {
+    background: #1d1d1d;
+    color: #fff;
+  }
+
+  .dt__variant input {
+    margin: 2px 0 0;
+    accent-color: #1d1d1d;
+  }
+
+  .dt__variant span {
+    display: grid;
+    gap: 1px;
+  }
+
+  .dt__variant small {
+    font-size: 11.5px;
+    opacity: 0.8;
   }
 
   .dt__tab:hover,
@@ -490,7 +572,7 @@
 </style>
 
 <script>
-  import { DEVTOOL_KEY } from '../lib/devtool-key';
+  import { DEVTOOL_KEY, FINAL_KEY, VARIANT_KEY } from '../lib/devtool-key';
 
   type State = { vars: Record<string, string>; rootSize?: string };
 
@@ -498,31 +580,30 @@
   const wrap = document.querySelector<HTMLElement>('[data-devtool]');
 
   const COLORS: [string, string, string][] = [
-    ['--color-dunkelgruen', 'Dunkelgrün', 'Text, Links, Buttons, Footer'],
-    ['--color-gruen', 'Grün', 'Hover, kleine Akzente'],
+    ['--color-dunkelgruen', 'Dunkelgrün', 'Buttons, Bänder, Footer'],
+    ['--color-gruen', 'Grün', 'Links, Akzente, V3-Buttons'],
     ['--color-rot', 'Rot', 'nur Notfall'],
-    ['--color-rot-dunkel', 'Rot dunkel', 'Hover Notfall-Button'],
-    ['--color-hellblau-1', 'Hellblau 1', 'Akzentflächen'],
-    ['--color-hellblau-2', 'Hellblau 2', 'auf Dunkelgrün'],
-    ['--color-hellblau-3', 'Hellblau 3', 'Grafiken'],
-    ['--color-hintergrund', 'Hintergrund', 'Seite'],
-    ['--color-text-2', 'Sekundärtext', 'Blaugrau, auch Icons'],
-    ['--color-salbei', 'Salbei hell', 'Flächen in Grafiken'],
-    ['--color-platzhalter', 'Platzhalter', 'leere Bildflächen'],
+    ['--color-hellblau-1', 'Hellblau 1', 'helle Zonen, Bereich Entdecken'],
+    ['--color-hellblau-2', 'Hellblau 2', 'Schrift auf Dunkelgrün, Zierde'],
+    ['--color-hellblau-3', 'Hellblau 3', 'V2-Buttons, Bögen, Grafiken'],
     ['--color-weiss', 'Weiß', 'Flächen'],
+    ['--color-schwarz', 'Schwarz', 'Text'],
   ];
 
-  // [Vordergrund, Hintergrund, Beschriftung, Mindestwert]
+  // [Vordergrund, Hintergrund, Beschreibung, Mindestkontrast]
   const PAIRS: [string, string, string, number][] = [
-    ['--color-dunkelgruen', '--color-hintergrund', 'Text auf Hintergrund', 4.5],
-    ['--color-text-2', '--color-hintergrund', 'Sekundärtext auf Hintergrund', 4.5],
-    ['--color-weiss', '--color-dunkelgruen', 'Button-Text', 4.5],
-    ['--color-weiss', '--color-gruen', 'Button-Text beim Hovern', 4.5],
+    ['--color-schwarz', '--color-weiss', 'Text auf Weiß', 4.5],
+    ['--color-dunkelgruen', '--color-weiss', 'Dunkelgrün auf Weiß', 4.5],
+    ['--color-gruen', '--color-weiss', 'Links/Grün auf Weiß', 4.5],
+    ['--color-weiss', '--color-dunkelgruen', 'Button-Text (V1, V4)', 4.5],
+    ['--color-weiss', '--color-gruen', 'Button-Text (V3), Bereich Anwendung', 4.5],
+    ['--color-dunkelgruen', '--color-hellblau-3', 'Button-Text (V2)', 4.5],
     ['--color-weiss', '--color-rot', 'Notfall-Button', 4.5],
-    ['--color-rot', '--color-hintergrund', 'Rot auf Hintergrund', 4.5],
-    ['--color-dunkelgruen', '--color-hellblau-1', 'Text auf Hellblau 1', 4.5],
-    ['--color-text-2', '--color-hellblau-1', 'Sekundärtext auf Hellblau 1', 4.5],
+    ['--color-rot', '--color-weiss', 'Rot auf Weiß', 4.5],
+    ['--color-schwarz', '--color-hellblau-1', 'Text auf Hellblau 1 (V4-Grund)', 4.5],
+    ['--color-dunkelgruen', '--color-hellblau-1', 'Dunkelgrün auf Hellblau 1', 4.5],
     ['--color-hellblau-1', '--color-dunkelgruen', 'Footer-Text', 4.5],
+    ['--color-hellblau-3', '--color-dunkelgruen', 'V2-Titel auf Dunkelgrün', 4.5],
   ];
 
   const FONTS: [string, string, string][] = [
@@ -568,16 +649,20 @@
 
     let state: State = load();
 
-    // Standardwerte aus tokens.css lesen (ohne die gespeicherten Änderungen)
+    // Standardwerte aus tokens.css und der gewählten Variante lesen (ohne die gespeicherten Änderungen).
+    // Wird beim Wechsel der Variante neu gelesen, weil Varianten z. B. Strichstärke und Laufweite ändern.
     const defaults: Record<string, string> = {};
     const allVars = [...COLORS.map((c) => c[0]), ...SLIDERS.map((s) => s[0]).filter((v) => v.startsWith('--')), '--font-sans', '--font-heading'];
-    for (const v of allVars) {
-      const inline = root.style.getPropertyValue(v);
-      root.style.removeProperty(v);
-      const value = getComputedStyle(root).getPropertyValue(v).trim();
-      defaults[v] = v.startsWith('--color-') ? (normHex(value) ?? value) : value;
-      if (inline) root.style.setProperty(v, inline);
+    function readDefaults() {
+      for (const v of allVars) {
+        const inline = root.style.getPropertyValue(v);
+        root.style.removeProperty(v);
+        const value = getComputedStyle(root).getPropertyValue(v).trim();
+        defaults[v] = v.startsWith('--color-') ? (normHex(value) ?? value) : value;
+        if (inline) root.style.setProperty(v, inline);
+      }
     }
+    readDefaults();
     const defaultRootSize = '100';
 
     function load(): State {
@@ -1017,6 +1102,83 @@
         tab.focus();
       }
     });
+
+    // Look-Variante umschalten (gilt sofort, wird in diesem Browser gespeichert)
+    const variantInputs = wrap.querySelectorAll<HTMLInputElement>('input[name="dt-variant"]');
+    const variantTab = wrap.querySelector<HTMLElement>('[data-variant-tab]');
+    function showVariant(id: string) {
+      variantInputs.forEach((input) => (input.checked = input.value === id));
+      if (variantTab) variantTab.textContent = id.toUpperCase();
+    }
+    variantInputs.forEach((input) =>
+      input.addEventListener('change', () => {
+        root.dataset.variant = input.value;
+        try {
+          localStorage.setItem(VARIANT_KEY, input.value);
+        } catch {
+          /* Speichern nicht möglich */
+        }
+        showVariant(input.value);
+        readDefaults();
+        refresh();
+        status.textContent = `Variante ${input.value.toUpperCase()} aktiv.`;
+      }),
+    );
+    showVariant(root.dataset.variant || 'v1');
+
+    // Fertige Ansicht: Klammern um Entwürfe und Beispielwerte ausblenden. Der Text selbst bleibt gleich.
+    // [Produktname] und [Firmenname] behalten ihre Klammern, dafür gibt es noch keinen Namen.
+    const finalInput = wrap.querySelector<HTMLInputElement>('[data-final-view]');
+    const bracket = /\[(?!Produktname\]|Firmenname\]|PLATZHALTER)([^\[\]]*)\]/g;
+    const original = new Map<Text, { before: string; after: string }>();
+    let observer: MutationObserver | null = null;
+
+    function stripBrackets() {
+      observer?.disconnect();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest('.dt, script, style')) continue;
+        const before = node.data;
+        const after = before.replace(bracket, '$1');
+        if (after === before) continue;
+        original.set(node, { before, after });
+        node.data = after;
+      }
+      observer?.observe(document.body, { childList: true, characterData: true, subtree: true });
+    }
+
+    function setFinalView(on: boolean) {
+      root.toggleAttribute('data-final', on);
+      observer?.disconnect();
+      observer = null;
+      if (on) {
+        observer = new MutationObserver(stripBrackets);
+        stripBrackets();
+      } else {
+        original.forEach(({ before, after }, node) => {
+          if (node.data === after) node.data = before;
+        });
+        original.clear();
+      }
+    }
+
+    if (finalInput) {
+      try {
+        finalInput.checked = localStorage.getItem(FINAL_KEY) === '1';
+      } catch {
+        /* Speichern nicht möglich */
+      }
+      if (finalInput.checked) setFinalView(true);
+      finalInput.addEventListener('change', () => {
+        setFinalView(finalInput.checked);
+        try {
+          localStorage.setItem(FINAL_KEY, finalInput.checked ? '1' : '0');
+        } catch {
+          /* Speichern nicht möglich */
+        }
+      });
+    }
 
     refresh();
   }

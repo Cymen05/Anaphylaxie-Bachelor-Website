@@ -1,116 +1,291 @@
 ---
+// Anwendung (Bereich Anwendung & Medikamente).
+// Seit 22.12.2026 steht hier auch „Reinigung und Pflege“ (vorher auf der Produktseite).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import NextSteps from '../components/NextSteps.astro';
 import SectionNav from '../components/SectionNav.astro';
-import Planned from '../components/Planned.astro';
 import ImagePlaceholder from '../components/ImagePlaceholder.astro';
-import videoStandbild from '../assets/renders/set-hell-karabiner-breit.jpg';
 import Icon from '../components/Icon.astro';
+import Render from '../components/Render.astro';
+import Entwurf from '../components/Entwurf.astro';
+import videoStandbild from '../assets/renders/rhino/set-hell-liegend-16x9.jpg';
+import detailVerriegelt from '../assets/renders/rhino/detail-verriegelt.jpg';
+import detailEntriegelt from '../assets/renders/rhino/detail-entriegelt.jpg';
+import schritt1 from '../assets/grafik/schritt-1-oeffnen.jpg';
+import schritt2 from '../assets/grafik/schritt-2-anwenden.jpg';
+import schritt3 from '../assets/grafik/schritt-3-danach.jpg';
+import schrittNasenspray from '../assets/grafik/schritt-nasenspray.jpg';
 import { PRODUCT_NAME } from '../config/site';
 import { url } from '../lib/url';
 
 const sections = [
   { id: 'autoinjektor', label: 'Autoinjektor anwenden' },
-  { id: 'notfall', label: 'Verhalten im Notfall' },
   { id: 'icons', label: 'Icons erklärt' },
   { id: 'video', label: 'Schulungsvideo' },
   { id: 'infografik', label: 'Infografik' },
+  { id: 'pflege', label: 'Reinigung und Pflege' },
 ];
 
 // Symbole aus der App (Entwurf). Die Linien-Icons hier sind vorläufig.
 const icons = [
-  { icon: 'lock', label: 'Verriegelt', ph: 'Bedeutung und wo das Symbol am Set erscheint' },
-  { icon: 'unlock', label: 'Entriegelt', ph: 'Bedeutung' },
-  { icon: 'injector', label: 'Autoinjektor', ph: 'Bedeutung auf dem Display' },
-  { icon: 'pill', label: 'Tablette', ph: 'Bedeutung auf dem Display' },
-  { icon: 'drop', label: 'Tropfen', ph: 'Bedeutung auf dem Display' },
-  { icon: 'person', label: 'Person', ph: 'Bedeutung auf dem Display' },
+  { icon: 'lock', label: 'Verriegelt', text: 'Steht am Gehäuse über der Drehkappe. Das Set ist geschlossen, der Autoinjektor kann nicht auslösen.', img: detailVerriegelt, alt: 'Nahaufnahme: Übergang von Gehäuse zu Drehkappe, darüber das geschlossene Schloss.' },
+  { icon: 'unlock', label: 'Entriegelt', text: 'Die Drehkappe ist aufgedreht. Jetzt lässt sich das Set öffnen.', img: detailEntriegelt, alt: 'Nahaufnahme: Drehkappe aufgedreht, darüber das offene Schloss.' },
+  { icon: 'injector', label: 'Autoinjektor', text: 'Im Set steckt ein Adrenalin-Autoinjektor. Daneben steht sein Ablaufdatum.' },
+  { icon: 'pill', label: 'Tablette', text: 'Im Deckel stecken Tabletten im Blister. Daneben steht ihr Ablaufdatum.' },
+  { icon: 'drop', label: 'Tropfen', text: 'Im Flüssigkeitsdeckel sind Tropfen. Daneben steht ihr Ablaufdatum.' },
+  { icon: 'person', label: 'Person', text: 'Hier steht, wen Helfende im Notfall anrufen können.' },
 ] as const;
 ---
 
 <BaseLayout title="Anwendung" description={`So öffnest du ${PRODUCT_NAME}, wendest den Autoinjektor an und verstehst die Symbole.`}>
   <PageIntro
     title="Anwendung"
-    lead={`Wie du ${PRODUCT_NAME} öffnest, den Autoinjektor anwendest und was die Symbole bedeuten.`}
+    lead={`Wie du ${PRODUCT_NAME} öffnest, den Autoinjektor anwendest, was die Symbole bedeuten und wie du das Set pflegst.`}
+    ghost="Anwenden"
+    sections={sections}
   />
   <SectionNav items={sections} />
 
-  <div class="container page-sections">
-    <Planned
-      id="autoinjektor"
-      title="Autoinjektor anwenden"
-      text="Die Anleitung in Schritten entsteht zusammen mit unserem Pharmapartner. Sie gilt für den Autoinjektor in deinem Set."
-      todo={[
-        'Schritt-für-Schritt-Anleitung mit Illustrationen, passend zum eigenen Autoinjektor',
-        'Anleitung für die Variante mit Nasenspray',
-      ]}
-    />
+  <!-- Autoinjektor -->
+  <section class="o-section" id="autoinjektor" aria-labelledby="autoinjektor-titel">
+    <div class="container">
+      <div class="o-head">
+        <p class="eyebrow">Schritt für Schritt</p>
+        <h2 id="autoinjektor-titel">Autoinjektor anwenden</h2>
+        <p class="lead">
+          Die Anleitung in Schritten entsteht zusammen mit unserem Pharmapartner. Sie gilt für den Autoinjektor in deinem
+          Set.
+        </p>
+      </div>
+      <ol class="o-steps o-steps--3">
+        <li class="o-step">
+          <div class="o-step__media">
+            <ImagePlaceholder motif="Illustration: Hände drehen die Drehkappe auf und ziehen den Autoinjektor aus dem Set." src={schritt1} alt="Illustration: Hände drehen die Drehkappe auf und ziehen den Autoinjektor aus dem Set." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
+          </div>
+          <div class="o-step__text">
+            <h3>Set öffnen</h3>
+            <p><Entwurf>Dreh die Drehkappe, bis das Symbol „entriegelt“ erscheint. Zieh den Autoinjektor aus dem Mittelteil.</Entwurf></p>
+          </div>
+        </li>
+        <li class="o-step">
+          <div class="o-step__media">
+            <ImagePlaceholder motif="Illustration: Eine sitzende Person drückt den Autoinjektor gegen den Oberschenkel." src={schritt2} alt="Illustration: Eine sitzende Person drückt den Autoinjektor gegen den Oberschenkel." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
+          </div>
+          <div class="o-step__text">
+            <h3>Autoinjektor anwenden</h3>
+            <p><Entwurf>Nimm die Schutzkappe ab. Drück den Autoinjektor fest gegen die Außenseite des Oberschenkels, auch durch die Kleidung. Halte ihn so lange, wie es die Anleitung auf dem Display zeigt.</Entwurf></p>
+          </div>
+        </li>
+        <li class="o-step">
+          <div class="o-step__media">
+            <ImagePlaceholder motif="Illustration: Hand mit Handy, auf dem Bildschirm groß 112, daneben eine Uhr." src={schritt3} alt="Illustration: Hand mit Handy, auf dem Bildschirm groß 112, daneben eine Uhr." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
+          </div>
+          <div class="o-step__text">
+            <h3>Danach</h3>
+            <p><Entwurf>Ruf 112 an und sag: Verdacht auf Anaphylaxie. Merk dir die Uhrzeit. Bleib nicht allein, auch wenn es dir besser geht.</Entwurf></p>
+          </div>
+        </li>
+      </ol>
+      <div class="nasal">
+        <ImagePlaceholder motif="Illustration: Kopf im Profil, eine Hand setzt das Nasenspray an ein Nasenloch." src={schrittNasenspray} alt="Illustration: Kopf im Profil, eine Hand setzt das Nasenspray an ein Nasenloch." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
+        <div>
+          <h3>Mit Nasenspray</h3>
+          <p><Entwurf>Set öffnen, Spray herausnehmen, die Spitze in ein Nasenloch setzen und einmal fest drücken. Danach 112 anrufen.</Entwurf></p>
+        </div>
+      </div>
 
-    <Planned id="notfall" title="Verhalten im Notfall" text="Was du tust, wenn eine schwere Reaktion beginnt.">
-      <p>
+      <aside class="o-card o-card--emergency emergency-card" data-area="notfall" aria-labelledby="notfall-hinweis">
+        <div>
+          <p class="eyebrow">Notfall</p>
+          <h3 id="notfall-hinweis">Es ist gerade ein Notfall?</h3>
+          <p>Was du jetzt tust, steht auf einer eigenen, ruhigen Seite.</p>
+        </div>
         <a class="btn btn--emergency" href={url('/notfall/')}>
           <Icon name="alert" />
           Zum Verhalten im Notfall
         </a>
-      </p>
-    </Planned>
+      </aside>
+    </div>
+  </section>
 
-    <Planned id="icons" title="Icons erklärt" text="Diese Symbole siehst du am Set und auf dem Display.">
-      <dl class="def-list">
+  <!-- Icons -->
+  <section class="o-section o-band--soft" id="icons" aria-labelledby="icons-titel">
+    <div class="container">
+      <div class="o-head">
+        <p class="eyebrow">Symbole</p>
+        <h2 id="icons-titel">Icons erklärt</h2>
+        <p class="lead">Diese Symbole siehst du am Set und auf dem Display.</p>
+      </div>
+      <ul class="o-cards o-cards--open symbols">
         {
           icons.map((item) => (
-            <div>
-              <dt class="icon-term">
-                <Icon name={item.icon} />
-                {item.label}
-              </dt>
-              <dd>
-                <span class="ph-text">[PLATZHALTER: {item.ph}]</span>
-              </dd>
-            </div>
+            <li class:list={['o-card', { 'symbols__large': 'img' in item }]}>
+              {'img' in item && (
+                <Render src={item.img} alt={item.alt} widths={[400, 800]} sizes="(min-width: 64em) 25vw, 90vw" ratio="4 / 3" aiGenerated={false} class="icon-card__img" />
+              )}
+              {!('img' in item) && (
+                <span class="o-card__icon" aria-hidden="true">
+                  <Icon name={item.icon} />
+                </span>
+              )}
+              <h3>{item.label}</h3>
+              <p>
+                <Entwurf>{item.text}</Entwurf>
+              </p>
+            </li>
           ))
         }
-      </dl>
-    </Planned>
+      </ul>
+    </div>
+  </section>
 
-    <Planned id="video" title="Schulungsvideo" text="Im Video siehst du jeden Handgriff einmal in Ruhe.">
-      <ImagePlaceholder
-        motif="Schulungsvideo: Set öffnen und Autoinjektor anwenden"
-        src={videoStandbild}
-        alt="Standbild: das helle Set mit Karabiner vor grauem Hintergrund. Das Video folgt."
-        widths={[640, 960, 1280, 1920]}
-        sizes="(min-width: 56em) 55vw, 100vw"
-        ratio="16 / 9"
-        kind="Video"
-        aiGenerated
-      />
-    </Planned>
+  <!-- Video -->
+  <section class="o-section" id="video" aria-labelledby="video-titel">
+    <div class="container o-split">
+      <div class="o-split__text">
+        <p class="eyebrow">Video</p>
+        <h2 id="video-titel">Schulungsvideo</h2>
+        <p class="lead">Im Video siehst du jeden Handgriff einmal in Ruhe.</p>
+      </div>
+      <div class="o-split__media video">
+        <ImagePlaceholder
+          motif="Schulungsvideo: Set öffnen und Autoinjektor anwenden"
+          src={videoStandbild}
+          alt="Standbild: das helle Set liegt schräg auf hellem Grund. Das Video folgt."
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 56em) 55vw, 100vw"
+          ratio="16 / 9"
+          kind="Video"
+        />
+        <span class="video__play" aria-hidden="true"><Icon name="play" size={28} /></span>
+      </div>
+    </div>
+  </section>
 
-    <Planned
-      id="infografik"
-      title="Infografik zum Download"
-      text="Alle Schritte auf einer Seite. Zum Ausdrucken für Schule, Büro oder Sporttasche."
-      todo={['Infografik als PDF']}
-    >
-      <p>
-        <span class="btn" aria-disabled="true">
-          <Icon name="download" />
-          PDF folgt
-        </span>
-      </p>
-    </Planned>
-  </div>
+  <!-- Infografik -->
+  <section class="o-section o-band--soft" id="infografik" aria-labelledby="infografik-titel">
+    <div class="container o-block">
+      <div class="o-block__head">
+        <p class="eyebrow">Zum Ausdrucken</p>
+        <h2 id="infografik-titel">Infografik zum Download</h2>
+      </div>
+      <div class="o-block__body">
+        <p class="lead">Alle Schritte auf einer Seite. Zum Ausdrucken für Schule, Büro oder Sporttasche.</p>
+        <p><Entwurf>Entwurf zum Ausdrucken. Die finale Fassung als PDF erscheint, sobald die Anleitung mit unserem Pharmapartner fertig ist.</Entwurf></p>
+        <p>
+          <a class="btn btn--secondary" href={url('/downloads/infografik-anwendung.svg')} download>
+            <Icon name="download" />
+            Infografik herunterladen (SVG, Entwurf)
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reinigung und Pflege -->
+  <section class="o-section" id="pflege" aria-labelledby="pflege-titel">
+    <div class="container">
+      <div class="o-head">
+        <p class="eyebrow">Pflege</p>
+        <h2 id="pflege-titel">Reinigung und Pflege</h2>
+        <p class="lead">So bleibt dein Set lange in gutem Zustand.</p>
+      </div>
+      <ul class="o-cards o-cards--4 o-cards--open">
+        <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="clean" /></span><h3>Reinigen</h3><p><Entwurf>Wisch das Set mit einem feuchten Tuch und etwas milder Seife ab. Keine Lösungsmittel, keine Scheuermittel, nicht in die Spülmaschine.</Entwurf></p></li>
+        <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="water" /></span><h3>Wasser</h3><p><Entwurf>Regen und Spritzwasser beim Händewaschen machen dem Set nichts aus. Zum Schwimmen ist es nicht gedacht.</Entwurf></p></li>
+        <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="calendar-check" /></span><h3>Prüfen</h3><p><Entwurf>Prüf das Set einmal im Monat: Ist das Display lesbar, sitzen die Kappen fest, stimmt das Ablaufdatum? Die App erinnert dich daran.</Entwurf></p></li>
+        <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="hourglass" /></span><h3>Lebensdauer</h3><p><Entwurf>Das Gehäuse hält mehrere Jahre. Die Dichtungen tauscht die Apotheke beim Medikamentenwechsel mit.</Entwurf></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <NextSteps
+    soft
+    items={[
+      { title: 'Medikamente', text: 'Was ins Set passt und wer es befüllt.', href: '/medikamente/' },
+      { title: 'Hilfe & FAQ', text: 'Antworten auf häufige Fragen.', href: '/hilfe/' },
+    ]}
+  />
 </BaseLayout>
 
 <style>
-  .icon-term {
-    display: flex;
+  /* Nasenspray: Illustration links (so breit wie ein Schritt), Text daneben */
+  .nasal {
+    display: grid;
+    gap: var(--space-m) var(--cards-gap, var(--space-m));
     align-items: center;
-    gap: var(--space-xs);
+    margin-top: var(--space-xl);
+    --ph-radius: var(--radius-media, 0.75rem);
   }
 
-  .icon-term :global(svg) {
-    flex: none;
-    color: var(--icon);
+  .nasal p {
+    margin-top: 0.5rem;
+    max-width: 34rem;
+  }
+
+  @media (min-width: 48em) {
+    .nasal {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .nasal > div {
+      grid-column: span 2;
+    }
+  }
+
+  /* Symbole: die zwei Schlösser groß mit Bild, die vier Inhalte darunter in einer Reihe */
+  .symbols__large {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .o-card :global(.icon-card__img) {
+    --render-radius: var(--radius-media, 0.75rem);
+    margin-bottom: var(--space-s);
+  }
+
+  @media (min-width: 64em) {
+    .symbols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .symbols__large {
+      grid-column: span 2;
+    }
+  }
+
+  .emergency-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-2xl);
+  }
+
+  .emergency-card .eyebrow {
+    --eyebrow-color: var(--emergency);
+    --eyebrow-bg: transparent;
+    --eyebrow-pad: 0;
+  }
+
+  .video {
+    position: relative;
+  }
+
+  .video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    background: var(--color-weiss);
+    color: var(--color-dunkelgruen);
+    translate: -50% -50%;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
   }
 </style>

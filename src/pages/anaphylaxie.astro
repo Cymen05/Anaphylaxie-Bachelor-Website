@@ -1,10 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import NextSteps from '../components/NextSteps.astro';
 import Planned from '../components/Planned.astro';
 import Icon from '../components/Icon.astro';
-import Ph from '../components/Ph.astro';
+import Entwurf from '../components/Entwurf.astro';
 import { url } from '../lib/url';
+
+const sections = [
+  { id: 'anzeichen', label: 'Anzeichen' },
+  { id: 'ausloeser', label: 'Auslöser' },
+  { id: 'notfallset', label: 'Was in ein Notfallset gehört' },
+  { id: 'quellen', label: 'Quellen' },
+];
 ---
 
 <BaseLayout
@@ -14,6 +22,7 @@ import { url } from '../lib/url';
   <PageIntro
     title="Was ist Anaphylaxie?"
     lead="Anaphylaxie ist eine schwere allergische Reaktion. Sie kann schnell lebensbedrohlich werden."
+    sections={sections}
   />
 
   <div class="container page-sections">
@@ -30,7 +39,16 @@ import { url } from '../lib/url';
       </p>
     </Planned>
 
-    <Planned id="ausloeser" title="Auslöser" todo={['Häufige Auslöser, mit Quelle']} />
+    <Planned id="ausloeser" title="Auslöser">
+      <ul class="icon-list">
+        <li><Icon name="insect" /> Insektengift</li>
+        <li><Icon name="nut" /> Nahrungsmittel</li>
+        <li><Icon name="capsule" /> Medikamente</li>
+      </ul>
+      <p>
+        <Entwurf>Häufige Auslöser sind Insektengift, zum Beispiel von Wespe oder Biene, Nahrungsmittel wie Erdnüsse, Baumnüsse, Milch, Ei oder Fisch und Medikamente, zum Beispiel Schmerzmittel oder Antibiotika. Bei Kindern stehen Nahrungsmittel an erster Stelle, bei Erwachsenen Insektengift. Manchmal bleibt der Auslöser unbekannt.</Entwurf>
+      </p>
+    </Planned>
 
     <Planned
       id="notfallset"
@@ -47,11 +65,19 @@ import { url } from '../lib/url';
 
     <Planned id="quellen" title="Quellen">
       <ul class="sources">
-        <li>Ring, J. et al. (2021): S2k-Leitlinie zu Akuttherapie und Management der Anaphylaxie. <Ph>vollständige Quellenangabe</Ph></li>
-        <li><Ph>weitere Quellen, z. B. zu Auslösern und Häufigkeit</Ph></li>
+        <li>Ring, J. et al. (2021): S2k-Leitlinie zu Akuttherapie und Management der Anaphylaxie. <Entwurf>Allergo Journal International 30, S. 1–25</Entwurf></li>
+        <li><Entwurf>Worm, M. et al. (2014): Auslöser und Therapie der Anaphylaxie. Auswertung von 4000 Fällen aus Deutschland, Österreich und der Schweiz. Deutsches Ärzteblatt International 111, S. 367–375</Entwurf></li>
       </ul>
     </Planned>
   </div>
+
+  <NextSteps
+    soft
+    items={[
+      { title: 'Verhalten im Notfall', text: 'Die ersten Schritte, auch für Helfende.', href: '/notfall/' },
+      { title: 'Medikamente', text: 'Was ins Set passt und wer es befüllt.', href: '/medikamente/' },
+    ]}
+  />
 </BaseLayout>
 
 <style>

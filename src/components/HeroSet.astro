@@ -1,0 +1,87 @@
+---
+// Startseite V5: Das Set liegt quer über der Seite und öffnet sich einmal beim Laden.
+// Dieselben Rhino-Ebenen wie in ExplodedView.astro (1600 × 2400 px, Set bei x 622–977, y 479–1920),
+// um 90° gedreht: Kappe links, Drehkappe rechts. Bei „Bewegung reduzieren“ ist es gleich geöffnet.
+import { getImage } from 'astro:assets';
+import { PRODUCT_NAME } from '../config/site';
+import kappe from '../assets/renders/rhino/xv-1-kappe.png';
+import mittelteil from '../assets/renders/rhino/xv-2-mittelteil.png';
+import gehaeuse from '../assets/renders/rhino/xv-3-gehaeuse.png';
+import drehkappe from '../assets/renders/rhino/xv-4-drehkappe.png';
+
+const [img1, img2, img3, img4] = await Promise.all(
+  [kappe, mittelteil, gehaeuse, drehkappe].map((src) => getImage({ src, width: 1600, format: 'webp' })),
+);
+const layer = { width: 1600, height: 2400, transform: 'rotate(-90)' };
+---
+
+<div class="hero-set only-v5">
+  <svg class="hero-set__svg" viewBox="-470 -985 2560 370" role="img" aria-labelledby="hero-set-titel">
+    <title id="hero-set-titel">{`${PRODUCT_NAME}, geöffnet und liegend: links die Kappe, daneben der Autoinjektor, dann das Gehäuse mit Display und rechts die salbeigrüne Drehkappe.`}</title>
+    <g class="hero-set__all">
+      <g class="hero-set__part hero-set__part--2"><image href={img2.src} {...layer} /></g>
+      <g class="hero-set__part hero-set__part--1"><image href={img1.src} {...layer} /></g>
+      <g class="hero-set__part hero-set__part--4"><image href={img4.src} {...layer} /></g>
+      {/* Gehäuse zuletzt: Die Verbindungsstücke stecken geschlossen darin */}
+      <g class="hero-set__part"><image href={img3.src} {...layer} /></g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hero-set {
+    width: 100%;
+  }
+
+  .hero-set__svg {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Wege in Bildpunkten der Ebenen, entlang der Längsachse */
+  .hero-set__part--1 {
+    transform: translateX(-945px);
+  }
+
+  .hero-set__part--2 {
+    transform: translateX(-635px);
+  }
+
+  .hero-set__part--4 {
+    transform: translateX(165px);
+  }
+
+  /* Schmale Fenster: größer zeigen, die Kappe läuft links aus dem Bild */
+  @media (max-width: 47.99em) {
+    .hero-set__svg {
+      width: 200%;
+      margin-left: -100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-set__part,
+    .hero-set__all {
+      animation: hero-close 1.5s cubic-bezier(0.65, 0, 0.2, 1) 0.5s backwards;
+    }
+
+    .hero-set__all {
+      animation-name: hero-center;
+    }
+  }
+
+  @keyframes hero-close {
+    from {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes hero-center {
+    from {
+      transform: translateX(-390px);
+    }
+  }
+</style>

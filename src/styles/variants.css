@@ -1,0 +1,697 @@
+/*
+  Look-Varianten (Stand 22.12.2026). Umschalten im Dev-Werkzeug oben links.
+  Alle Varianten nutzen dieselben Seiten und Bausteine (src/styles/kit.css).
+  Hier steht nur, wie sie aussehen.
+
+  Feste Regeln für alle Varianten:
+  - Nur die Palette: Dunkelgrün, Grün, Rot (nur Notfall), Hellblau 1–3. Dazu Weiß und Schwarz (Schwarz für Text und Linien).
+  - Nur Urbanist. Schriften der Vorbilder werden nicht übernommen, nur ihr Umgang mit Gewicht, Größe und Laufweite.
+
+  V1  Oura × Mastercard   Oura-Bausteine. Text und Farbe wie Mastercard: Gewicht 500 mit enger Laufweite,
+                          Fließtext 450, Grossbuchstaben-Label mit Punkt, dunkle Buttons mit 20 px Radius.
+  V2  Oura × Wise         Oura-Bausteine. Wise: Titel in Gewicht 900, ein heller Akzent (Hellblau 3) mit dunkler Schrift
+                          für alle Haupt-Buttons, weiße Karten auf heller Fläche, 24 px Radius.
+  V3  Oura × Starbucks    Oura-Bausteine. Starbucks: feste Farbrollen (Grün = Buttons und H1, Dunkelgrün = tiefe Bänder),
+                          Rhythmus hell → weiß → dunkles Band → hell → dunkler Footer, Pill-Buttons, die beim Drücken
+                          schrumpfen, 12 px Karten mit zartem Schatten, runder schwebender Warenkorb-Button.
+  V4  Mastercard pur      Abfolge wie Oura, sonst Mastercard: schwebende Pill-Navigation, Stadion-Hero (40 px),
+                          runde Bilder mit kleinem Pfeil-Satelliten, dünne Bögen, blasse Riesen-Schrift.
+  V5  Oura pur            eigene Datei: src/styles/oura.css (Standard seit 22.12.)
+*/
+
+/* ═════════════ V1 · Oura × Mastercard (gilt auch ohne JavaScript) ═════════════ */
+:root,
+:root[data-variant='v1'] {
+  --bg: var(--color-weiss);
+  --surface: var(--color-weiss);
+  --text: var(--color-schwarz);
+  --text-muted: var(--color-dunkelgruen);
+  --link: var(--color-gruen);
+  --icon: var(--color-dunkelgruen);
+  --line: color-mix(in srgb, var(--color-schwarz) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-schwarz) 40%, transparent);
+
+  /* Mastercard: Gewicht 500, enge Laufweite (−2 %), Fließtext 450 */
+  --fw-heading: 500;
+  --fw-h3: 500;
+  --fw-body: 450;
+  --ls-display: -0.02em;
+  --ls-h1: -0.02em;
+  --ls-h2: -0.02em;
+  --ls-h3: -0.02em;
+  --lh-tight: 1;
+  --lh-heading: 1.1;
+  --fs-display: calc(clamp(2.75rem, 1rem + min(6.4vw, 9vh), 7.25rem) * var(--heading-scale));
+
+  /* Ein dunkler Button (Mastercard „Ink Pill“), Radius 20 px */
+  --action: var(--color-dunkelgruen);
+  --action-text: var(--color-weiss);
+  --action-hover: var(--color-gruen);
+  --action-2-bg: var(--color-weiss);
+  --action-2-text: var(--color-schwarz);
+  --action-2-border: var(--color-schwarz);
+  --action-2-hover-bg: var(--color-hellblau-1);
+  --btn-radius: 20px;
+  --btn-pad: 0.55em 1.5em;
+  --btn-weight: 500;
+  --btn-ls: -0.02em;
+  --btn-fs: 1rem;
+
+  /* Oura-Flächen: Papier (hier Weiß) → helle Zone → dunkles Band */
+  --hero-bg: var(--color-weiss);
+  --band-soft: var(--color-hellblau-1);
+  --band-feature: var(--color-hellblau-1);
+  --band-dark: var(--color-dunkelgruen);
+  --stage: var(--color-hellblau-1);
+  --footer-bg: var(--color-dunkelgruen);
+
+  /* Oura-Formen: Karten 24 px, Produktbilder 40 px, Fotos randlos */
+  --card-bg: var(--color-weiss);
+  --card-border: 1px solid var(--line);
+  --card-shadow: none;
+  --radius-card: 24px;
+  --radius-media: 0px;
+  --radius-product: 40px;
+  --radius-stage: 40px;
+  --radius-input: 12px;
+
+  /* Mastercard: Label in Großbuchstaben mit kleinem Punkt */
+  --eyebrow-dot: inline-block;
+  --eyebrow-tt: uppercase;
+  --eyebrow-ls: 0.04em;
+  --eyebrow-fs: 0.875rem;
+  --eyebrow-fw: 700;
+
+  --nav-weight: 500;
+  --nav-ls: -0.02em;
+  --header-bg: var(--color-weiss);
+  --tab-active-bg: var(--color-dunkelgruen);
+  --tab-active-text: var(--color-weiss);
+  --pick-active: var(--color-dunkelgruen);
+  --quote-weight: 500;
+}
+
+/* V1-Hero: großer Titel mittig wie Ouras „Subtle. Power.“, Bild randlos darunter */
+:root[data-variant='v1'] .o-hero__text {
+  justify-items: center;
+  text-align: center;
+}
+
+:root[data-variant='v1'] .o-hero__text h1 {
+  --hero-measure: 15ch;
+}
+
+:root[data-variant='v1'] .o-hero__text .lead {
+  max-width: 40rem;
+}
+
+:root[data-variant='v1'] .o-hero .o-actions {
+  justify-content: center;
+}
+
+/* ═════════════ V2 · Oura × Wise ═════════════ */
+:root[data-variant='v2'] {
+  --bg: var(--color-weiss);
+  --surface: var(--color-weiss);
+  --text: var(--color-schwarz);
+  --text-muted: var(--color-dunkelgruen);
+  --link: var(--color-gruen);
+  --line: color-mix(in srgb, var(--color-schwarz) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-schwarz) 45%, transparent);
+
+  /* Wise: Titel ganz schwer (900) und eng gesetzt, Untertitel 600 */
+  --fw-heading: 900;
+  --fw-h3: 600;
+  --fw-body: 400;
+  --ls-display: -0.015em;
+  --ls-h1: -0.015em;
+  --ls-h2: -0.01em;
+  --ls-h3: -0.02em;
+  --lh-tight: 0.88;
+  --lh-heading: 0.95;
+  --fs-display: calc(clamp(3rem, 0.8rem + min(8.4vw, 11.5vh), 8.5rem) * var(--heading-scale));
+  --fs-h2: calc(clamp(2.25rem, 1.2rem + min(3.6vw, 5vh), 4.25rem) * var(--heading-scale));
+
+  /* Ein heller Akzent für alle Haupt-Buttons (bei Wise Limettengrün, hier Hellblau 3) */
+  --action: var(--color-hellblau-3);
+  --action-text: var(--color-dunkelgruen);
+  --action-hover: var(--color-hellblau-2);
+  --action-2-bg: var(--color-hellblau-1);
+  --action-2-text: var(--color-schwarz);
+  --action-2-border: transparent;
+  --action-2-hover-bg: var(--color-hellblau-2);
+  --btn-radius: 24px;
+  --btn-pad: 0.75em 1.5em;
+  --btn-weight: 600;
+  --btn-fs: 1rem;
+  --on-dark-action: var(--color-hellblau-3);
+  --on-dark-action-text: var(--color-dunkelgruen);
+  --on-dark-action-hover: var(--color-hellblau-2);
+
+  --hero-bg: var(--color-hellblau-1);
+  --band-soft: var(--color-hellblau-1);
+  --band-feature: var(--color-dunkelgruen);
+  --band-dark: var(--color-dunkelgruen);
+  --stage: var(--color-hellblau-1);
+  --footer-bg: var(--color-dunkelgruen);
+
+  /* Wise: alles 24 px rund, Karten ohne Rand, Fläche statt Schatten */
+  --card-bg: var(--color-hellblau-1);
+  --card-border: 0;
+  --card-shadow: none;
+  --radius-card: 24px;
+  --radius-media: 24px;
+  --radius-product: 24px;
+  --radius-stage: 24px;
+  --radius-hero: 0px;
+  --radius-input: 12px;
+  --input-border: var(--color-schwarz);
+  --icon-bg: var(--color-weiss);
+
+  /* Label als kleine Pill (Wise-Badge) statt Großbuchstaben */
+  --eyebrow-dot: none;
+  --eyebrow-tt: none;
+  --eyebrow-ls: 0;
+  --eyebrow-fs: 0.875rem;
+  --eyebrow-fw: 600;
+  --eyebrow-bg: var(--color-hellblau-1);
+  --eyebrow-pad: 0.35em 0.85em;
+  --eyebrow-color: var(--color-dunkelgruen);
+
+  --nav-weight: 600;
+  --header-bg: var(--color-weiss);
+  --tab-active-bg: var(--color-hellblau-3);
+  --tab-active-border: var(--color-hellblau-3);
+  --tab-active-text: var(--color-dunkelgruen);
+  --tab-radius: 24px;
+  --pick-active: var(--color-schwarz);
+  --pick-radius: 24px;
+  --quote-weight: 900;
+  --count-bg: var(--color-hellblau-3);
+  --count-text: var(--color-dunkelgruen);
+  --step-bg: var(--color-hellblau-3);
+  --step-text: var(--color-dunkelgruen);
+}
+
+/* Auf hellen Flächen werden Karten und Labels weiß */
+:root[data-variant='v2'] .o-band--soft,
+:root[data-variant='v2'] .o-hero,
+:root[data-variant='v2'] .o-stage {
+  --card-bg: var(--color-weiss);
+  --eyebrow-bg: var(--color-weiss);
+  --action-2-bg: var(--color-weiss);
+}
+
+/* Dunkles Band: Titel in Hellblau 3 (wie Wise-Grün auf Schwarz) */
+:root[data-variant='v2'] .o-band--feature,
+:root[data-variant='v2'] .o-band--dark,
+:root[data-variant='v2'] .site-footer {
+  --h2-color: var(--color-hellblau-3);
+  --eyebrow-bg: rgb(255 255 255 / 0.12);
+  --eyebrow-color: var(--color-hellblau-1);
+}
+
+:root[data-variant='v2'] .o-card--dark {
+  --text: var(--color-hellblau-3);
+  --text-muted: var(--color-hellblau-1);
+}
+
+/* Hero: Titel links, kleines Set-Formular rechts (wie Wise' Währungsrechner), Bild darunter */
+:root[data-variant='v2'] .o-hero__media {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max-width) - 2 * var(--gutter));
+  justify-self: center;
+  margin-bottom: var(--space-2xl);
+  border-radius: 24px;
+}
+
+@media (min-width: 60em) {
+  :root[data-variant='v2'] .o-hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+  }
+}
+
+/* ═════════════ V3 · Oura × Starbucks ═════════════ */
+:root[data-variant='v3'] {
+  --bg: var(--color-weiss);
+  --surface: var(--color-weiss);
+  --text: var(--color-schwarz);
+  --text-muted: var(--color-dunkelgruen);
+  --link: var(--color-gruen);
+  --line: color-mix(in srgb, var(--color-schwarz) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-schwarz) 40%, transparent);
+
+  /* Starbucks: Rangfolge über Gewicht und Farbe, nicht über Größe. H1 600 in Grün, H2 400 in Schwarz */
+  --fw-heading: 600;
+  --fw-h2: 400;
+  --fw-h3: 600;
+  --fw-body: 400;
+  --ls-display: -0.01em;
+  --ls-h1: -0.01em;
+  --ls-h2: -0.01em;
+  --ls-h3: -0.01em;
+  --lh-tight: 1.12;
+  --lh-heading: 1.2;
+  --fs-display: calc(clamp(2.5rem, 1rem + min(4.8vw, 7vh), 5.25rem) * var(--heading-scale));
+  --h1-color: var(--color-gruen);
+  --h2-color: var(--color-schwarz);
+
+  /* Grün = Buttons. Volle Pill, schrumpft beim Drücken (scale 0.95) */
+  --action: var(--color-gruen);
+  --action-text: var(--color-weiss);
+  --action-hover: var(--color-dunkelgruen);
+  --action-2-bg: transparent;
+  --action-2-text: var(--color-gruen);
+  --action-2-border: var(--color-gruen);
+  --action-2-hover-bg: var(--color-hellblau-1);
+  --btn-radius: 50px;
+  --btn-pad: 0.5em 1.15em;
+  --btn-h: 2.75rem;
+  --btn-weight: 600;
+  --btn-fs: 1rem;
+  --btn-press: 0.95;
+  --on-dark-action: var(--color-weiss);
+  --on-dark-action-text: var(--color-gruen);
+
+  /* Farbrhythmus: helle Zone → Weiß → dunkelgrünes Band → helle Zone → dunkelgrüner Footer */
+  --hero-bg: var(--color-hellblau-1);
+  --band-soft: var(--color-hellblau-1);
+  --band-feature: var(--color-dunkelgruen);
+  --band-dark: var(--color-dunkelgruen);
+  --stage: var(--color-hellblau-1);
+  --footer-bg: var(--color-dunkelgruen);
+
+  /* Karten 12 px mit zartem, doppeltem Schatten */
+  --card-bg: var(--color-weiss);
+  --card-border: 0;
+  --card-shadow: 0 0 0.5px rgb(0 0 0 / 0.14), 0 1px 1px rgb(0 0 0 / 0.24);
+  --radius-card: 12px;
+  --radius-media: 12px;
+  --radius-product: 12px;
+  --radius-stage: 12px;
+  --radius-input: 4px;
+
+  /* Label: Großbuchstaben, weit gesperrt, in Grün */
+  --eyebrow-dot: none;
+  --eyebrow-tt: uppercase;
+  --eyebrow-ls: 0.1em;
+  --eyebrow-fs: 0.8125rem;
+  --eyebrow-fw: 600;
+  --eyebrow-color: var(--color-gruen);
+
+  --nav-weight: 600;
+  --header-bg: var(--color-weiss);
+  --header-border: 0;
+  --header-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 2px 2px rgb(0 0 0 / 0.06), 0 0 2px rgb(0 0 0 / 0.07);
+  --tab-active-bg: transparent;
+  --tab-active-border: var(--color-gruen);
+  --tab-active-text: var(--color-gruen);
+  --pick-active: var(--color-gruen);
+  --quote-weight: 400;
+  /* Hellblau 3 nur für kleine „Auszeichnungen“ (bei Starbucks Gold für Rewards) */
+  --badge-bg: var(--color-hellblau-3);
+  --badge-text: var(--color-dunkelgruen);
+  --step-bg: var(--color-gruen);
+  --num-color: var(--color-gruen);
+}
+
+/* Dunkle Bänder: Weiß gefüllter Button mit grüner Schrift + weiß umrandeter Button */
+:root[data-variant='v3'] .o-band--dark,
+:root[data-variant='v3'] .o-band--feature {
+  --eyebrow-color: var(--color-hellblau-2);
+}
+
+:root[data-variant='v3'] .site-nav__link[aria-current] {
+  box-shadow: none;
+}
+
+/* Hero: Text 60 % links, Bild 40 % rechts (Starbucks-Aufteilung) */
+@media (min-width: 56em) {
+  :root[data-variant='v3'] .o-hero {
+    grid-template-areas: 'text media';
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    min-height: clamp(30rem, calc(100svh - var(--header-h) - var(--areanav-h)), 52rem);
+  }
+
+  :root[data-variant='v3'] .o-hero__inner {
+    max-width: none;
+    margin: 0;
+    padding-left: max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+    padding-right: var(--space-2xl);
+    align-content: center;
+  }
+
+  :root[data-variant='v3'] .o-hero__media {
+    height: auto;
+  }
+}
+
+/* KI-Label links, damit der runde Warenkorb-Button es nicht verdeckt */
+:root[data-variant='v3'] .o-hero__media .render__label {
+  right: auto;
+  left: clamp(0.375rem, 3%, 1rem);
+}
+
+/* Dunkelgrüne Bänder sind bei V3 Bühnen für Bild + Text (40/60) */
+@media (min-width: 56em) {
+  :root[data-variant='v3'] .o-band--feature .o-split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  }
+}
+
+/* ═════════════ V4 · Mastercard pur ═════════════ */
+:root[data-variant='v4'] {
+  /* Fläche nie reines Weiß: Hellblau 1 als Grund, Weiß als „angehobene“ Fläche */
+  --bg: var(--color-hellblau-1);
+  --surface: var(--color-weiss);
+  --text: var(--color-schwarz);
+  --text-muted: var(--color-dunkelgruen);
+  --link: var(--color-gruen);
+  --line: color-mix(in srgb, var(--color-schwarz) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-schwarz) 45%, transparent);
+
+  --fw-heading: 500;
+  --fw-h3: 500;
+  --fw-body: 450;
+  --ls-display: -0.02em;
+  --ls-h1: -0.02em;
+  --ls-h2: -0.02em;
+  --ls-h3: -0.02em;
+  --lh-tight: 1;
+  --lh-heading: 1.12;
+  --fs-display: calc(clamp(2.5rem, 1rem + min(5.2vw, 7.5vh), 5.75rem) * var(--heading-scale));
+
+  --action: var(--color-dunkelgruen);
+  --action-text: var(--color-weiss);
+  --action-hover: var(--color-gruen);
+  --action-2-bg: var(--color-weiss);
+  --action-2-text: var(--color-schwarz);
+  --action-2-border: var(--color-schwarz);
+  --action-2-hover-bg: var(--color-hellblau-2);
+  --btn-radius: 20px;
+  --btn-pad: 0.5em 1.5em;
+  --btn-weight: 500;
+  --btn-ls: -0.02em;
+  --btn-fs: 1rem;
+
+  --hero-bg: transparent;
+  --band-soft: var(--color-weiss);
+  --band-feature: var(--color-weiss);
+  --band-dark: var(--color-dunkelgruen);
+  --stage: var(--color-weiss);
+  --footer-bg: var(--color-dunkelgruen);
+
+  /* Mastercard: klein (≤ 6), groß (20–40) oder ganz rund. Nichts dazwischen */
+  --card-bg: var(--color-weiss);
+  --card-border: 0;
+  --card-shadow: none;
+  --radius-card: 40px;
+  --radius-media: 40px;
+  --radius-product: 40px;
+  --radius-stage: 40px;
+  --radius-hero: 40px;
+  --radius-input: 999px;
+  --card-pad: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+
+  --eyebrow-dot: inline-block;
+  --eyebrow-tt: uppercase;
+  --eyebrow-ls: 0.04em;
+  --eyebrow-fs: 0.875rem;
+  --eyebrow-fw: 700;
+
+  --nav-weight: 500;
+  --nav-ls: -0.02em;
+  --header-bg: transparent;
+  --header-border: 0;
+  --tab-active-bg: var(--color-dunkelgruen);
+  --tab-active-text: var(--color-weiss);
+  --pick-active: var(--color-schwarz);
+  --quote-weight: 500;
+  --ghost-color: var(--color-hellblau-2);
+  --orbit-color: var(--color-hellblau-3);
+  --icon-bg: var(--color-hellblau-1);
+}
+
+/* Schwebende Pill-Navigation mit Abstand nach oben */
+:root[data-variant='v4'] .site-header {
+  padding-top: 0.75rem;
+  pointer-events: none;
+}
+
+:root[data-variant='v4'] .site-header > * {
+  pointer-events: auto;
+}
+
+:root[data-variant='v4'] .site-header__main {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max-width) - 2 * var(--gutter));
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--color-weiss);
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.06);
+}
+
+:root[data-variant='v4'] .site-header__main > .container {
+  padding-inline: clamp(1rem, 2vw, 2.5rem);
+}
+
+/* Schmale Bildschirme: Pill etwas breiter und enger gepackt, damit alles in einer Zeile bleibt */
+@media (max-width: 30em) {
+  :root[data-variant='v4'] .site-header__main {
+    width: calc(100% - 1rem);
+  }
+
+  :root[data-variant='v4'] .site-header__main > .container {
+    padding-inline: 0.75rem 0.375rem;
+  }
+
+  :root[data-variant='v4'] .site-header__bar {
+    column-gap: var(--space-2xs);
+  }
+
+  :root[data-variant='v4'] .site-header__actions {
+    gap: 0;
+  }
+}
+
+/* Sehr schmale Bildschirme (alle Varianten): Kopfzeile bleibt einzeilig */
+@media (max-width: 24em) {
+  .site-header__bar {
+    column-gap: var(--space-2xs);
+  }
+
+  .site-header__logo {
+    font-size: 1.0625rem;
+  }
+
+  .site-header__actions {
+    gap: 0;
+  }
+
+  .emergency-link {
+    padding-inline: 0.65em 0.8em;
+  }
+}
+
+:root[data-variant='v4'] .site-header.is-open .site-header__main {
+  border-radius: 28px;
+}
+
+:root[data-variant='v4'] .area-nav {
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0.5rem auto 0;
+  border: 1.5px solid var(--area-edge);
+  border-radius: 999px;
+}
+
+:root[data-variant='v4'] .area-nav__inner {
+  min-height: 2.5rem;
+  padding-inline: 0.75rem 0.4rem;
+}
+
+:root[data-variant='v4'] {
+  --areanav-h: 3.75rem;
+}
+
+/* Seitenkopf als Stadion in der Farbe des Bereichs */
+:root[data-variant='v4'] .page-intro {
+  margin: 1rem var(--gutter) 0;
+  border-radius: 40px;
+  border: 1.5px solid var(--area-edge);
+}
+
+/* Hero: Titel links, Text rechts; Bild als Stadion (40 px) mit Rand */
+@media (min-width: 56em) {
+  :root[data-variant='v4'] .o-hero__text {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-3xl);
+  }
+
+  :root[data-variant='v4'] .o-hero__text > .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  :root[data-variant='v4'] .o-hero__text > h1 {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    align-self: end;
+  }
+
+  :root[data-variant='v4'] .o-hero__text > .lead,
+  :root[data-variant='v4'] .o-hero__text > .o-actions {
+    grid-column: 2;
+  }
+
+  :root[data-variant='v4'] .o-hero__text > .lead {
+    align-self: end;
+  }
+}
+
+:root[data-variant='v4'] .o-hero__media {
+  width: calc(100% - 2 * var(--gutter));
+  justify-self: center;
+  margin-bottom: var(--space-2xl);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.08);
+}
+
+
+/* Helle und dunkle Bänder als abgerundete Flächen mit Rand */
+:root[data-variant='v4'] .o-band--soft,
+:root[data-variant='v4'] .o-band--feature,
+:root[data-variant='v4'] .o-band--dark {
+  margin-inline: var(--gutter);
+  border-radius: 40px;
+}
+
+:root[data-variant='v4'] .o-band--soft + .o-band--soft,
+:root[data-variant='v4'] .o-band--feature + .o-band--soft {
+  margin-top: var(--space-m);
+}
+
+/* Runde Bilder mit Pfeil-Satellit, versetzt angeordnet */
+:root[data-variant='v4'] .o-tile {
+  grid-template-rows: auto auto;
+  justify-items: center;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+:root[data-variant='v4'] .o-tile__visual {
+  position: relative;
+  width: min(100%, 15rem);
+}
+
+:root[data-variant='v4'] .o-tile__media {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid var(--area-edge);
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.08);
+}
+
+:root[data-variant='v4'] .o-tile__go {
+  right: -2%;
+  bottom: 6%;
+  width: 3.5rem;
+  height: 3.5rem;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.1);
+}
+
+:root[data-variant='v4'] .o-tile__body {
+  justify-items: center;
+  max-width: 17rem;
+}
+
+@media (min-width: 72em) {
+  :root[data-variant='v4'] .o-tiles--4 .o-tile:nth-child(2) {
+    margin-top: 5rem;
+  }
+
+  :root[data-variant='v4'] .o-tiles--4 .o-tile:nth-child(3) {
+    margin-top: 1.5rem;
+  }
+
+  :root[data-variant='v4'] .o-tiles--4 .o-tile:nth-child(4) {
+    margin-top: 6.5rem;
+  }
+}
+
+:root[data-variant='v4'] .o-tiles > .o-tile {
+  z-index: 1;
+}
+
+@media (max-width: 71.99em) {
+  :root[data-variant='v4'] .o-orbit {
+    display: none;
+  }
+}
+
+/* Alltagsbilder als Kreise */
+:root[data-variant='v4'] .o-tabpanel__media {
+  width: min(100%, 30rem);
+  justify-self: center;
+  border-radius: 50%;
+  box-shadow: 0 24px 48px rgb(0 0 0 / 0.08);
+}
+
+:root[data-variant='v4'] .o-tabpanel__media .img-ph,
+:root[data-variant='v4'] .o-tabpanel__media .render__img {
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* KI-Label und Platzhalter-Hinweis mittig, damit der Kreis sie nicht abschneidet */
+:root[data-variant='v4'] .o-tile__media .render__label,
+:root[data-variant='v4'] .o-tabpanel__media .img-ph__ai {
+  right: 50%;
+  bottom: 8%;
+  translate: 50% 0;
+}
+
+:root[data-variant='v4'] .o-tabpanel__media .img-ph__chip {
+  top: 8%;
+  bottom: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+
+:root[data-variant='v4'] .o-split__media {
+  --render-radius: 40px;
+  --ph-radius: 40px;
+}
+
+/* Karten ohne Rand, weiß auf Hellblau; auf weißen Bändern Hellblau */
+:root[data-variant='v4'] .o-band--soft,
+:root[data-variant='v4'] .o-band--feature,
+:root[data-variant='v4'] .o-stage {
+  --card-bg: var(--color-hellblau-1);
+  --icon-bg: var(--color-weiss);
+}
+
+/* Riesen-Schrift liegt hinter den runden Bildern, nicht hinter Text */
+:root[data-variant='v4'] .o-section:has(> .o-ghost) > .container {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-variant='v4'] .o-section > .o-ghost {
+  /* Wasserzeichen hinter der Überschrift, nicht hinter den Kreisen */
+  top: clamp(2rem, 4vw, 4rem);
+  --ghost-color: var(--color-hellblau-1);
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* Footer: großer Satz, vier Spalten, Pill-Elemente */
+:root[data-variant='v4'] .site-footer__emergency {
+  border-radius: 20px;
+}
+
+/* Footer-Satz nur bei den Mastercard-Varianten */
+:root[data-variant='v2'] .site-footer__claim,
+:root[data-variant='v3'] .site-footer__claim {
+  display: none;
+}
