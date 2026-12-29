@@ -1,0 +1,63 @@
+---
+// Ausstellungsmodus „Unsichtbare Hand“: Die Website führt sich selbst vor, wenn 1:30 Minuten niemand etwas tut
+// (oder sofort mit der Leertaste). Eingebunden in BaseLayout.astro, also auf jeder Seite.
+// Die App hat dafür die eigene Seite src/pages/notfallset-app.astro. Erklärung: README.md, Abschnitt 9.
+import '../ausstellung/buehne.css';
+import { stripBase, url } from '../lib/url';
+
+interface Props {
+  art: 'website' | 'app';
+}
+
+const { art } = Astro.props;
+const seite = stripBase(Astro.url.pathname).split('/').filter(Boolean)[0]?.replace('.html', '') || 'start';
+const src = art === 'website' ? url('/') : url('/ausstellung/notfallset-app.html');
+---
+
+<div id="vorfuehrung" popover="manual" aria-hidden="true" data-art={art} data-src={src} data-seite={seite}>
+  <div class="vf-streifen"><i></i><span></span></div>
+  <div class="vf-hand">
+    <svg width="38" height="46" viewBox="0 0 30 36"
+      ><path
+        d="M3 2v26l7-6 5 11 5-2-5-11h9z"
+        fill="#111"
+        stroke="#fff"
+        stroke-width="2.2"
+        stroke-linejoin="round"></path></svg
+    >
+  </div>
+</div>
+{
+  art === 'website' && (
+    <script is:inline>
+      // Lief die Vorführung auf der vorigen Seite schon, stehen Hand und Streifen sofort wieder da (kein Aufblitzen)
+      (() => {
+        const v = document.getElementById('vorfuehrung');
+        window.AGENT = { web: 1, direkt: 1, page: v.dataset.seite };
+        try {
+          const s = JSON.parse(sessionStorage.getItem('vorfuehrung') || 'null');
+          if (!s || Date.now() - s.laeuft > 15000) return;
+          const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
+          v.classList.add('offen', 'an', maus ? 'maus' : 'finger');
+          v.querySelector('.vf-streifen').classList.add('da');
+          v.querySelector('span').textContent = (maus ? 'Maus bewegen' : 'Tippen') + ' und selbst ausprobieren';
+          v.querySelector('.vf-hand').style.cssText = `opacity:1;transform:translate(${s.p.x}px,${s.p.y}px)`;
+          v.showPopover();
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      import '../ausstellung/helfer.js';
+      import { buehne, PAUSE } from '../ausstellung/regie.js';
+
+      // Zum Testen: ?pause=10 an eine Adresse hängen, gilt bis der Tab geschlossen wird
+      let pause = PAUSE;
+      try {
+        const wunsch = new URLSearchParams(location.search).get('pause');
+        if (wunsch) sessionStorage.setItem('vorfuehrung-pause', wunsch);
+        pause = Number(sessionStorage.getItem('vorfuehrung-pause')) || PAUSE;
+      } catch {}
+      buehne({ art: 'website', src: document.getElementById('vorfuehrung')!.dataset.src, pause });
+    </script>
+  )
+}

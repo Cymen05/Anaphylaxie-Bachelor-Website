@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DevTool from '../components/DevTool.astro';
 import CartDrawer from '../components/CartDrawer.astro';
+import Ausstellung from '../components/Ausstellung.astro';
 import {
   DEV_TOOL,
   PRODUCT_NAME,
@@ -32,7 +33,7 @@ interface Props {
 
 const { title, description = SITE_DESCRIPTION } = Astro.props;
 const area: AreaId = Astro.props.area ?? areaForPath(stripBase(Astro.url.pathname));
-const fullTitle = title ? `${title} · ${PRODUCT_NAME}` : `${PRODUCT_NAME} · Notfallset für Menschen mit Anaphylaxierisiko`;
+const fullTitle = title ? `${title} | ${PRODUCT_NAME}` : `${PRODUCT_NAME} | Notfallset für Menschen mit Anaphylaxierisiko`;
 const variantIds = VARIANTS.map((v) => v.id);
 ---
 
@@ -80,6 +81,7 @@ const variantIds = VARIANTS.map((v) => v.id);
     <Footer />
     {SHOP.enabled && <CartDrawer />}
     {DEV_TOOL && <DevTool />}
+    <Ausstellung art="website" />
     <script is:inline>
       // Header bekommt beim Scrollen eine feine Linie (V5: ohne Linie, solange die Seite oben steht).
       (() => {

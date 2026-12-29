@@ -177,6 +177,7 @@ Coding Website/
 ├─ .github/workflows/deploy.yml   Veröffentlichung auf GitHub Pages
 ├─ public/                        Dateien, die unverändert online gehen (Favicon, KI-Label)
 ├─ src/
+│  ├─ ausstellung/                Ausstellungsmodus (siehe Abschnitt 9)
 │  ├─ assets/                     Bilder: renders, zubehoer, fotos, app (werden beim Bauen optimiert)
 │  ├─ components/                 Bausteine: Header, Footer, Icons, Bilder, Tabellen …
 │  ├─ config/site.ts              Zentrale Angaben (Name, Navigation, E-Mail)
@@ -215,7 +216,7 @@ Coding Website/
 
 Der Shop ist ein Klickdummy. Er sieht aus wie ein echter Shop, bestellt aber nichts:
 
-- **Shop** (`/shop/`): Set zusammenstellen (Mittelteil, Deckel, Farbe, Befestigung), Zubehör und Ersatzteile, Trainer. Alle Preise sind Beispielwerte in eckigen Klammern.
+- **Shop** (`/shop/`): Set zusammenstellen (Mittelteil, Tabletten oder Tropfen, Farbe, Befestigung), Zubehör und Ersatzteile, Trainer. Alle Preise sind Beispielwerte in eckigen Klammern.
 - **Warenkorb:** Knöpfe „In den Warenkorb“ legen Artikel in einen Warenkorb, der nur im Browser gespeichert wird. Er öffnet sich über das Taschen-Symbol im Header.
 - **Kasse** (`/kasse/`): vier Schritte (Gast oder Kundenkonto, Adresse, Versand, Zahlungsart). Es gibt keine Felder für Karten- oder Kontodaten und keine Passwörter. Nach „Bestellen“ leert sich der Warenkorb und eine Beispiel-Bestellnummer erscheint. Eingaben werden nicht gespeichert oder gesendet.
 
@@ -226,3 +227,27 @@ Ausschalten: in `src/config/site.ts` bei `SHOP` `enabled: false` setzen. Für ec
 ## 8. Kontaktformular
 
 Das Formular verschickt nichts selbst. Es öffnet das E-Mail-Programm der Besucherin oder des Besuchers mit einer fertigen Nachricht an die Adresse aus `src/config/site.ts`. Für echtes Absenden ohne Mailprogramm bräuchte es einen externen Formular-Dienst. Auch das ist eine eigene Entscheidung, auch wegen Datenschutz.
+
+## 9. Ausstellungsmodus
+
+Die Website führt sich selbst vor: Nach einer Pause geht eine Hand durch die Menüs, bis jemand übernimmt. Das läuft direkt auf jeder normalen Seite. Eingebunden ist es in `src/layouts/BaseLayout.astro` mit `<Ausstellung art="website" />`. Zum Ausschalten diese Zeile entfernen.
+
+Die App zum Ausprobieren liegt unter `/notfallset-app/` und führt sich genauso vor. Diese Seite ist nicht verlinkt.
+
+**Bedienung:**
+
+- Start nach 1:30 Minuten ohne Eingabe oder sofort mit der **Leertaste**.
+- Stopp mit Mausbewegung, Tippen, Scrollen oder einer Taste. Danach geht es genau dort weiter, wo die letzte Person aufgehört hat.
+- In Textfeldern schreibt die Leertaste ganz normal. Wer mit der Tabulatortaste auf einem Knopf steht, löst mit ihr den Knopf aus.
+- Zum Testen kürzer warten: `?pause=10` an die Adresse hängen (Sekunden). Das gilt, bis der Tab geschlossen wird.
+- Für die Ausstellung den Browser in den Vollbildmodus schalten (F11) und den Ruhezustand des Geräts ausschalten.
+- Am Ende einer Runde wird der Warenkorb geleert. Beim Start leert die Hand Textfelder, damit niemand sieht, was andere geschrieben haben.
+
+**Dateien in `src/ausstellung/`:**
+
+- `route.js`: wohin die Hand geht, alle Schilder und Texte. Für kleine Änderungen reicht diese Datei.
+- `regie.js`: Hand, Tempo, Start und Stopp. Die Wartezeit steht oben bei `PAUSE`.
+- `helfer.js`: misst auf der Seite, wo Inhalte und Header liegen, und löst die Klicks aus.
+- `buehne.css`: Aussehen von Hand, Streifen und Schildern.
+
+Die App liegt als Kopie in `public/ausstellung/notfallset-app.html`. Wenn sich die App ändert, muss diese Kopie ersetzt werden. Die Route sucht Knöpfe und Menüpunkte auf den Seiten. Fehlt einer, lässt sie ihn aus und geht weiter. Der Ordner `src/pages/ausstellung/` leitet nur alte Adressen um und kann gelöscht werden.

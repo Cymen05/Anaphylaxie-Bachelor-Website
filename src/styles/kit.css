@@ -125,7 +125,7 @@
   min-width: 0;
   margin-right: auto;
   color: var(--logo-color, var(--text));
-  font-size: 1.1875rem;
+  font-size: var(--fs-h4);
   font-weight: var(--logo-weight, var(--fw-semibold));
   letter-spacing: var(--logo-ls, 0);
   text-decoration: none;
@@ -301,7 +301,7 @@ html:not(.js) .menu-toggle {
   .js .site-nav__link {
     display: flex;
     padding: var(--space-s) var(--space-m);
-    font-size: 1.25rem;
+    font-size: var(--fs-h4);
   }
 }
 
@@ -311,7 +311,7 @@ html:not(.js) .menu-toggle {
   }
 
   .site-header__logo {
-    font-size: 1.0625rem;
+    font-size: var(--fs-h4);
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -500,7 +500,7 @@ html:not(.js) .menu-toggle {
 }
 
 .site-footer__logo {
-  font-size: 1.375rem;
+  font-size: var(--fs-h3);
   font-weight: var(--fw-semibold);
 }
 
@@ -1271,7 +1271,7 @@ html:not(.js) .o-tabpanel + .o-tabpanel {
   border-radius: 50%;
   background: var(--step-bg, var(--color-dunkelgruen));
   color: var(--step-text, var(--color-weiss));
-  font-size: 1.25rem;
+  font-size: var(--fs-h4);
   font-weight: var(--fw-bold);
 }
 

@@ -86,7 +86,7 @@ const topics = ['Feedback', 'Presse', 'Produkt live erleben', 'Apotheke', 'Sonst
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const data = new FormData(form);
-      const subject = `${data.get('Anliegen')} – Nachricht über die Website`;
+      const subject = `Nachricht über die Website: ${data.get('Anliegen')}`;
       const body = [
         `Name: ${data.get('Name')}`,
         `E-Mail: ${data.get('E-Mail')}`,

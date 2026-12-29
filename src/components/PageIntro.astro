@@ -1,15 +1,11 @@
 ---
-// Kopf einer Unterseite: Label des Bereichs, Titel, kurzer Einleitungstext.
+// Kopf einer Unterseite: Titel, kurzer Einleitungstext.
 // Die Fläche hat die Farbe des Bereichs (src/styles/kit.css, 5. Seitenkopf).
-import { areaById, areaForPath } from '../config/site';
-import { stripBase } from '../lib/url';
 import PageToc from './PageToc.astro';
 
 interface Props {
   title: string;
   lead?: string;
-  /** Kleines Label über dem Titel. Leer = Name des Bereichs. */
-  eyebrow?: string;
   /** Abschnitte der Seite: erscheinen in V5 rechts als „Auf dieser Seite“. */
   sections?: { id: string; label: string }[];
   /** Blasse Riesen-Schrift im Hintergrund (nur Variante V4). */
@@ -18,15 +14,13 @@ interface Props {
   tone?: 'default' | 'emergency';
 }
 
-const { title, lead, eyebrow, ghost, sections } = Astro.props;
-const area = areaById(areaForPath(stripBase(Astro.url.pathname)));
+const { title, lead, ghost, sections } = Astro.props;
 ---
 
 <section class="page-intro">
   {ghost && <p class="o-ghost only-v4" aria-hidden="true">{ghost}</p>}
   <div class="container page-intro__inner">
     <div class="page-intro__main">
-      <p class="eyebrow">{eyebrow ?? area.label}</p>
       <h1>{title}</h1>
       {lead && <p class="lead page-intro__lead">{lead}</p>}
       <slot />

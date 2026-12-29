@@ -1,0 +1,32 @@
+---
+// Die Notfallset App zum Ausprobieren (für das Handy in der Ausstellung). Nach 1:30 Minuten führt sie sich selbst vor.
+import '@fontsource-variable/urbanist';
+import Ausstellung from '../components/Ausstellung.astro';
+import { PRODUCT_NAME } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#004227" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>{`Notfallset App | ${PRODUCT_NAME}`}</title>
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body class="vf-buehne">
+    <iframe id="rahmen" title="Notfallset App"></iframe>
+    <Ausstellung art="app" />
+    <script>
+      import helfer from '../ausstellung/helfer.js?raw';
+      import { buehne, PAUSE } from '../ausstellung/regie.js';
+
+      const pause = Number(new URLSearchParams(location.search).get('pause')) || PAUSE;
+      buehne({ art: 'app', src: document.getElementById('vorfuehrung')!.dataset.src, helfer, pause });
+    </script>
+  </body>
+</html>

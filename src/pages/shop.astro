@@ -39,10 +39,10 @@ const pickers = [
   },
   {
     name: 'deckel',
-    legend: 'Deckel',
+    legend: 'Dazu',
     options: [
-      { value: 'tabletten', label: 'Tablettendeckel', icon: 'pill' },
-      { value: 'fluessig', label: 'Flüssigkeitsdeckel', icon: 'drop' },
+      { value: 'tabletten', label: 'Tabletten', icon: 'pill' },
+      { value: 'fluessig', label: 'Tropfen', icon: 'drop' },
     ],
   },
   {
@@ -64,21 +64,21 @@ const pickers = [
 ] as const;
 
 const looks = [
-  { id: 'hell-karabiner', src: setHellKarabiner, alt: `${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe und Karabiner.`, position: '50% 45%' },
-  { id: 'hell-schlaufe', src: setHellSchlaufe, alt: `${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe und Stoffschlaufe.`, position: '50% 45%' },
+  { id: 'hell-karabiner', src: setHellKarabiner, alt: `${PRODUCT_NAME} in Hellgrau mit salbeigrüner Kappe und Karabiner.`, position: '50% 45%' },
+  { id: 'hell-schlaufe', src: setHellSchlaufe, alt: `${PRODUCT_NAME} in Hellgrau mit salbeigrüner Kappe und Stoffschlaufe.`, position: '50% 45%' },
   { id: 'dunkel-karabiner', src: setDunkel, alt: `${PRODUCT_NAME} in Anthrazit mit Karabiner.`, position: '50% 40%' },
 ];
 
-// Bilder: Karabiner und Schlaufe sind Ausschnitte aus den KI-Renderings, die Deckel sind Rhino-Renderings.
+// Bilder: Karabiner und Schlaufe sind Ausschnitte aus den KI-Renderings, die Einsätze sind Rhino-Renderings.
 const accessories = [
   { id: 'karabiner', title: 'Karabiner', text: 'Zum Wechseln oder als Ersatz.', img: zubKarabiner, alt: 'Ausschnitt: Karabiner an der Stoffschlaufe des dunklen Sets.', price: 12, ai: true },
   { id: 'schlaufe', title: 'Stoffschlaufe', text: 'Für alle, die das Set ohne Karabiner tragen.', img: zubSchlaufe, alt: 'Ausschnitt: breite Stoffschlaufe am hellen Set.', price: 9, ai: true },
-  { id: 'deckel-tabletten', title: 'Tablettendeckel', text: 'Für Tabletten im Blister.', img: zubDeckelTabletten, alt: 'Salbeigrüner Tablettendeckel mit Rautenmuster, von schräg oben. Innen sieht man das Fach.', price: 14, ai: false },
-  { id: 'deckel-fluessig', title: 'Flüssigkeitsdeckel', text: 'Für Tropfen. Der Deckel wird zur Flasche.', img: zubDeckelFluessig, alt: 'Salbeigrüner Flüssigkeitsdeckel mit Rautenmuster, innen ein braunes Fläschchen mit Gewinde.', price: 16, ai: false },
+  { id: 'deckel-tabletten', title: 'Einsatz für Tabletten', text: 'Für Tabletten im Blister.', img: zubDeckelTabletten, alt: 'Salbeigrüner Einsatz für Tabletten mit Rautenmuster, von schräg oben. Innen sieht man das Fach.', price: 14, ai: false },
+  { id: 'deckel-fluessig', title: 'Einsatz für Tropfen', text: 'Der Einsatz ist zugleich die Flasche.', img: zubDeckelFluessig, alt: 'Salbeigrüner Einsatz für Tropfen mit Rautenmuster, innen ein braunes Fläschchen mit Gewinde.', price: 16, ai: false },
 ];
 ---
 
-<BaseLayout title="Shop" description={`${PRODUCT_NAME} zusammenstellen: Mittelteil, Deckel, Farbe und Befestigung. Dazu Zubehör und Trainer.`}>
+<BaseLayout title="Shop" description={`${PRODUCT_NAME} zusammenstellen: Inhalt, Farbe und Befestigung. Dazu Zubehör und Trainer.`}>
   <!-- Set zusammenstellen -->
   <section class="o-section shop-top" aria-labelledby="shop-titel">
     <div class="container shop-hero">
@@ -106,7 +106,6 @@ const accessories = [
       </div>
 
       <form class="shop-config" data-config>
-        <p class="eyebrow">Notfallset</p>
         <h1 id="shop-titel">{PRODUCT_NAME}</h1>
         <p class="shop-config__price">
           <span class="o-price">{money(SET_PRICE)}</span>
@@ -138,7 +137,7 @@ const accessories = [
               )}
               {picker.name === 'farbe' && (
                 <p class="o-picker__hint">
-                  <Entwurf>Zum Start in Anthrazit und in Hellgrau mit salbeigrüner Drehkappe. Eine dritte Farbe folgt.</Entwurf>
+                  <Entwurf>Zum Start in Anthrazit und in Hellgrau mit salbeigrüner Kappe. Eine dritte Farbe folgt.</Entwurf>
                 </p>
               )}
             </fieldset>
@@ -165,7 +164,7 @@ const accessories = [
             data-config-add
             data-id="set-autoinjektor-tabletten-hell-karabiner"
             data-name={`${PRODUCT_NAME} Notfallset`}
-            data-desc="Adrenalin-Autoinjektor · Tablettendeckel · Hell · Karabiner"
+            data-desc="Adrenalin-Autoinjektor, Tabletten, Hell, Karabiner"
             data-price={String(SET_PRICE)}
           >
             <Icon name="bag" />
@@ -186,21 +185,20 @@ const accessories = [
   <section class="o-section o-band--soft" aria-labelledby="ausstattung-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Ausstattung</p>
         <h2 id="ausstattung-titel">Was in dein Set kommt</h2>
         <p class="lead">Die Form bleibt gleich. Der Inhalt richtet sich nach deinem Notfallplan.</p>
       </div>
       <ul class="configs configs-row">
         <li>
-          <div class="cutout"><Image class="configs__img" src={ausstattungAdrenalin} alt="Das Set leicht geöffnet: Drehkappe abgezogen, der Autoinjektor ragt oben heraus." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" /></div>
+          <div class="cutout"><Image class="configs__img" src={ausstattungAdrenalin} alt="Das Set geöffnet: Die Kappe ist abgezogen, der Autoinjektor ragt oben heraus." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" /></div>
           <h3 class="img-caption">Nur Adrenalin</h3>
         </li>
         <li>
-          <div class="cutout"><Image class="configs__img" src={ausstattungTabletten} alt="Das Set mit abgezogenem Tablettendeckel." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" /></div>
+          <div class="cutout"><Image class="configs__img" src={ausstattungTabletten} alt="Das Set, darunter der abgenommene Einsatz für Tabletten." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" /></div>
           <h3 class="img-caption">Adrenalin und Tabletten</h3>
         </li>
         <li>
-          <div class="cutout"><Image class="configs__img" src={ausstattungTropfen} alt="Das Set, davor Tablettendeckel und Flüssigkeitsdeckel nebeneinander." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" /></div>
+          <div class="cutout"><Image class="configs__img" src={ausstattungTropfen} alt="Das Set, darunter die Einsätze für Tabletten und Tropfen nebeneinander." widths={[300, 600]} sizes="(min-width: 48em) 30vw, 90vw" /></div>
           <h3 class="img-caption">Adrenalin, Tabletten und Tropfen</h3>
         </li>
       </ul>
@@ -211,9 +209,8 @@ const accessories = [
   <section class="o-section" id="zubehoer" aria-labelledby="zubehoer-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Zubehör</p>
         <h2 id="zubehoer-titel">Zubehör und Ersatzteile</h2>
-        <p class="lead">Teile tauschen statt neu kaufen.</p>
+        <p class="lead">Einzelne Teile kannst du nachkaufen.</p>
       </div>
       <ul class="o-cards o-cards--4 products">
         {
@@ -269,7 +266,7 @@ const accessories = [
         }
       </ul>
       <p class="products__more muted">
-        Ersatzdichtungen: <Entwurf>Ein Satz für Kappe und Drehkappe kommt bald in den Shop.</Entwurf>
+        Ersatzdichtungen: <Entwurf>Ein Satz für Deckel und Kappe kommt bald in den Shop.</Entwurf>
       </p>
     </div>
   </section>
@@ -280,7 +277,7 @@ const accessories = [
       <div class="o-split__media">
         <Render
           src={trainerBild}
-          alt="Der Trainer: gleiche Form wie das Set, Gehäuse hellblau mit der Aufschrift „Trainer“, Drehkappe dunkelgrün."
+          alt="Der Trainer: gleiche Form wie das Set, Gehäuse hellblau mit der Aufschrift „Trainer“, Kappe dunkelgrün."
           widths={[480, 800, 1200]}
           sizes="(min-width: 56em) 50vw, 100vw"
           ratio="1 / 1"
@@ -288,8 +285,7 @@ const accessories = [
         />
       </div>
       <div class="o-split__text">
-        <p class="eyebrow">Trainer</p>
-        <h2 id="trainer-titel">Üben, bevor es ernst wird.</h2>
+        <h2 id="trainer-titel">Trainer zum Üben</h2>
         <p class="lead">
           Mit dem Trainer übst du Öffnen und Anwenden. Ohne Nadel und ohne Wirkstoff. Auch für Familie, Freunde und
           Kollegen.
@@ -297,7 +293,7 @@ const accessories = [
         <p class="o-price">{money(TRAINER_PRICE)}</p>
         <div class="o-actions">
           <button
-            class="btn btn--primary"
+            class="btn btn--secondary"
             type="button"
             data-add-to-cart
             data-id="trainer"
@@ -342,7 +338,7 @@ const accessories = [
       const names = ['mittelteil', 'deckel', 'farbe', 'befestigung'];
 
       add.dataset.id = `set-${names.map(value).join('-')}`;
-      add.dataset.desc = names.map(label).join(' · ');
+      add.dataset.desc = names.map(label).join(', ');
 
       // Für „dunkel mit Schlaufe“ gibt es noch kein Rendering
       const wanted = `${value('farbe')}-${value('befestigung')}`;

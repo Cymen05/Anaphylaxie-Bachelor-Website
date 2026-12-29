@@ -196,13 +196,13 @@
 
 /* ═════════════ 3. Header und Bereichsleiste ═════════════ */
 :root[data-variant='v5'] .site-header__logo {
-  font-size: 1.1875rem;
+  font-size: var(--fs-h4);
 }
 
 :root[data-variant='v5'] .site-nav__link {
   padding: 0.5em 0.75em;
   color: var(--color-dunkelgruen);
-  font-size: 1rem;
+  font-size: var(--fs-s);
 }
 
 :root[data-variant='v5'] .site-nav__link::before {
@@ -217,7 +217,7 @@
 
   :root[data-variant='v5'] .site-nav__link {
     padding: 0.625rem 0;
-    font-size: 1.25rem;
+    font-size: var(--fs-h4);
   }
 }
 
@@ -1091,7 +1091,7 @@
 :root[data-variant='v5'] .o-picker__option span {
   border: 1px solid var(--line-strong);
   background: var(--color-weiss);
-  font-size: 1rem;
+  font-size: var(--fs-s);
   font-weight: 500;
 }
 
@@ -1212,7 +1212,7 @@
 
 :root[data-variant='v5'] .site-footer__title {
   color: var(--color-weiss);
-  font-size: 1rem;
+  font-size: var(--fs-s);
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.3;

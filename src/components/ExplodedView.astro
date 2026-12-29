@@ -40,7 +40,7 @@ const layer = { x: -31.25, y: 8.5, width: 400, height: 600 };
         xmlns="http://www.w3.org/2000/svg"
       >
         <title id={titleId}>
-          {`Explosionsansicht von ${PRODUCT_NAME}: oben die Kappe, daneben das Mittelteil mit dem Autoinjektor, in der Mitte das Gehäuse mit Display, unten die Drehkappe.`}
+          {`Explosionsansicht von ${PRODUCT_NAME}: oben der Deckel, daneben das Mittelteil mit dem Autoinjektor, in der Mitte das Gehäuse mit Display, unten die Kappe.`}
         </title>
 
         <!-- 2 Mittelteil: liegt hinter dem Gehäuse und gleitet zur Seite heraus -->
@@ -53,7 +53,7 @@ const layer = { x: -31.25, y: 8.5, width: 400, height: 600 };
           </g>
         </g>
 
-        <!-- 1 Obere Kappe -->
+        <!-- 1 Deckel -->
         <g class="xv__part" data-part="1" style="--dx: 0; --dy: -56">
           <image class="xv__img" href={img1.src} {...layer} />
           <g class="xv__callout">
@@ -63,7 +63,7 @@ const layer = { x: -31.25, y: 8.5, width: 400, height: 600 };
           </g>
         </g>
 
-        <!-- 4 Drehkappe -->
+        <!-- 4 Kappe -->
         <g class="xv__part" data-part="4" style="--dx: 0; --dy: 56">
           <image class="xv__img" href={img4.src} {...layer} />
           <path class="xv__twist" d="M114 508q55 26 110 0" />

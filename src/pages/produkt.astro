@@ -31,37 +31,26 @@ const sections = [
 ];
 
 const parts = [
-  { title: 'Obere Kappe mit Schlaufe', text: 'Hier sitzt der Karabiner oder die Stoffschlaufe.' },
-  { title: 'Mittelteil', text: 'Hält den Adrenalin-Autoinjektor oder das Nasenspray.' },
+  { title: 'Deckel mit Schlaufe', text: 'Hier sitzt der Karabiner oder die Stoffschlaufe. Der Bajonettverschluss schützt zusätzlich vor versehentlichem Auslösen.' },
+  { title: 'Mittelteil', text: 'Hält den Adrenalin-Autoinjektor oder das Nasenspray. Der Autoinjektor bleibt beim Anwenden fest im Set.' },
   { title: 'Gehäuse mit E-Ink-Display', text: 'Zeigt Inhalt, Ablaufdatum und wie sich das Set öffnet.' },
-  { title: 'Drehkappe', text: 'Öffnet das Set durch Drehen.' },
+  { title: 'Kappe', text: 'Entsperrt den Autoinjektor mit einer Drehung um 90 Grad, egal in welche Richtung.' },
 ];
 
 const functions = [
   {
-    icon: 'twist',
-    title: 'Öffnen mit einer Drehung',
-    text: 'Eine Drehbewegung entriegelt das Set. Das schützt vor versehentlichem Auslösen.',
-  },
-  {
     icon: 'lock',
     title: 'Verriegelt oder entriegelt',
     text: 'Ein Symbol am Gehäuse zeigt, ob das Set verriegelt ist.',
-  },
-  {
-    icon: 'display',
-    title: 'Lesbar ohne Handy',
-    text: 'Das E-Ink-Display zeigt Inhalt und Ablaufdatum. Helfende lesen es direkt am Set ab.',
+    link: 'Alle Symbole',
+    href: '/anwendung/#icons',
   },
   {
     icon: 'nfc',
     title: 'Aktualisieren per NFC',
     text: 'Neues Medikament, neues Ablaufdatum: Die App überträgt die Daten per NFC aufs Display.',
-  },
-  {
-    icon: 'pharmacy',
-    title: 'Wechsel in der Apotheke',
-    text: 'Medikamente wechselt nur die Apotheke. Sie öffnet das Set von Hand, ohne Werkzeug, und befüllt es neu.',
+    link: 'Mehr zur App',
+    href: '/app/',
   },
 ] as const;
 
@@ -82,8 +71,8 @@ const techData = [
     value: '1 Adrenalin-Autoinjektor oder 1 Adrenalin-Nasenspray, [bis zu 4 Tabletten im Blister], [bis zu 10 ml Tropfen]',
   },
   { label: 'Befestigung', value: 'Karabiner oder Stoffschlaufe' },
-  { label: 'Farben', value: '[3 Farbvarianten]' },
-  { label: 'Zulassung', value: '[Medizinprodukt der Klasse I, CE-gekennzeichnet]' },
+  { label: 'Farben', value: 'Hell und Dunkel' },
+  { label: 'Zulassung', value: '[noch offen]' },
 ];
 ---
 
@@ -95,11 +84,9 @@ const techData = [
   <section class="o-hero o-hero--page" aria-labelledby="produkt-titel">
     <div class="container o-hero__inner">
       <div class="o-hero__text">
-        <p class="eyebrow">Das Produkt</p>
-        <h1 id="produkt-titel" class="o-display">Ein Set für alles, was im Notfall zählt.</h1>
+        <h1 id="produkt-titel" class="o-display">Aufbau und Technik</h1>
         <p class="lead">
-          Adrenalin, Tabletten und Tropfen in einer isolierten Hülle. Mit einem Display, das zeigt, was drin ist. Hier
-          erfährst du, wie {PRODUCT_NAME} aufgebaut ist.
+          Adrenalin, Tabletten und Tropfen stecken in einer isolierten Hülle. Das Display zeigt, was drin ist.
         </p>
         <div class="o-actions">
           <a class="btn btn--primary" href={url('/shop/')}>
@@ -114,7 +101,7 @@ const techData = [
     <div class="o-hero__media">
       <Render
         src={setLiegend}
-        alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe, liegend auf hellem Grund.`}
+        alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Kappe, liegend auf hellem Grund.`}
         widths={[640, 960, 1280, 1920]}
         aiGenerated={false}
         sizes="100vw"
@@ -131,9 +118,8 @@ const techData = [
   <section class="o-section" id="funktionsweise" aria-labelledby="funktionsweise-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Funktionsweise</p>
         <h2 id="funktionsweise-titel">So funktioniert es</h2>
-        <p class="lead">Vier Teile, eine Drehung. Im Notfall ist alles mit einem Griff zur Hand.</p>
+        <p class="lead">Das Set besteht aus vier Teilen.</p>
       </div>
 
       <ExplodedView parts={parts} />
@@ -147,13 +133,17 @@ const techData = [
               </span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
+              <a class="text-link o-card__link" href={url(item.href)}>
+                {item.link}
+                <Icon name="arrow-right" />
+              </a>
             </li>
           ))
         }
         <li class="o-card functions__more">
-          <span class="o-card__icon" aria-hidden="true"><Icon name="clean" size={24} /></span>
-          <h3>Wechsel und Pflege</h3>
-          <p>Wie die Apotheke das Set befüllt und wie du es sauber hältst.</p>
+          <span class="o-card__icon" aria-hidden="true"><Icon name="pharmacy" size={24} /></span>
+          <h3>Wechsel in der Apotheke</h3>
+          <p>Medikamente wechselt nur die Apotheke. Sie öffnet das Set von Hand, ohne Werkzeug.</p>
           <a class="text-link o-card__link" href={url('/medikamente/#wechsel')}>
             So läuft der Wechsel ab
             <Icon name="arrow-right" />
@@ -162,7 +152,7 @@ const techData = [
       </ul>
 
       <!-- Display: Rendering und Anzeige im Detail -->
-      <div class="o-split display-block">
+      <div class="o-split display-block" id="display">
         <div class="display-block__media">
           <Render
             src={detailDisplay}
@@ -183,11 +173,10 @@ const techData = [
           </figure>
         </div>
         <div class="o-split__text">
-          <p class="eyebrow">Display</p>
-          <h3 class="display-block__title">Alles auf einen Blick, auch ohne Handy.</h3>
+          <h3 class="display-block__title">Das Display</h3>
           <p>
-            Das Display zeigt jedes Medikament mit Ablaufdatum und einem Pfeil, wo es im Set sitzt. In der Mitte stehen
-            Name, Allergie und Notfallkontakt.
+            Zu jedem Medikament stehen hier das Ablaufdatum und ein Pfeil, wo es im Set sitzt. In der Mitte stehen
+            Name, Allergie und Notfallkontakt. Helfende lesen alles ohne Handy ab.
           </p>
           <p><Entwurf>E-Ink braucht keinen Strom, um etwas anzuzeigen. Die Anzeige bleibt auch in der Sonne gut lesbar.</Entwurf></p>
         </div>
@@ -199,23 +188,15 @@ const techData = [
   <section class="o-section o-band--feature" id="temperatur" aria-labelledby="temperatur-titel">
     <div class="container o-split">
       <div class="o-split__text">
-        <p class="eyebrow">Temperatur</p>
-        <h2 id="temperatur-titel">Geschützt, wenn es draußen heiß wird.</h2>
+        <h2 id="temperatur-titel">Schutz vor Hitze und Licht</h2>
         <p class="lead">
           Viele Notfallmedikamente dürfen nicht über 25 °C gelagert werden. Einige brauchen zusätzlich Schutz vor
-          Licht. An heißen Tagen wird das schnell zum Problem.
+          Licht.
         </p>
         <p>
-          Die Hülle von {PRODUCT_NAME} ist isoliert und lichtdicht. So bleiben deine Medikamente auch unterwegs
-          geschützt. <Entwurf>Eine Schicht aus Phasenwechselmaterial nimmt Wärme auf, eine Vakuumisolierung hält sie draußen.</Entwurf>
+          Die Hülle von {PRODUCT_NAME} ist isoliert und lichtdicht. <Entwurf>Eine Schicht aus Phasenwechselmaterial nimmt Wärme auf, eine Vakuumisolierung hält sie draußen.</Entwurf>
         </p>
         <p>Die Lagerhinweise deines Medikaments gelten weiter. Sie stehen in der Packungsbeilage.</p>
-        <p>
-          <a class="text-link" href="#technische-daten">
-            Wie lange das Set die Temperatur hält
-            <Icon name="arrow-down" />
-          </a>
-        </p>
       </div>
       <div class="o-card temp-card">
         <TempDiagram />
@@ -227,7 +208,6 @@ const techData = [
   <section class="o-section" id="technische-daten" aria-labelledby="daten-titel">
     <div class="container o-block">
       <div class="o-block__head specs__head">
-        <p class="eyebrow">Datenblatt</p>
         <h2 id="daten-titel">Technische Daten</h2>
         <p>
           {PRODUCT_NAME} ist in Entwicklung.{' '}
@@ -248,7 +228,7 @@ const techData = [
         <div class="o-stage__media models">
           <Render
             src={setHellKarabiner}
-            alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe und Karabiner.`}
+            alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Kappe und Karabiner.`}
             widths={[400, 640, 900]}
             sizes="(min-width: 56em) 20vw, 33vw"
             ratio="4 / 5"
@@ -257,7 +237,7 @@ const techData = [
           />
           <Render
             src={setHellSchlaufe}
-            alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Drehkappe und breiter Stoffschlaufe.`}
+            alt={`${PRODUCT_NAME} in Hellgrau mit salbeigrüner Kappe und breiter Stoffschlaufe.`}
             widths={[400, 640, 900]}
             sizes="(min-width: 56em) 20vw, 33vw"
             ratio="4 / 5"
@@ -275,19 +255,17 @@ const techData = [
           />
         </div>
         <div class="o-split__text">
-          <p class="eyebrow">Modelle</p>
-          <h2 id="modelle-titel">Eine Form. Deine Ausstattung.</h2>
+          <h2 id="modelle-titel">Modelle</h2>
           <p class="lead">
-            Alle Modelle haben dieselbe Form. Was drinsteckt und wie du es trägst, richtet sich nach deinem
-            Notfallplan.
+            Alle Modelle haben dieselbe Form. Diese Teile wählst du selbst:
           </p>
           <ul class="icon-list">
             <li><Icon name="injector" /> Autoinjektor oder Nasenspray</li>
-            <li><Icon name="pill" /> Deckel für Tabletten oder Tropfen</li>
+            <li><Icon name="pill" /> Tabletten oder Tropfen</li>
             <li><Icon name="layers" /> Karabiner oder Stoffschlaufe</li>
           </ul>
           <div class="o-actions">
-            <a class="btn btn--primary" href={url('/shop/')}>
+            <a class="btn btn--secondary" href={url('/shop/')}>
               Set zusammenstellen
               <Icon name="arrow-right" />
             </a>
@@ -299,7 +277,7 @@ const techData = [
 
   <NextSteps
     items={[
-      { title: 'Set zusammenstellen', text: 'Mittelteil, Deckel, Farbe und Befestigung wählen.', href: '/shop/' },
+      { title: 'Set zusammenstellen', text: 'Inhalt, Farbe und Befestigung wählen.', href: '/shop/' },
       { title: 'Anwendung', text: 'Set öffnen, Autoinjektor anwenden, Symbole verstehen.', href: '/anwendung/' },
     ]}
   />

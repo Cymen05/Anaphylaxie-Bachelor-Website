@@ -12,8 +12,8 @@ import Entwurf from '../components/Entwurf.astro';
 import videoStandbild from '../assets/renders/rhino/set-hell-liegend-16x9.jpg';
 import detailVerriegelt from '../assets/renders/rhino/detail-verriegelt.jpg';
 import detailEntriegelt from '../assets/renders/rhino/detail-entriegelt.jpg';
-import schritt1 from '../assets/grafik/schritt-1-oeffnen.jpg';
-import schritt2 from '../assets/grafik/schritt-2-anwenden.jpg';
+import schritt1 from '../assets/grafik/schritt-1-entsperren.jpg';
+import schritt2 from '../assets/grafik/schritt-2-ansetzen.jpg';
 import schritt3 from '../assets/grafik/schritt-3-danach.jpg';
 import schrittNasenspray from '../assets/grafik/schritt-nasenspray.jpg';
 import { PRODUCT_NAME } from '../config/site';
@@ -21,7 +21,7 @@ import { url } from '../lib/url';
 
 const sections = [
   { id: 'autoinjektor', label: 'Autoinjektor anwenden' },
-  { id: 'icons', label: 'Icons erklärt' },
+  { id: 'icons', label: 'Symbole' },
   { id: 'video', label: 'Schulungsvideo' },
   { id: 'infografik', label: 'Infografik' },
   { id: 'pflege', label: 'Reinigung und Pflege' },
@@ -29,11 +29,11 @@ const sections = [
 
 // Symbole aus der App (Entwurf). Die Linien-Icons hier sind vorläufig.
 const icons = [
-  { icon: 'lock', label: 'Verriegelt', text: 'Steht am Gehäuse über der Drehkappe. Das Set ist geschlossen, der Autoinjektor kann nicht auslösen.', img: detailVerriegelt, alt: 'Nahaufnahme: Übergang von Gehäuse zu Drehkappe, darüber das geschlossene Schloss.' },
-  { icon: 'unlock', label: 'Entriegelt', text: 'Die Drehkappe ist aufgedreht. Jetzt lässt sich das Set öffnen.', img: detailEntriegelt, alt: 'Nahaufnahme: Drehkappe aufgedreht, darüber das offene Schloss.' },
+  { icon: 'lock', label: 'Verriegelt', text: 'Steht am Gehäuse über der Kappe. Der Autoinjektor ist gesperrt und kann nicht auslösen.', img: detailVerriegelt, alt: 'Nahaufnahme: Übergang von Gehäuse zu Kappe, darüber das geschlossene Schloss.' },
+  { icon: 'unlock', label: 'Entriegelt', text: 'Die Kappe ist um 90 Grad gedreht. Jetzt ist der Autoinjektor entsperrt.', img: detailEntriegelt, alt: 'Nahaufnahme: Kappe gedreht, darüber das offene Schloss.' },
   { icon: 'injector', label: 'Autoinjektor', text: 'Im Set steckt ein Adrenalin-Autoinjektor. Daneben steht sein Ablaufdatum.' },
   { icon: 'pill', label: 'Tablette', text: 'Im Deckel stecken Tabletten im Blister. Daneben steht ihr Ablaufdatum.' },
-  { icon: 'drop', label: 'Tropfen', text: 'Im Flüssigkeitsdeckel sind Tropfen. Daneben steht ihr Ablaufdatum.' },
+  { icon: 'drop', label: 'Tropfen', text: 'In der Kappe sind Tropfen. Daneben steht ihr Ablaufdatum.' },
   { icon: 'person', label: 'Person', text: 'Hier steht, wen Helfende im Notfall anrufen können.' },
 ] as const;
 ---
@@ -41,7 +41,7 @@ const icons = [
 <BaseLayout title="Anwendung" description={`So öffnest du ${PRODUCT_NAME}, wendest den Autoinjektor an und verstehst die Symbole.`}>
   <PageIntro
     title="Anwendung"
-    lead={`Wie du ${PRODUCT_NAME} öffnest, den Autoinjektor anwendest, was die Symbole bedeuten und wie du das Set pflegst.`}
+    lead={`Wie du ${PRODUCT_NAME} öffnest, anwendest und pflegst.`}
     ghost="Anwenden"
     sections={sections}
   />
@@ -51,30 +51,28 @@ const icons = [
   <section class="o-section" id="autoinjektor" aria-labelledby="autoinjektor-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Schritt für Schritt</p>
         <h2 id="autoinjektor-titel">Autoinjektor anwenden</h2>
         <p class="lead">
-          Die Anleitung in Schritten entsteht zusammen mit unserem Pharmapartner. Sie gilt für den Autoinjektor in deinem
-          Set.
+          Die Schritte gelten für den Autoinjektor in deinem Set. Sie sind ein Entwurf und noch nicht medizinisch geprüft.
         </p>
       </div>
       <ol class="o-steps o-steps--3">
         <li class="o-step">
           <div class="o-step__media">
-            <ImagePlaceholder motif="Illustration: Hände drehen die Drehkappe auf und ziehen den Autoinjektor aus dem Set." src={schritt1} alt="Illustration: Hände drehen die Drehkappe auf und ziehen den Autoinjektor aus dem Set." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
+            <ImagePlaceholder motif="Illustration: Der Deckel ist abgenommen, eine Hand dreht unten die Kappe." src={schritt1} alt="Illustration: Der Deckel ist abgenommen, eine Hand dreht unten die Kappe." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
           </div>
           <div class="o-step__text">
-            <h3>Set öffnen</h3>
-            <p><Entwurf>Dreh die Drehkappe, bis das Symbol „entriegelt“ erscheint. Zieh den Autoinjektor aus dem Mittelteil.</Entwurf></p>
+            <h3>Deckel ab, entsperren</h3>
+            <p><Entwurf>Dreh oben den Deckel um 90 Grad und zieh ihn ab. Klemmt er, zieh ihn mit Kraft ab. Dreh dann unten die ganze Kappe um 90 Grad, bis sie einrastet und das Symbol „entriegelt“ erscheint. Die Richtung ist bei beiden egal. Der Autoinjektor bleibt fest im Set.</Entwurf></p>
           </div>
         </li>
         <li class="o-step">
           <div class="o-step__media">
-            <ImagePlaceholder motif="Illustration: Eine sitzende Person drückt den Autoinjektor gegen den Oberschenkel." src={schritt2} alt="Illustration: Eine sitzende Person drückt den Autoinjektor gegen den Oberschenkel." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
+            <ImagePlaceholder motif="Illustration: Eine sitzende Person drückt das offene Ende des Sets auf den Oberschenkel, die Kappe zeigt nach oben." src={schritt2} alt="Illustration: Eine sitzende Person drückt das offene Ende des Sets auf den Oberschenkel, die Kappe zeigt nach oben." widths={[400, 800]} sizes="(min-width: 48em) 30vw, 90vw" ratio="4 / 3" kind="Grafik" compact aiGenerated />
           </div>
           <div class="o-step__text">
             <h3>Autoinjektor anwenden</h3>
-            <p><Entwurf>Nimm die Schutzkappe ab. Drück den Autoinjektor fest gegen die Außenseite des Oberschenkels, auch durch die Kleidung. Halte ihn so lange, wie es die Anleitung auf dem Display zeigt.</Entwurf></p>
+            <p><Entwurf>Drück das offene Ende des Sets fest gegen die Außenseite des Oberschenkels, auch durch die Kleidung. Halte es so lange, wie es die Anleitung auf dem Display zeigt.</Entwurf></p>
           </div>
         </li>
         <li class="o-step">
@@ -97,9 +95,8 @@ const icons = [
 
       <aside class="o-card o-card--emergency emergency-card" data-area="notfall" aria-labelledby="notfall-hinweis">
         <div>
-          <p class="eyebrow">Notfall</p>
           <h3 id="notfall-hinweis">Es ist gerade ein Notfall?</h3>
-          <p>Was du jetzt tust, steht auf einer eigenen, ruhigen Seite.</p>
+          <p>Hier steht, was du jetzt tust.</p>
         </div>
         <a class="btn btn--emergency" href={url('/notfall/')}>
           <Icon name="alert" />
@@ -113,9 +110,7 @@ const icons = [
   <section class="o-section o-band--soft" id="icons" aria-labelledby="icons-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Symbole</p>
-        <h2 id="icons-titel">Icons erklärt</h2>
-        <p class="lead">Diese Symbole siehst du am Set und auf dem Display.</p>
+        <h2 id="icons-titel">Symbole am Set und auf dem Display</h2>
       </div>
       <ul class="o-cards o-cards--open symbols">
         {
@@ -144,9 +139,8 @@ const icons = [
   <section class="o-section" id="video" aria-labelledby="video-titel">
     <div class="container o-split">
       <div class="o-split__text">
-        <p class="eyebrow">Video</p>
         <h2 id="video-titel">Schulungsvideo</h2>
-        <p class="lead">Im Video siehst du jeden Handgriff einmal in Ruhe.</p>
+        <p class="lead">Das Video ist in Arbeit. Es zeigt jeden Handgriff einzeln.</p>
       </div>
       <div class="o-split__media video">
         <ImagePlaceholder
@@ -167,12 +161,11 @@ const icons = [
   <section class="o-section o-band--soft" id="infografik" aria-labelledby="infografik-titel">
     <div class="container o-block">
       <div class="o-block__head">
-        <p class="eyebrow">Zum Ausdrucken</p>
-        <h2 id="infografik-titel">Infografik zum Download</h2>
+        <h2 id="infografik-titel">Infografik zum Ausdrucken</h2>
       </div>
       <div class="o-block__body">
-        <p class="lead">Alle Schritte auf einer Seite. Zum Ausdrucken für Schule, Büro oder Sporttasche.</p>
-        <p><Entwurf>Entwurf zum Ausdrucken. Die finale Fassung als PDF erscheint, sobald die Anleitung mit unserem Pharmapartner fertig ist.</Entwurf></p>
+        <p class="lead">Alle Schritte auf einer Seite, zum Beispiel für Schule, Büro oder Sporttasche.</p>
+        <p>Die Infografik ist ein Entwurf und noch nicht medizinisch geprüft.</p>
         <p>
           <a class="btn btn--secondary" href={url('/downloads/infografik-anwendung.svg')} download>
             <Icon name="download" />
@@ -187,14 +180,12 @@ const icons = [
   <section class="o-section" id="pflege" aria-labelledby="pflege-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Pflege</p>
         <h2 id="pflege-titel">Reinigung und Pflege</h2>
-        <p class="lead">So bleibt dein Set lange in gutem Zustand.</p>
       </div>
       <ul class="o-cards o-cards--4 o-cards--open">
         <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="clean" /></span><h3>Reinigen</h3><p><Entwurf>Wisch das Set mit einem feuchten Tuch und etwas milder Seife ab. Keine Lösungsmittel, keine Scheuermittel, nicht in die Spülmaschine.</Entwurf></p></li>
         <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="water" /></span><h3>Wasser</h3><p><Entwurf>Regen und Spritzwasser beim Händewaschen machen dem Set nichts aus. Zum Schwimmen ist es nicht gedacht.</Entwurf></p></li>
-        <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="calendar-check" /></span><h3>Prüfen</h3><p><Entwurf>Prüf das Set einmal im Monat: Ist das Display lesbar, sitzen die Kappen fest, stimmt das Ablaufdatum? Die App erinnert dich daran.</Entwurf></p></li>
+        <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="calendar-check" /></span><h3>Prüfen</h3><p><Entwurf>Prüf das Set einmal im Monat: Ist das Display lesbar, sitzen Deckel und Kappe fest, stimmt das Ablaufdatum? Die App erinnert dich daran.</Entwurf></p></li>
         <li class="o-card"><span class="o-card__icon" aria-hidden="true"><Icon name="hourglass" /></span><h3>Lebensdauer</h3><p><Entwurf>Das Gehäuse hält mehrere Jahre. Die Dichtungen tauscht die Apotheke beim Medikamentenwechsel mit.</Entwurf></p></li>
       </ul>
     </div>
@@ -262,12 +253,6 @@ const icons = [
     justify-content: space-between;
     gap: var(--space-m);
     margin-top: var(--space-2xl);
-  }
-
-  .emergency-card .eyebrow {
-    --eyebrow-color: var(--emergency);
-    --eyebrow-bg: transparent;
-    --eyebrow-pad: 0;
   }
 
   .video {

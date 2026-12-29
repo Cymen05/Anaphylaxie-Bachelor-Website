@@ -65,7 +65,7 @@ if (src && usableWidths.length === 0) usableWidths.push(src.width);
     {...rest}
   >
     <Image src={src} alt={alt ?? motif} widths={usableWidths} sizes={sizes} loading="lazy" class="img-ph__img" />
-    <figcaption class="img-ph__chip">{compact ? 'Platzhalter' : `Platzhalterbild · ${kind}`}</figcaption>
+    <figcaption class="img-ph__chip">{compact ? 'Platzhalter' : `Platzhalterbild: ${kind}`}</figcaption>
     {aiGenerated && (
       <img
         class:list={['img-ph__ai', { 'img-ph__ai--small': compact }]}
@@ -85,7 +85,7 @@ if (src && usableWidths.length === 0) usableWidths.push(src.width);
     {...rest}
   >
     <p class="img-ph__text" aria-hidden="true">
-      <span class="img-ph__kind">{compact ? 'Bild folgt' : `${kind} folgt · ${ratio.replace(/\s/g, '')}`}</span>
+      <span class="img-ph__kind">{compact ? 'Bild folgt' : `${kind} folgt`}</span>
       {!compact && <span class="img-ph__motif">{motif}</span>}
     </p>
   </div>

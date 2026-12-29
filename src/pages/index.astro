@@ -27,23 +27,31 @@ import appStart from '../assets/app/app-start-lang.jpg';
 const benefits = [
   {
     icon: 'layers',
-    title: 'Ein Set statt vieler Teile',
-    text: 'Autoinjektor, Tabletten und Tropfen haben feste Plätze in einer Hülle. Nichts fliegt lose in der Tasche herum.',
+    title: 'Alles in einem Set',
+    text: 'Autoinjektor, Tabletten und Tropfen haben feste Plätze in einer Hülle. Nichts fliegt in der Tasche herum.',
+    link: 'Das passt hinein',
+    href: '/medikamente/',
   },
   {
     icon: 'thermometer',
     title: 'Geschützt vor Hitze und Licht',
     text: 'Manche Notfallmedikamente dürfen nicht über 25 °C gelagert werden und brauchen Lichtschutz. Die isolierte Hülle schirmt sie ab.',
+    link: 'So schützt das Set',
+    href: '/produkt/#temperatur',
   },
   {
     icon: 'display',
     title: 'Verständlich für Helfende',
     text: 'Das Display zeigt, was im Set steckt und wie es sich öffnet. Auch ohne Handy.',
+    link: 'Display ansehen',
+    href: '/produkt/#display',
   },
   {
     icon: 'bell',
     title: 'Mit der App im Blick',
     text: 'Die App erinnert dich an Ablaufdaten und hält deinen Notfallpass bereit.',
+    link: 'Mehr zur App',
+    href: '/app/',
   },
 ] as const;
 
@@ -58,7 +66,7 @@ const comparison = [
   },
   {
     before: 'Ein selbst geschriebener Zettel erklärt Ersthelfenden, was zu tun ist.',
-    after: 'Das Display zeigt die wichtigsten Hinweise direkt am Set.',
+    after: 'Das Display zeigt die wichtigsten Hinweise direkt am Set, auch ohne Handy.',
   },
 ];
 
@@ -100,9 +108,9 @@ const situations = [
 
 // Dieselben drei Ausstattungen wie im Shop
 const configs = [
-  { title: 'Nur Adrenalin', img: ausstattungAdrenalin, alt: 'Das Set leicht geöffnet: Drehkappe abgezogen, der Autoinjektor ragt oben heraus.' },
-  { title: 'Adrenalin und Tabletten', img: ausstattungTabletten, alt: 'Das Set mit abgezogenem Tablettendeckel.' },
-  { title: 'Adrenalin, Tabletten und Tropfen', img: ausstattungTropfen, alt: 'Das Set, davor Tablettendeckel und Flüssigkeitsdeckel nebeneinander.' },
+  { title: 'Nur Adrenalin', img: ausstattungAdrenalin, alt: 'Das Set geöffnet: Die Kappe ist abgezogen, der Autoinjektor ragt oben heraus.' },
+  { title: 'Adrenalin und Tabletten', img: ausstattungTabletten, alt: 'Das Set, darunter der abgenommene Einsatz für Tabletten.' },
+  { title: 'Adrenalin, Tabletten und Tropfen', img: ausstattungTropfen, alt: 'Das Set, darunter die Einsätze für Tabletten und Tropfen nebeneinander.' },
 ];
 
 // Wegweiser: Bild je Bereich (Notfall bewusst ohne Foto, nur Symbol). Alles Rhino-Renderings mit gleichem Grund.
@@ -118,7 +126,6 @@ const tileImages = {
   <section class="o-hero o-hero--start" aria-labelledby="hero-titel">
     <div class="container o-hero__inner">
       <div class="o-hero__text">
-        <p class="eyebrow">Notfallset bei Anaphylaxierisiko</p>
         <h1 id="hero-titel" class="o-display">Unauffällig im Alltag. Bereit im Notfall.</h1>
         <HeroSet />
         <p class="lead">
@@ -145,7 +152,7 @@ const tileImages = {
           </select>
         </label>
         <label class="o-field">
-          <span>Deckel für</span>
+          <span>Dazu</span>
           <select name="deckel">
             <option value="tabletten">Tabletten</option>
             <option value="fluessig">Tropfen</option>
@@ -172,7 +179,6 @@ const tileImages = {
   <section class="o-section" aria-labelledby="nutzen-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Warum {PRODUCT_NAME}</p>
         <h2 id="nutzen-titel">Alles, was im Ernstfall zählt. An einem Ort.</h2>
         <p class="lead">
           Wer ein Anaphylaxierisiko hat, trägt sein Notfallset jeden Tag bei sich. {PRODUCT_NAME} macht das leichter.
@@ -187,6 +193,10 @@ const tileImages = {
               </span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
+              <a class="text-link o-card__link" href={url(item.href)}>
+                {item.link}
+                <Icon name="arrow-right" />
+              </a>
             </li>
           ))
         }
@@ -198,7 +208,6 @@ const tileImages = {
   <section class="o-section o-band--soft" aria-labelledby="alltag-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Im Alltag</p>
         <h2 id="alltag-titel">Dabei, wo du bist.</h2>
         <p class="lead">Beim Sport, auf Reisen, im Büro. Das Set passt sich deinem Tag an.</p>
       </div>
@@ -249,7 +258,6 @@ const tileImages = {
   <section class="o-section o-band--feature" aria-labelledby="vorteile-titel">
     <div class="container compare">
       <div class="compare__head">
-        <p class="eyebrow">Vorher, nachher</p>
         <h2 id="vorteile-titel">Was sich gegenüber heute ändert</h2>
       </div>
       <div class="compare__rows">
@@ -295,14 +303,13 @@ const tileImages = {
           }
         </div>
         <div class="o-split__text">
-          <p class="eyebrow">Modelle</p>
           <h2 id="modelle-titel">Eine Form. Deine Ausstattung.</h2>
           <p class="lead">
             Alle Modelle haben dieselbe Form. Was drinsteckt und wie du es trägst, richtet sich nach deinem
             Notfallplan.
           </p>
           <div class="o-actions">
-            <a class="btn btn--primary" href={url('/shop/')}>
+            <a class="btn btn--secondary" href={url('/shop/')}>
               Set zusammenstellen
               <Icon name="arrow-right" />
             </a>
@@ -347,7 +354,6 @@ const tileImages = {
         />
       </div>
       <div class="o-split__text">
-        <p class="eyebrow">Die App</p>
         <h2 id="app-titel">Die App zum Set.</h2>
         <p class="lead">
           Die App weiß, was in deinem Set steckt. Sie erinnert dich an Ablaufdaten und überträgt alle Infos per NFC
@@ -360,7 +366,7 @@ const tileImages = {
           <li><Icon name="nfc" /> Display per NFC aktualisieren</li>
         </ul>
         <div class="o-actions">
-          <a class="btn btn--primary" href={url('/app/')}>
+          <a class="btn btn--secondary" href={url('/app/')}>
             Mehr zur App
             <Icon name="arrow-right" />
           </a>
@@ -374,13 +380,12 @@ const tileImages = {
   <section class="o-section o-band--dark" aria-labelledby="stimmen-titel">
     <div class="container o-quotes">
       <div class="o-head">
-        <p class="eyebrow">Stimmen</p>
         <h2 id="stimmen-titel" class="visually-hidden">Stimmen</h2>
         <figure class="o-quote">
           <blockquote>
             <p>„Dieses ganze Set trage ich täglich zu jedem Zeitpunkt mit mir. Also ich lasse es NIE Zuhause.“</p>
           </blockquote>
-          <figcaption>Person mit Anaphylaxierisiko, Interview <Entwurf>Freigabe ausstehend</Entwurf></figcaption>
+          <figcaption>Person mit Anaphylaxierisiko, Interview</figcaption>
         </figure>
       </div>
       <ul class="o-quote-cards">
@@ -388,19 +393,19 @@ const tileImages = {
           <blockquote>
             <p><Entwurf>„Ich hänge es an den Rucksack und muss nicht mehr nachdenken, ob ich alles dabeihabe.“</Entwurf></p>
           </blockquote>
-          <figcaption><Entwurf>Beispielzitat · Testperson, Sport</Entwurf></figcaption>
+          <figcaption><Entwurf>Beispielzitat: Testperson, Sport</Entwurf></figcaption>
         </li>
         <li class="o-quote-card">
           <blockquote>
             <p><Entwurf>„Endlich muss ich nicht raten, was in der Tasche ist. Das Display sagt es mir.“</Entwurf></p>
           </blockquote>
-          <figcaption><Entwurf>Beispielzitat · Begleitperson</Entwurf></figcaption>
+          <figcaption><Entwurf>Beispielzitat: Begleitperson</Entwurf></figcaption>
         </li>
         <li class="o-quote-card">
           <blockquote>
             <p><Entwurf>„Der Wechsel dauert wenige Minuten, und das Display ist danach sofort aktuell.“</Entwurf></p>
           </blockquote>
-          <figcaption><Entwurf>Beispielzitat · Apothekerin</Entwurf></figcaption>
+          <figcaption><Entwurf>Beispielzitat: Apothekerin</Entwurf></figcaption>
         </li>
       </ul>
     </div>
@@ -411,7 +416,6 @@ const tileImages = {
     <p class="o-ghost only-v4" aria-hidden="true">Vier Wege</p>
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Wegweiser</p>
         <h2 id="bereiche-titel">Was suchst du?</h2>
         <p class="lead">Vier Bereiche, vier Farben. So weißt du immer, wo du bist.</p>
       </div>

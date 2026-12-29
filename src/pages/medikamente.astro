@@ -10,7 +10,7 @@ import { PRODUCT_NAME } from '../config/site';
 import { url } from '../lib/url';
 
 const sections = [
-  { id: 'medikamente', label: 'Integrierbare Medikamente' },
+  { id: 'medikamente', label: 'Passende Medikamente' },
   { id: 'lagerung', label: 'Lagerung' },
   { id: 'wechsel', label: 'Wechsel in der Apotheke' },
   { id: 'mehr', label: 'Nachbestellung, Apotheken, Kosten' },
@@ -48,8 +48,7 @@ const medications = [
   <section class="o-section" id="medikamente" aria-labelledby="medikamente-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Inhalt</p>
-        <h2 id="medikamente-titel">Integrierbare Medikamente</h2>
+        <h2 id="medikamente-titel">Passende Medikamente</h2>
         <p class="lead">
           Ein Notfallset bei Anaphylaxie enthält in Deutschland in der Regel drei Dinge: einen Adrenalin-Autoinjektor, ein
           Antihistaminikum und ein Kortisonpräparat.
@@ -79,7 +78,6 @@ const medications = [
   <section class="o-section o-band--soft" id="lagerung" aria-labelledby="lagerung-titel">
     <div class="container o-block">
       <div class="o-block__head">
-        <p class="eyebrow">Hitze und Licht</p>
         <h2 id="lagerung-titel">Lagerung</h2>
       </div>
       <div class="o-block__body">
@@ -102,9 +100,7 @@ const medications = [
   <section class="o-section" id="wechsel" aria-labelledby="wechsel-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Wechsel</p>
-        <h2 id="wechsel-titel">Wechsel nur durch Apotheken</h2>
-        <p class="lead">Nur Apotheken wechseln die Medikamente in deinem Set. So läuft es ab:</p>
+        <h2 id="wechsel-titel">Wechsel in der Apotheke</h2>
       </div>
       <ol class="o-steps o-steps--3">
         <li class="o-step">
@@ -121,7 +117,7 @@ const medications = [
         </li>
         <li class="o-step">
           <div class="o-step__text">
-            <h3>Display neu bespielen</h3>
+            <h3>Display aktualisieren</h3>
             <p>Die neuen Daten kommen per NFC aufs Display.</p>
           </div>
         </li>
@@ -134,7 +130,6 @@ const medications = [
   <section class="o-section o-band--soft" id="mehr" aria-labelledby="mehr-titel">
     <div class="container">
       <div class="o-head">
-        <p class="eyebrow">Gut zu wissen</p>
         <h2 id="mehr-titel">Nachbestellung, Apotheken, Kosten</h2>
       </div>
       <ul class="o-cards o-cards--3 o-cards--open">
@@ -142,7 +137,7 @@ const medications = [
           <span class="o-card__icon" aria-hidden="true"><Icon name="bell" /></span>
           <h3>Nachbestellung</h3>
           <p>Die App erinnert dich, bevor ein Medikament abläuft.</p>
-          <p><Entwurf>Etwa vier Wochen vor dem Ablaufdatum meldet sich die App. Du holst dir ein neues Rezept, die Apotheke tauscht das Medikament.</Entwurf></p>
+          <p><Entwurf>Vier Wochen vor dem Ablaufdatum meldet sich die App. Den Zeitpunkt kannst du dort ändern. Du holst dir ein neues Rezept, die Apotheke tauscht das Medikament.</Entwurf></p>
         </li>
         <li class="o-card" id="apotheken">
           <span class="o-card__icon" aria-hidden="true"><Icon name="pharmacy" /></span>
@@ -167,7 +162,7 @@ const medications = [
   <NextSteps
     items={[
       { title: 'Anwendung', text: 'Set öffnen, Autoinjektor anwenden, Symbole verstehen.', href: '/anwendung/' },
-      { title: 'Reinigung und Pflege', text: 'So bleibt dein Set in gutem Zustand.', href: '/anwendung/#pflege' },
+      { title: 'Reinigung und Pflege', text: 'Reinigen, prüfen, Lebensdauer.', href: '/anwendung/#pflege' },
     ]}
   />
 </BaseLayout>

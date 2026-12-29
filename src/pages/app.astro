@@ -35,7 +35,7 @@ const screens = [
     ai: true,
   },
   {
-    motif: 'Display per NFC bespielen',
+    motif: 'Display per NFC aktualisieren',
     caption: 'Display aktualisieren',
     src: appNfc,
     alt: 'App-Bildschirm „Display aktualisieren“: Ein Handy wird ans Set gehalten, ein Balken zeigt, dass Daten übertragen werden.',
@@ -53,7 +53,7 @@ const screens = [
 const features = [
   { icon: 'pill', text: 'Medikamente und Ablaufdaten im Blick' },
   { icon: 'bell', text: 'Erinnerungen, bevor etwas abläuft' },
-  { icon: 'card', text: 'Notfallpass mit deinen wichtigsten Daten' },
+  { icon: 'card', text: 'Notfallpass mit deinen Daten' },
   { icon: 'users', text: 'Notfallkontakte, mit einem Tipp erreichbar' },
   { icon: 'stethoscope', text: 'Deine Ärztin oder dein Arzt, mit Name und Kontakt' },
   { icon: 'nfc', text: 'Set koppeln und Display per NFC aktualisieren' },
@@ -64,7 +64,7 @@ const features = [
 <BaseLayout title="App" description={`Die ${PRODUCT_NAME}-App: Ablaufdaten, Notfallpass, Notfallkontakte und Display-Updates per NFC.`}>
   <PageIntro
     title="Die App zum Set"
-    lead="Die App weiß, was in deinem Set steckt. Sie erinnert dich an Ablaufdaten und bringt alle Infos aufs Display."
+    lead="Die App zeigt, was in deinem Set steckt, und hält das Display aktuell."
     sections={sections}
   />
   <SectionNav items={sections} />
@@ -141,7 +141,7 @@ const features = [
   <NextSteps
     items={[
       { title: 'Produkt', text: 'Aufbau, Temperaturschutz und technische Daten.', href: '/produkt/' },
-      { title: 'Set zusammenstellen', text: 'Mittelteil, Deckel, Farbe und Befestigung wählen.', href: '/shop/' },
+      { title: 'Set zusammenstellen', text: 'Inhalt, Farbe und Befestigung wählen.', href: '/shop/' },
     ]}
   />
 </BaseLayout>
